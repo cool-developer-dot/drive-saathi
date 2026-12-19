@@ -1,0 +1,113 @@
+import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../domain/enums.dart';
+
+// Public because Drift's generated code (a part of app_database.dart) calls
+// these column defaults directly.
+const rowIdGenerator = Uuid();
+
+DateTime nowUtc() => DateTime.now().toUtc();
+
+/// Columns every synced table carries, so cloud sync can be added later
+/// without a data migration: UUID keys, change time and soft delete.
+mixin SyncColumns on Table {
+  TextColumn get id => text().clientDefault(() => rowIdGenerator.v4())();
+  DateTimeColumn get createdAt => dateTime().clientDefault(nowUtc)();
+  DateTimeColumn get updatedAt => dateTime().clientDefault(nowUtc)();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+}
+
+// Units: distances in metres, fuel in milli-units (mL, g or Wh), money in
+// minor currency units, unit prices in thousandths of the major unit.
+
+@DataClassName('Vehicle')
+class Vehicles extends Table with SyncColumns {
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get type => textEnum<VehicleType>()();
+  TextColumn get plate => text().nullable()();
+  TextColumn get primaryFuel => textEnum<FuelType>()();
+  IntColumn get odometerM => integer().withDefault(const Constant(0))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('FuelLog')
+@TableIndex(name: 'fuel_logs_vehicle_filled', columns: {#vehicleId, #filledAt})
+class FuelLogs extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  DateTimeColumn get filledAt => dateTime()();
+  IntColumn get odometerM => integer()();
+  TextColumn get fuelType => textEnum<FuelType>()();
+  IntColumn get quantityMilli => integer()();
+  IntColumn get unitPriceMilli => integer()();
+  IntColumn get totalMinor => integer()();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  BoolColumn get isFullTank => boolean().withDefault(const Constant(true))();
+  BoolColumn get missedPrevious =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get note => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('Expense')
+@TableIndex(
+  name: 'expenses_vehicle_occurred',
+  columns: {#vehicleId, #occurredAt},
+)
+class Expenses extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  DateTimeColumn get occurredAt => dateTime()();
+  TextColumn get category => textEnum<ExpenseCategory>()();
+  IntColumn get amountMinor => integer()();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  IntColumn get odometerM => integer().nullable()();
+  TextColumn get note => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ServiceRecord')
+class ServiceRecords extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  DateTimeColumn get performedAt => dateTime()();
+  TextColumn get kind => textEnum<ServiceKind>()();
+  IntColumn get odometerM => integer().nullable()();
+  IntColumn get costMinor => integer().nullable()();
+  TextColumn get currency => text().withLength(min: 3, max: 3).nullable()();
+  TextColumn get note => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('Reminder')
+class Reminders extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  TextColumn get kind => textEnum<ReminderKind>()();
+  TextColumn get customTitle => text().nullable()();
+  DateTimeColumn get dueAt => dateTime().nullable()();
+  IntColumn get dueOdometerM => integer().nullable()();
+  IntColumn get repeatDays => integer().nullable()();
+  IntColumn get repeatDistanceM => integer().nullable()();
+  BoolColumn get isEnabled => boolean().withDefault(const Constant(true))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Key-value store for app preferences. Not synced.
+@DataClassName('AppSetting')
+class AppSettings extends Table {
+  TextColumn get settingKey => text()();
+  TextColumn get settingValue => text()();
+  DateTimeColumn get updatedAt => dateTime().clientDefault(nowUtc)();
+
+  @override
+  Set<Column> get primaryKey => {settingKey};
+}

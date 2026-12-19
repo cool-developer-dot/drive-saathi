@@ -1,0 +1,3 @@
+tags:
+  # Golden images depend on font rendering, so CI compares them on macOS only.
+  golden:

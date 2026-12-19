@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          store_date_time_values_as_text: true
+          # `dart run drift_dev make-migrations` snapshots the schema here and
+          # writes migration tests, so every schema change is checked.
+          databases:
+            drive_saathi: lib/data/db/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/

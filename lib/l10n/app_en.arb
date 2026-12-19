@@ -1,0 +1,185 @@
+{
+  "@@locale": "en",
+  "appTitle": "DriveSaathi",
+  "navHome": "Home",
+  "navHistory": "History",
+  "navReports": "Reports",
+  "navReminders": "Reminders",
+  "navVehicles": "Vehicles",
+  "navSettings": "Settings",
+  "quickLogTitle": "Quick log",
+  "actionContinue": "Continue",
+  "actionBack": "Back",
+  "actionChange": "Change",
+  "actionStart": "Start",
+  "actionSave": "Save",
+  "actionSeeAll": "See all",
+  "actionClose": "Close",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingLanguageBody": "You can change this any time in Settings.",
+  "onboardingRegionTitle": "Confirm your region",
+  "onboardingRegionAskTitle": "Where do you drive?",
+  "regionSourceSim": "Detected from your SIM card",
+  "regionSourceNetwork": "Detected from your mobile network",
+  "regionSourceRoaming": "Your SIM and network are from different countries.",
+  "regionSourceTimeZone": "Best guess. Please check it's right.",
+  "regionSourceUnknown": "This sets your currency and units.",
+  "fieldCountry": "Country",
+  "countryPlaceholder": "Choose your country",
+  "fieldCurrency": "Currency",
+  "fieldDistanceUnit": "Distance",
+  "fieldEfficiencyUnit": "Mileage shown as",
+  "unitKilometres": "Kilometres",
+  "unitMiles": "Miles",
+  "onboardingVehicleTitle": "Add your first vehicle",
+  "onboardingVehicleBody": "Costs and reminders start from here. You can add more later.",
+  "vehicleTypeCar": "Car",
+  "vehicleTypeBike": "Bike",
+  "vehicleTypeEv": "EV",
+  "defaultVehicleNameCar": "My car",
+  "defaultVehicleNameBike": "My bike",
+  "defaultVehicleNameEv": "My EV",
+  "fieldVehicleName": "Name",
+  "fieldVehicleNameHint": "e.g. Honda City",
+  "fieldPlate": "Number plate (optional)",
+  "fieldFuelType": "Fuel",
+  "fieldOdometer": "Odometer reading",
+  "fieldOdometerHint": "What the meter shows now",
+  "suggestedRemindersTitle": "Turn on suggested reminders",
+  "suggestedRemindersBody": "Oil change, insurance and token tax, with alerts before they are due.",
+  "fuelPetrol": "Petrol",
+  "fuelDiesel": "Diesel",
+  "fuelCng": "CNG",
+  "fuelLpg": "LPG",
+  "fuelElectric": "Electric",
+  "unitLitreShort": "L",
+  "unitKgShort": "kg",
+  "unitKwhShort": "kWh",
+  "unitKmShort": "km",
+  "unitMiShort": "mi",
+  "dashboardSpentThisMonth": "Spent this month",
+  "dashboardVsLastMonth": "{change} vs last month",
+  "@dashboardVsLastMonth": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "statCostPerDistance": "Cost per {unit}",
+  "@statCostPerDistance": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "statEfficiency": "Mileage",
+  "dueNextTitle": "Due next",
+  "reminderOilChange": "Oil change",
+  "reminderService": "Service",
+  "reminderInsurance": "Insurance",
+  "reminderTokenTax": "Token tax",
+  "reminderRegistration": "Registration",
+  "dueInDistance": "In {distance}",
+  "@dueInDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "dueInDays": "{days, plural, =0{Due today} =1{Tomorrow} other{In {days} days}}",
+  "@dueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueOverdue": "Overdue",
+  "quickFuel": "Fuel",
+  "quickExpense": "Expense",
+  "quickService": "Service",
+  "quickOdometer": "Odometer",
+  "spendingTitle": "Last 6 months",
+  "legendFuel": "Fuel",
+  "legendOther": "Other costs",
+  "recentActivityTitle": "Recent activity",
+  "fuelPriceToday": "{fuel} today: {price}",
+  "@fuelPriceToday": {
+    "placeholders": {
+      "fuel": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleDataBadge": "Sample data",
+  "emptyDashboardTitle": "Log your first fill-up",
+  "emptyDashboardBody": "Your real mileage and cost per km appear after two full tanks.",
+  "addFuelTitle": "Add fuel",
+  "fieldAmountPaid": "Amount paid",
+  "fieldPricePerUnit": "Price per {unit}",
+  "@fieldPricePerUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldQuantity": "Quantity",
+  "fullTankTitle": "Full tank",
+  "fullTankBody": "Turn on when you fill to the top. Mileage is worked out between full tanks.",
+  "fuelSaved": "Fill-up saved",
+  "amountRequired": "Enter the amount paid",
+  "comingSoon": "Coming in Week {week}",
+  "@comingSoon": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "placeholderBody": "This screen is being built. Your data is safe on this phone.",
+  "categoryInsurance": "Insurance",
+  "categoryTokenTax": "Token tax",
+  "categoryRegistration": "Registration",
+  "categoryChallan": "Challan",
+  "categoryToll": "M-Tag / toll",
+  "categoryParking": "Parking",
+  "categoryRepair": "Repair",
+  "categoryService": "Service",
+  "categoryOther": "Other",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsDigits": "Digits",
+  "digitsWestern": "Western (123)",
+  "digitsArabicIndic": "Arabic-Indic (١٢٣)",
+  "settingsReduceTransparency": "Reduce transparency",
+  "settingsReduceTransparencyBody": "Use solid surfaces instead of frosted glass.",
+  "settingsRegion": "Region and units",
+  "calculatedLabel": "Calculated",
+  "quantityRequired": "Enter the price or the quantity",
+  "fieldOdometerOptional": "Odometer (optional)",
+  "noVehicle": "Add a vehicle first",
+  "settingsGallery": "Component gallery",
+  "settingsGalleryBody": "Developer build only"
+}

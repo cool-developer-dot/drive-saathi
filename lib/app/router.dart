@@ -1,0 +1,154 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/l10n/labels.dart';
+import '../domain/preferences.dart';
+import '../features/dashboard/dashboard_screen.dart';
+import '../features/fuel/add_fuel_screen.dart';
+import '../features/gallery/component_gallery_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/shell/app_shell.dart';
+import '../features/shell/placeholder_screen.dart';
+import 'providers.dart';
+import 'routes.dart';
+
+enum _Gate { loading, onboarding, ready }
+
+_Gate _gateFor(AsyncValue<AppPreferences> prefs) => switch (prefs) {
+  AsyncData(:final value) =>
+    value.onboardingDone ? _Gate.ready : _Gate.onboarding,
+  AsyncError() => _Gate.onboarding,
+  _ => _Gate.loading,
+};
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final gate = ValueNotifier(_gateFor(ref.read(preferencesProvider)));
+  ref.listen(preferencesProvider, (_, next) => gate.value = _gateFor(next));
+  final isDev = ref.read(appFlavorProvider).isDev;
+
+  final router = GoRouter(
+    initialLocation: AppRoutes.loading,
+    refreshListenable: gate,
+    redirect: (context, state) {
+      final path = state.matchedLocation;
+      switch (gate.value) {
+        case _Gate.loading:
+          return path == AppRoutes.loading ? null : AppRoutes.loading;
+        case _Gate.onboarding:
+          return path == AppRoutes.onboarding ? null : AppRoutes.onboarding;
+        case _Gate.ready:
+          if (path == AppRoutes.loading || path == AppRoutes.onboarding) {
+            return AppRoutes.home;
+          }
+          if (path == AppRoutes.gallery && !isDev) return AppRoutes.home;
+          return null;
+      }
+    },
+    routes: [
+      GoRoute(
+        path: AppRoutes.loading,
+        builder: (context, state) => const _LoadingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (context, state) => const DashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.history,
+                builder: (context, state) => PlaceholderScreen(
+                  title: context.l10n.navHistory,
+                  icon: Icons.receipt_long_rounded,
+                  week: 2,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.reports,
+                builder: (context, state) => PlaceholderScreen(
+                  title: context.l10n.navReports,
+                  icon: Icons.insights_rounded,
+                  week: 3,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.reminders,
+                builder: (context, state) => PlaceholderScreen(
+                  title: context.l10n.navReminders,
+                  icon: Icons.notifications_rounded,
+                  week: 3,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.addFuel,
+        pageBuilder: (context, state) =>
+            const MaterialPage(fullscreenDialog: true, child: AddFuelScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.vehicles,
+        builder: (context, state) => PlaceholderScreen(
+          title: context.l10n.navVehicles,
+          icon: Icons.directions_car_rounded,
+          week: 2,
+          showAppBar: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.gallery,
+        builder: (context, state) => const ComponentGalleryScreen(),
+      ),
+    ],
+  );
+
+  ref.onDispose(() {
+    router.dispose();
+    gate.dispose();
+  });
+  return router;
+});
+
+class _LoadingScreen extends StatelessWidget {
+  const _LoadingScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Icon(
+          Icons.directions_car_rounded,
+          size: 56,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    );
+  }
+}
