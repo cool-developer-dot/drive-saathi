@@ -12,13 +12,16 @@ dependencies:
   fl_chart: ^1.3.2
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.2.0
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   go_router: ^18.2.1
   intl: ^0.20.3
   material_ui: ^1.1.0
+  timezone: ^0.11.2
   uuid: ^4.7.0
+  workmanager: ^0.10.10
 
 dev_dependencies:
   flutter_test:
