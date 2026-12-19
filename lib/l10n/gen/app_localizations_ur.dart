@@ -28,9 +28,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get navVehicles => 'گاڑیاں';
 
   @override
-  String get navSettings => 'ترتیبات';
-
-  @override
   String get quickLogTitle => 'فوری اندراج';
 
   @override

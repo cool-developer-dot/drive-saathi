@@ -28,9 +28,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navVehicles => 'المركبات';
 
   @override
-  String get navSettings => 'الإعدادات';
-
-  @override
   String get quickLogTitle => 'تسجيل سريع';
 
   @override

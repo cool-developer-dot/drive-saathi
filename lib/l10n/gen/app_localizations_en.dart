@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navVehicles => 'Vehicles';
 
   @override
-  String get navSettings => 'Settings';
-
-  @override
   String get quickLogTitle => 'Quick log';
 
   @override

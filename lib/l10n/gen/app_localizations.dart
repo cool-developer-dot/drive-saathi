@@ -136,12 +136,6 @@ abstract class AppLocalizations {
   /// **'Vehicles'**
   String get navVehicles;
 
-  /// No description provided for @navSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get navSettings;
-
   /// No description provided for @quickLogTitle.
   ///
   /// In en, this message translates to:
