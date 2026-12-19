@@ -10,7 +10,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/option_sheet.dart';
 import '../../core/widgets/pill_button.dart';
-import '../../core/widgets/vehicle_switcher_pill.dart';
+import '../../core/widgets/vehicle_fields.dart';
 import '../../data/repositories/onboarding_service.dart';
 import '../../domain/country/country_detector.dart';
 import '../../domain/country/country_profile.dart';
@@ -365,7 +365,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
         if (country != null && _showUnits) ...[
           const SizedBox(height: DsSpacing.lg),
-          _FieldLabel(l.fieldDistanceUnit),
+          FieldLabel(l.fieldDistanceUnit),
           SegmentedButton<DistanceUnit>(
             showSelectedIcon: false,
             segments: [
@@ -382,7 +382,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             }),
           ),
           const SizedBox(height: DsSpacing.md),
-          _FieldLabel(l.fieldEfficiencyUnit),
+          FieldLabel(l.fieldEfficiencyUnit),
           SegmentedButton<EfficiencyUnit>(
             showSelectedIcon: false,
             segments: [
@@ -403,77 +403,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _buildVehicleStep(BuildContext context) {
     final l = context.l10n;
-    final fuels = _type.fuelsFrom(_fuelCountry.fuelTypes);
 
     return _StepScaffold(
       title: l.onboardingVehicleTitle,
       body: l.onboardingVehicleBody,
       children: [
-        Row(
-          children: [
-            for (final type in VehicleType.values) ...[
-              Expanded(
-                child: _TypeCard(
-                  type: type,
-                  label: l.vehicleType(type),
-                  selected: type == _type,
-                  onTap: () => setState(() {
-                    _type = type;
-                    _fuel = type.fuelsFrom(_fuelCountry.fuelTypes).first;
-                  }),
-                ),
-              ),
-              if (type != VehicleType.values.last)
-                const SizedBox(width: DsSpacing.sm),
-            ],
-          ],
+        VehicleFields(
+          type: _type,
+          onType: (type) => setState(() {
+            _type = type;
+            _fuel = type.fuelsFrom(_fuelCountry.fuelTypes).first;
+          }),
+          fuels: _type.fuelsFrom(_fuelCountry.fuelTypes),
+          fuel: _fuel,
+          onFuel: (fuel) => setState(() => _fuel = fuel),
+          name: _name,
+          plate: _plate,
+          odometer: _odometer,
+          distanceLabel: l.distanceShort(_distance),
         ),
-        const SizedBox(height: DsSpacing.lg),
-        TextField(
-          controller: _name,
-          textInputAction: TextInputAction.next,
-          textCapitalization: TextCapitalization.words,
-          maxLength: 60,
-          decoration: InputDecoration(
-            labelText: l.fieldVehicleName,
-            hintText: l.fieldVehicleNameHint,
-            counterText: '',
-          ),
-        ),
-        const SizedBox(height: DsSpacing.sm),
-        TextField(
-          controller: _plate,
-          textInputAction: TextInputAction.next,
-          textCapitalization: TextCapitalization.characters,
-          decoration: InputDecoration(labelText: l.fieldPlate),
-        ),
-        const SizedBox(height: DsSpacing.sm),
-        TextField(
-          controller: _odometer,
-          keyboardType: const TextInputType.numberWithOptions(decimal: false),
-          inputFormatters: [LengthLimitingTextInputFormatter(9)],
-          decoration: InputDecoration(
-            labelText: l.fieldOdometer,
-            hintText: l.fieldOdometerHint,
-            suffixText: l.distanceShort(_distance),
-          ),
-        ),
-        if (fuels.length > 1) ...[
-          const SizedBox(height: DsSpacing.lg),
-          _FieldLabel(l.fieldFuelType),
-          Wrap(
-            spacing: DsSpacing.xs,
-            runSpacing: DsSpacing.xs,
-            children: [
-              for (final fuel in fuels)
-                ChoiceChip(
-                  label: Text(l.fuel(fuel)),
-                  selected: fuel == _fuel,
-                  onSelected: (_) => setState(() => _fuel = fuel),
-                ),
-            ],
-          ),
-        ],
         const SizedBox(height: DsSpacing.md),
         DsCard(
           padding: EdgeInsets.zero,
@@ -657,63 +605,6 @@ class _ChoiceCard extends StatelessWidget {
   }
 }
 
-class _TypeCard extends StatelessWidget {
-  const _TypeCard({
-    required this.type,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final VehicleType type;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.ds;
-    return Material(
-      color: selected
-          ? colors.brand.withValues(alpha: 0.12)
-          : colors.surfaceSolid,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(DsRadii.card - 4),
-        side: BorderSide(
-          color: selected ? colors.brand : colors.outline,
-          width: selected ? 2 : 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: DsSpacing.md),
-          child: Column(
-            children: [
-              Icon(
-                vehicleIcon(type),
-                size: 32,
-                color: selected ? colors.brand : colors.textSecondary,
-              ),
-              const SizedBox(height: DsSpacing.xs),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _PickerRow extends StatelessWidget {
   const _PickerRow({
     required this.label,
@@ -770,24 +661,6 @@ class _PickerRow extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: DsSpacing.xs),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(color: context.ds.textSecondary),
       ),
     );
   }

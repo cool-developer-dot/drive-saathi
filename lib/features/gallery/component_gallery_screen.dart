@@ -7,14 +7,18 @@ import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/widgets/action_tile.dart';
+import '../../core/widgets/date_tile.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/glass_surface.dart';
+import '../../core/widgets/keypad_field.dart';
 import '../../core/widgets/numeric_keypad.dart';
 import '../../core/widgets/pill_button.dart';
 import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/spending_bar_chart.dart';
 import '../../core/widgets/stat_chip.dart';
+import '../../core/widgets/undo_snack_bar.dart';
+import '../../core/widgets/vehicle_fields.dart';
 import '../../core/widgets/vehicle_switcher_pill.dart';
 import '../../domain/enums.dart';
 import '../dashboard/dashboard_snapshot.dart';
@@ -256,6 +260,60 @@ class _ComponentGalleryScreenState
             color: colors.surfaceMuted,
             padding: const EdgeInsets.all(DsSpacing.xs),
             child: NumericKeypad(onKey: (_) {}, digitStyle: f.digitStyle),
+          ),
+          const _Title('Form fields'),
+          KeypadField(
+            label: 'Amount paid',
+            value: '3,000',
+            prefix: 'Rs',
+            focused: true,
+            large: true,
+            onTap: () {},
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          KeypadField(
+            label: 'Odometer reading',
+            value: '42,600',
+            suffix: 'km',
+            focused: false,
+            calculatedLabel: 'Estimated',
+            onTap: () {},
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          DateTile(label: 'Date', value: 'Today', onTap: () {}),
+          const _Title('Vehicle type'),
+          Row(
+            children: [
+              for (final (type, label) in [
+                (VehicleType.car, 'Car'),
+                (VehicleType.bike, 'Bike'),
+                (VehicleType.ev, 'EV'),
+              ]) ...[
+                if (type != VehicleType.car)
+                  const SizedBox(width: DsSpacing.sm),
+                Expanded(
+                  child: VehicleTypeCard(
+                    type: type,
+                    label: label,
+                    selected: type == VehicleType.car,
+                    onTap: () {},
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const _Title('Undo message'),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: PillButton(
+              label: 'Show',
+              onPressed: () => showUndoSnackBar(
+                ScaffoldMessenger.of(context),
+                message: 'Fill-up deleted',
+                undoLabel: 'Undo',
+                onUndo: () {},
+              ),
+            ),
           ),
           const _Title('Empty state'),
           DsCard(
