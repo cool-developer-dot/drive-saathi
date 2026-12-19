@@ -22,7 +22,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "() => _uuid.v4()",
+            "default_client_dart": "() => rowIdGenerator.v4()",
             "dsl_features": []
           },
           {
@@ -32,7 +32,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -42,7 +42,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -156,7 +156,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "() => _uuid.v4()",
+            "default_client_dart": "() => rowIdGenerator.v4()",
             "dsl_features": []
           },
           {
@@ -166,7 +166,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -176,7 +176,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -360,7 +360,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "() => _uuid.v4()",
+            "default_client_dart": "() => rowIdGenerator.v4()",
             "dsl_features": []
           },
           {
@@ -370,7 +370,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -380,7 +380,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -516,7 +516,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "() => _uuid.v4()",
+            "default_client_dart": "() => rowIdGenerator.v4()",
             "dsl_features": []
           },
           {
@@ -526,7 +526,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -536,7 +536,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -672,7 +672,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "() => _uuid.v4()",
+            "default_client_dart": "() => rowIdGenerator.v4()",
             "dsl_features": []
           },
           {
@@ -682,7 +682,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -692,7 +692,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -853,7 +853,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "_nowUtc",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           }
         ],
