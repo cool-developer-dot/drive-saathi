@@ -7,10 +7,16 @@ import '../domain/preferences.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/fuel/add_fuel_screen.dart';
 import '../features/gallery/component_gallery_screen.dart';
+import '../features/history/history_screen.dart';
+import '../features/logs/expense_screen.dart';
+import '../features/logs/odometer_screen.dart';
+import '../features/logs/service_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/shell/placeholder_screen.dart';
+import '../features/vehicles/vehicle_form_screen.dart';
+import '../features/vehicles/vehicles_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 
@@ -70,11 +76,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.history,
-                builder: (context, state) => PlaceholderScreen(
-                  title: context.l10n.navHistory,
-                  icon: Icons.receipt_long_rounded,
-                  week: 2,
-                ),
+                builder: (context, state) => const HistoryScreen(),
               ),
             ],
           ),
@@ -107,15 +109,35 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.addFuel,
         pageBuilder: (context, state) =>
-            const MaterialPage(fullscreenDialog: true, child: AddFuelScreen()),
+            _formPage(AddFuelScreen(editId: state.uri.queryParameters['id'])),
+      ),
+      GoRoute(
+        path: AppRoutes.addExpense,
+        pageBuilder: (context, state) =>
+            _formPage(ExpenseScreen(editId: state.uri.queryParameters['id'])),
+      ),
+      GoRoute(
+        path: AppRoutes.addService,
+        pageBuilder: (context, state) =>
+            _formPage(ServiceScreen(editId: state.uri.queryParameters['id'])),
+      ),
+      GoRoute(
+        path: AppRoutes.addOdometer,
+        pageBuilder: (context, state) =>
+            _formPage(OdometerScreen(editId: state.uri.queryParameters['id'])),
       ),
       GoRoute(
         path: AppRoutes.vehicles,
-        builder: (context, state) => PlaceholderScreen(
-          title: context.l10n.navVehicles,
-          icon: Icons.directions_car_rounded,
-          week: 2,
-          showAppBar: true,
+        builder: (context, state) => const VehiclesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.addVehicle,
+        pageBuilder: (context, state) => _formPage(const VehicleFormScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.editVehicle,
+        pageBuilder: (context, state) => _formPage(
+          VehicleFormScreen(editId: state.uri.queryParameters['id']),
         ),
       ),
       GoRoute(
@@ -135,6 +157,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// Forms slide up and close with an X.
+Page<void> _formPage(Widget child) =>
+    MaterialPage(fullscreenDialog: true, child: child);
 
 class _LoadingScreen extends StatelessWidget {
   const _LoadingScreen();

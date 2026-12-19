@@ -1,4 +1,3 @@
-import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,22 +5,27 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../core/l10n/labels.dart';
-import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/theme/typography.dart';
+import '../../core/widgets/date_tile.dart';
 import '../../core/widgets/ds_card.dart';
+import '../../core/widgets/keypad_field.dart';
 import '../../core/widgets/numeric_keypad.dart';
-import '../../core/widgets/pill_button.dart';
+import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repositories/fuel_log_repository.dart';
-import '../../domain/country/country_profile.dart';
+import '../../domain/country/currency.dart';
 import '../../domain/enums.dart';
 import '../../domain/units.dart';
+import '../logs/log_form.dart';
+import '../logs/odometer_check.dart';
 import 'fuel_entry.dart';
 
 /// Log a fill-up in a few taps: type what you paid, the rest is worked out.
+/// With [editId] the same screen edits a saved fill-up.
 class AddFuelScreen extends ConsumerStatefulWidget {
-  const AddFuelScreen({super.key});
+  const AddFuelScreen({super.key, this.editId});
+
+  final String? editId;
 
   @override
   ConsumerState<AddFuelScreen> createState() => _AddFuelScreenState();
@@ -36,13 +40,73 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
   final _fieldKeys = {for (final field in FuelField.values) field: GlobalKey()};
   FuelType? _fuel;
   bool _fullTank = true;
+  bool _missedPrevious = false;
   bool _saving = false;
   bool _pricePrefilled = false;
+  bool _odometerPrefilled = false;
+  late DateTime _at;
+
+  /// The fill-up being edited and its vehicle, once loaded.
+  FuelLog? _editing;
+  Vehicle? _editingVehicle;
+
+  /// Each field as first shown when editing. A field left as it was keeps
+  /// its exact saved value: showing rounds (3 decimals to 2, km to miles).
+  Map<FuelField, String> _loadedRaw = const {};
+
+  bool get _isEdit => widget.editId != null;
 
   @override
   void initState() {
     super.initState();
     _entry.amountDecimals = ref.read(formattersProvider).currency.minorDigits;
+    _at = ref.read(clockProvider)();
+    if (_isEdit) _loadForEdit(widget.editId!);
+  }
+
+  Future<void> _loadForEdit(String id) async {
+    final log = await ref.read(fuelLogRepositoryProvider).findById(id);
+    final vehicle = log == null
+        ? null
+        : await ref.read(vehicleRepositoryProvider).findById(log.vehicleId);
+    if (!mounted) return;
+    if (log == null || vehicle == null) {
+      context.pop();
+      return;
+    }
+    final f = ref.read(formattersProvider);
+    final currency = CurrencyInfo.of(log.currency);
+    setState(() {
+      _editing = log;
+      _editingVehicle = vehicle;
+      _fuel = log.fuelType;
+      _fullTank = log.isFullTank;
+      _missedPrevious = log.missedPrevious;
+      _at = log.filledAt.toLocal();
+      _entry
+        ..amountDecimals = currency.minorDigits
+        ..load(
+          amount: currency.toMajor(log.totalMinor),
+          price: log.unitPriceMilli / 1000,
+          quantity: log.quantityMilli / 1000,
+          odometer: f.distanceValue(log.odometerM).round(),
+        );
+      _loadedRaw = {for (final f in FuelField.values) f: _entry.raw(f)};
+    });
+  }
+
+  /// Suggests today's odometer: the last reading plus the average daily
+  /// distance since.
+  Future<void> _prefillOdometer(Vehicle vehicle) async {
+    final timeline = await ref
+        .read(vehicleRepositoryProvider)
+        .timeline(vehicle.id);
+    final expected = timeline.expectedAt(_at.toUtc());
+    if (!mounted || expected == null) return;
+    final f = ref.read(formattersProvider);
+    setState(
+      () => _entry.setEstimatedOdometer(f.distanceValue(expected).round()),
+    );
   }
 
   void _focus(FuelField field) {
@@ -89,54 +153,90 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
     });
   }
 
+  Future<void> _pickDate() async {
+    final picked = await pickLogDate(
+      context,
+      current: _at,
+      now: ref.read(clockProvider)(),
+    );
+    if (picked != null && mounted) setState(() => _at = picked);
+  }
+
   Future<void> _save(Vehicle vehicle, FuelType fuel) async {
     final l = context.l10n;
     final f = ref.read(formattersProvider);
     final messenger = ScaffoldMessenger.of(context);
-
-    void tell(String message) => messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
 
     final amount = _entry.value(FuelField.amount);
     final price = _entry.value(FuelField.price);
     final quantity = _entry.value(FuelField.quantity);
     if (amount <= 0) {
       _focus(FuelField.amount);
-      tell(l.amountRequired);
+      showMessage(messenger, l.amountRequired);
       return;
     }
     if (price <= 0 && quantity <= 0) {
       _focus(FuelField.price);
-      tell(l.quantityRequired);
+      showMessage(messenger, l.quantityRequired);
       return;
     }
 
+    final editing = _editing;
+    bool unchanged(FuelField field) =>
+        editing != null && _entry.raw(field) == _loadedRaw[field];
     final odometer = _entry.value(FuelField.odometer);
-    final odometerM = odometer > 0
+    final odometerM = unchanged(FuelField.odometer)
+        ? editing!.odometerM
+        : odometer > 0
         ? (UnitConversions.displayToKm(odometer, f.distanceUnit) * 1000).round()
-        : vehicle.odometerM;
+        : editing?.odometerM ?? vehicle.odometerM;
 
     setState(() => _saving = true);
     try {
-      await ref
-          .read(fuelLogRepositoryProvider)
-          .add(
-            FuelLogInput(
-              vehicleId: vehicle.id,
-              filledAt: ref.read(clockProvider)(),
-              odometerM: odometerM,
-              fuelType: fuel,
-              quantityMilli: (quantity * 1000).round(),
-              unitPriceMilli: (price * 1000).round(),
-              totalMinor: f.currency.toMinor(amount),
-              currency: f.currency.code,
-              isFullTank: _fullTank,
-            ),
-          );
+      final decision = await checkOdometer(
+        context,
+        ref,
+        vehicleId: vehicle.id,
+        at: _at,
+        odometerM: odometerM,
+        editingId: widget.editId,
+      );
+      if (decision == OdometerDecision.fix) {
+        _focus(FuelField.odometer);
+        return;
+      }
+      final currency = _editing == null
+          ? f.currency
+          : CurrencyInfo.of(_editing!.currency);
+      final input = FuelLogInput(
+        vehicleId: vehicle.id,
+        filledAt: _at,
+        odometerM: odometerM,
+        fuelType: fuel,
+        quantityMilli: unchanged(FuelField.quantity)
+            ? editing!.quantityMilli
+            : (quantity * 1000).round(),
+        unitPriceMilli: unchanged(FuelField.price)
+            ? editing!.unitPriceMilli
+            : (price * 1000).round(),
+        totalMinor: unchanged(FuelField.amount)
+            ? editing!.totalMinor
+            : currency.toMinor(amount),
+        currency: currency.code,
+        isFullTank: _fullTank,
+        missedPrevious: _missedPrevious,
+        note: _editing?.note,
+      );
+      final repository = ref.read(fuelLogRepositoryProvider);
+      final meterReset = decision == OdometerDecision.meterReset;
+      if (_isEdit) {
+        await repository.update(widget.editId!, input, meterReset: meterReset);
+      } else {
+        await repository.add(input, meterReset: meterReset);
+      }
       ref.invalidate(lastFuelPriceProvider(fuel));
       HapticFeedback.mediumImpact();
-      tell(l.fuelSaved);
+      showMessage(messenger, _isEdit ? l.changesSaved : l.fuelSaved);
       if (mounted) context.pop();
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -147,30 +247,38 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final f = ref.watch(formattersProvider);
-    final vehicle = switch (ref.watch(activeVehicleProvider)) {
+    final active = switch (ref.watch(activeVehicleProvider)) {
       AsyncData(:final value) => value,
       _ => null,
     };
-    final prefs = switch (ref.watch(preferencesProvider)) {
-      AsyncData(:final value) => value,
-      _ => null,
-    };
-    final country =
-        CountryProfile.byCode(prefs?.countryCode) ?? CountryProfile.fallback;
+    final vehicle = _isEdit ? _editingVehicle : active;
+    final country = ref.watch(countryProfileProvider);
     final fuels = (vehicle?.type ?? VehicleType.car).fuelsFrom(
       country.fuelTypes,
     );
 
-    if (_fuel == null && vehicle != null) {
-      _fuel = fuels.contains(vehicle.primaryFuel)
-          ? vehicle.primaryFuel
-          : fuels.first;
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _prefillPrice(_fuel!),
-      );
+    if (!_isEdit && vehicle != null) {
+      if (_fuel == null) {
+        _fuel = fuels.contains(vehicle.primaryFuel)
+            ? vehicle.primaryFuel
+            : fuels.first;
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _prefillPrice(_fuel!),
+        );
+      }
+      if (!_odometerPrefilled) {
+        _odometerPrefilled = true;
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _prefillOdometer(vehicle),
+        );
+      }
     }
     final fuel = _fuel ?? fuels.first;
+    // A fuel this country's list no longer has (edited after a move) still
+    // shows, so editing never changes it by accident.
+    final fuelOptions = fuels.contains(fuel) ? fuels : [...fuels, fuel];
     final unit = l.energyUnit(fuel.unit);
+    final loading = _isEdit && _editing == null;
 
     Widget field(
       FuelField which,
@@ -179,7 +287,8 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
       String? suffix,
       bool large = false,
     }) {
-      return FuelEntryTile(
+      final estimated = which == FuelField.odometer && _entry.odometerEstimated;
+      return KeypadField(
         key: _fieldKeys[which],
         label: label,
         value: _entry.display(which, f),
@@ -187,7 +296,11 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
         suffix: suffix,
         large: large,
         focused: _focused == which,
-        calculatedLabel: _entry.isDerived(which) ? l.calculatedLabel : null,
+        calculatedLabel: estimated
+            ? l.estimatedLabel
+            : _entry.isDerived(which)
+            ? l.calculatedLabel
+            : null,
         placeholder: f.digits('0'),
         onTap: () {
           HapticFeedback.selectionClick();
@@ -196,95 +309,69 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: l.actionClose,
-          icon: const Icon(Icons.close_rounded),
-          onPressed: () => context.pop(),
-        ),
-        title: Text(l.addFuelTitle),
+    return LogFormScaffold(
+      title: _isEdit ? l.editFuelTitle : l.addFuelTitle,
+      hasVehicle: vehicle != null || _isEdit,
+      onSave: vehicle == null || _saving || loading
+          ? null
+          : () => _save(vehicle, fuel),
+      keypad: NumericKeypad(
+        onKey: _onKey,
+        onClear: () => setState(() => _entry.clear(_focused)),
+        digitStyle: f.digitStyle,
+        allowDecimal: _focused != FuelField.odometer,
+        keyHeight: keypadKeyHeight(context),
       ),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  DsSpacing.page,
-                  0,
-                  DsSpacing.page,
-                  DsSpacing.md,
+      children: loading
+          ? const []
+          : [
+              if (fuelOptions.length > 1) ...[
+                ChipStrip<FuelType>(
+                  options: fuelOptions,
+                  selected: fuel,
+                  label: l.fuel,
+                  onSelected: _selectFuel,
                 ),
+                const SizedBox(height: DsSpacing.md),
+              ],
+              field(
+                FuelField.amount,
+                l.fieldAmountPaid,
+                prefix: f.currency.symbol,
+                large: true,
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              Row(
                 children: [
-                  if (fuels.length > 1) ...[
-                    // One row that scrolls sideways if needed: a second row of
-                    // chips pushes Full tank under the keypad on short phones.
-                    // Runs to the screen edges so a chip that does not fit is
-                    // cut by the screen, not by the page margin.
-                    OverflowBox(
-                      maxWidth: MediaQuery.sizeOf(context).width,
-                      fit: OverflowBoxFit.deferToChild,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: DsSpacing.page,
-                        ),
-                        child: Row(
-                          children: [
-                            for (final option in fuels) ...[
-                              if (option != fuels.first)
-                                const SizedBox(width: DsSpacing.xs),
-                              ChoiceChip(
-                                label: Text(l.fuel(option)),
-                                selected: option == fuel,
-                                showCheckmark: false,
-                                onSelected: (_) => _selectFuel(option),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+                  Expanded(
+                    child: field(
+                      FuelField.price,
+                      l.fieldPricePerUnit(unit),
+                      prefix: f.currency.symbol,
                     ),
-                    const SizedBox(height: DsSpacing.md),
-                  ],
-                  field(
-                    FuelField.amount,
-                    l.fieldAmountPaid,
-                    prefix: f.currency.symbol,
-                    large: true,
                   ),
-                  const SizedBox(height: DsSpacing.sm),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: field(
-                          FuelField.price,
-                          l.fieldPricePerUnit(unit),
-                          prefix: f.currency.symbol,
-                        ),
-                      ),
-                      const SizedBox(width: DsSpacing.sm),
-                      Expanded(
-                        child: field(
-                          FuelField.quantity,
-                          l.fieldQuantity,
-                          suffix: unit,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: field(
+                      FuelField.quantity,
+                      l.fieldQuantity,
+                      suffix: unit,
+                    ),
                   ),
-                  const SizedBox(height: DsSpacing.sm),
-                  field(
-                    FuelField.odometer,
-                    l.fieldOdometerOptional,
-                    suffix: l.distanceShort(f.distanceUnit),
-                  ),
-                  const SizedBox(height: DsSpacing.sm),
-                  DsCard(
-                    padding: EdgeInsets.zero,
-                    child: SwitchListTile(
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              field(
+                FuelField.odometer,
+                l.fieldOdometerOptional,
+                suffix: l.distanceShort(f.distanceUnit),
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              DsCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    SwitchListTile(
                       value: _fullTank,
                       onChanged: (value) => setState(() => _fullTank = value),
                       title: Text(l.fullTankTitle),
@@ -293,241 +380,27 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
                         borderRadius: BorderRadius.circular(DsRadii.card),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              color: context.ds.surfaceMuted,
-              padding: const EdgeInsets.fromLTRB(
-                DsSpacing.sm,
-                DsSpacing.xs,
-                DsSpacing.sm,
-                DsSpacing.sm,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  NumericKeypad(
-                    onKey: _onKey,
-                    onClear: () => setState(() => _entry.clear(_focused)),
-                    digitStyle: f.digitStyle,
-                    allowDecimal: _focused != FuelField.odometer,
-                    // Shorter keys on short phones so the form above keeps
-                    // room: 832 dp tall (Galaxy A17) and 640 dp (5.5-inch).
-                    keyHeight: switch (MediaQuery.sizeOf(context).height) {
-                      < 700 => 40,
-                      < 860 => 46,
-                      _ => 52,
-                    },
-                  ),
-                  const SizedBox(height: DsSpacing.xs),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: DsSpacing.xxs,
-                    ),
-                    child: PillButton(
-                      label: l.actionSave,
-                      icon: Icons.check_rounded,
-                      expand: true,
-                      onPressed: vehicle == null || _saving
-                          ? null
-                          : () => _save(vehicle, fuel),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One tappable number field; the keypad types into whichever is focused.
-class FuelEntryTile extends StatelessWidget {
-  const FuelEntryTile({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.focused,
-    required this.onTap,
-    this.prefix,
-    this.suffix,
-    this.large = false,
-    this.calculatedLabel,
-    this.placeholder = '0',
-  });
-
-  final String label;
-  final String placeholder;
-  final String value;
-  final bool focused;
-  final VoidCallback onTap;
-
-  /// Currency symbol, always shown left of the number ("Rs 5,000").
-  final String? prefix;
-
-  /// Unit, shown after the number in reading order ("18.32 L").
-  final String? suffix;
-  final bool large;
-  final String? calculatedLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.ds;
-    final text = Theme.of(context).textTheme;
-    final valueStyle =
-        figureStyle(
-          large ? text.headlineLarge! : text.titleLarge!,
-          weight: large ? FontWeight.w700 : FontWeight.w600,
-        ).copyWith(
-          color: value.isEmpty ? colors.textSecondary : colors.textPrimary,
-        );
-
-    final unitStyle = text.titleSmall?.copyWith(color: colors.textSecondary);
-
-    return Semantics(
-      textField: true,
-      focused: focused,
-      label: label,
-      value: value,
-      child: Material(
-        color: colors.surfaceSolid,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(DsRadii.card - 4),
-          side: BorderSide(
-            color: focused ? colors.brand : colors.outline,
-            width: focused ? 2 : 1,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: DsSpacing.md,
-              vertical: large ? DsSpacing.md : DsSpacing.sm,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.labelMedium?.copyWith(
-                          color: colors.textSecondary,
-                        ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      value: _missedPrevious,
+                      onChanged: (value) =>
+                          setState(() => _missedPrevious = value),
+                      title: Text(l.missedFillTitle),
+                      subtitle: Text(l.missedFillBody),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(DsRadii.card),
                       ),
                     ),
-                    if (calculatedLabel != null && value.isNotEmpty)
-                      Text(
-                        calculatedLabel!,
-                        style: text.labelSmall?.copyWith(color: colors.brand),
-                      ),
                   ],
                 ),
-                const SizedBox(height: DsSpacing.xxs),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    // Numbers read left to right in every language.
-                    Flexible(
-                      child: Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            if (prefix != null) ...[
-                              Text(prefix!, style: unitStyle),
-                              const SizedBox(width: DsSpacing.xxs + 2),
-                            ],
-                            Flexible(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  value.isEmpty ? placeholder : value,
-                                  style: valueStyle,
-                                  softWrap: false,
-                                ),
-                              ),
-                            ),
-                            if (focused)
-                              _Caret(
-                                height: large ? 30 : 22,
-                                color: colors.brand,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (suffix != null) ...[
-                      const SizedBox(width: DsSpacing.xxs + 2),
-                      Text(suffix!, style: unitStyle),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Caret extends StatefulWidget {
-  const _Caret({required this.height, required this.color});
-
-  final double height;
-  final Color color;
-
-  @override
-  State<_Caret> createState() => _CaretState();
-}
-
-class _CaretState extends State<_Caret> with SingleTickerProviderStateMixin {
-  late final AnimationController _blink = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1000),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _blink.stop();
-      _blink.value = 1;
-    } else if (!_blink.isAnimating) {
-      _blink.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _blink.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _blink,
-      child: Container(
-        margin: const EdgeInsetsDirectional.only(start: 2),
-        width: 2,
-        height: widget.height,
-        color: widget.color,
-      ),
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              DateTile(
+                label: l.fieldDate,
+                value: logDateLabel(context, f, _at, ref.read(clockProvider)()),
+                onTap: _pickDate,
+              ),
+            ],
     );
   }
 }

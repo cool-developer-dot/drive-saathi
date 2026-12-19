@@ -6,14 +6,17 @@ import '../core/format/app_formatters.dart';
 import '../data/db/app_database.dart';
 import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
+import '../data/repositories/history_repository.dart';
 import '../data/repositories/odometer_repository.dart';
 import '../data/repositories/onboarding_service.dart';
 import '../data/repositories/service_repository.dart';
 import '../data/repositories/settings_store.dart';
 import '../data/repositories/vehicle_repository.dart';
 import '../domain/country/country_detector.dart';
+import '../domain/country/country_profile.dart';
 import '../domain/country/currency.dart';
 import '../domain/enums.dart';
+import '../domain/plan_limits.dart';
 import '../domain/preferences.dart';
 import '../platform/device_channel.dart';
 import 'flavor.dart';
@@ -145,6 +148,15 @@ final glassEnabledProvider = Provider<bool>((ref) {
   };
 });
 
+/// The driver's country, for names and choices that differ by country.
+final countryProfileProvider = Provider<CountryProfile>((ref) {
+  final code = _loaded(ref.watch(preferencesProvider))?.countryCode;
+  return CountryProfile.byCode(code) ?? CountryProfile.fallback;
+});
+
+/// How many vehicles may be added, or null for no limit. Tests override it.
+final vehicleLimitProvider = Provider<int?>((ref) => PlanLimits.vehicleLimit);
+
 final formattersProvider = Provider<AppFormatters>((ref) {
   final prefs =
       _loaded(ref.watch(preferencesProvider)) ?? const AppPreferences();
@@ -171,6 +183,20 @@ final activeVehicleProvider = StreamProvider<Vehicle?>((ref) {
             vehicles.firstOrNull,
       );
 });
+
+/// Every live vehicle, in the order the driver sees them.
+final vehiclesProvider = StreamProvider<List<Vehicle>>(
+  (ref) => ref.watch(vehicleRepositoryProvider).watchActive(),
+);
+
+final historyRepositoryProvider = Provider<HistoryRepository>(
+  (ref) => HistoryRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Every log of every vehicle, newest first, kept up to date.
+final historyProvider = StreamProvider<HistoryData>(
+  (ref) => ref.watch(historyRepositoryProvider).watchAll(),
+);
 
 final lastFuelPriceProvider = FutureProvider.family<int?, FuelType>(
   (ref, fuelType) =>

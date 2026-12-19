@@ -18,8 +18,10 @@ import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/spending_bar_chart.dart';
 import '../../core/widgets/stat_chip.dart';
 import '../../core/widgets/vehicle_switcher_pill.dart';
+import '../../domain/country/country_profile.dart';
 import '../../domain/enums.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../vehicles/vehicle_switcher_sheet.dart';
 import 'dashboard_snapshot.dart';
 
 /// Answers three questions at a glance: what this vehicle costs, how efficient
@@ -51,7 +53,7 @@ class DashboardScreen extends ConsumerWidget {
               name: vehicle?.name ?? l.defaultVehicleNameCar,
               plate: vehicle?.plate,
               type: vehicle?.type ?? VehicleType.car,
-              onTap: () => context.push(AppRoutes.vehicles),
+              onTap: () => showVehicleSwitcher(context, ref),
             ),
           ),
           const SizedBox(width: DsSpacing.sm),
@@ -338,6 +340,7 @@ class _RecentCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final f = ref.watch(formattersProvider);
+    final naming = ref.watch(countryProfileProvider).expenseNaming;
     return DsCard(
       padding: const EdgeInsets.fromLTRB(
         DsSpacing.md + 4,
@@ -353,7 +356,7 @@ class _RecentCard extends ConsumerWidget {
             onAction: () => context.go(AppRoutes.history),
           ),
           for (final item in items.take(5))
-            _ActivityRow(item: item, l: l, f: f),
+            _ActivityRow(item: item, l: l, f: f, naming: naming),
         ],
       ),
     );
@@ -361,7 +364,14 @@ class _RecentCard extends ConsumerWidget {
 }
 
 class _ActivityRow extends StatelessWidget {
-  const _ActivityRow({required this.item, required this.l, required this.f});
+  const _ActivityRow({
+    required this.item,
+    required this.l,
+    required this.f,
+    required this.naming,
+  });
+
+  final ExpenseNaming naming;
 
   final ActivityItem item;
   final AppLocalizations l;
@@ -381,7 +391,7 @@ class _ActivityRow extends StatelessWidget {
         category == ExpenseCategory.service
             ? Icons.build_rounded
             : Icons.receipt_long_rounded,
-        l.expenseCategory(category),
+        l.expenseCategory(category, naming: naming),
       ),
     };
 

@@ -32,6 +32,32 @@ class FuelEntry {
 
   bool touched(FuelField field) => _touched.contains(field);
 
+  /// The odometer shows a suggestion (last reading plus the average daily
+  /// distance) until the driver types over it.
+  bool odometerEstimated = false;
+
+  void setEstimatedOdometer(int whole) {
+    if (_touched.contains(FuelField.odometer)) return;
+    _raw[FuelField.odometer] = '$whole';
+    odometerEstimated = true;
+  }
+
+  /// Fills every field from a saved fill-up, as if typed, for editing.
+  void load({
+    required double amount,
+    required double price,
+    required double quantity,
+    required int odometer,
+  }) {
+    _raw[FuelField.amount] = _trim(amount.toStringAsFixed(amountDecimals));
+    _raw[FuelField.price] = _trim(price.toStringAsFixed(2));
+    _raw[FuelField.quantity] = _trim(quantity.toStringAsFixed(2));
+    _raw[FuelField.odometer] = '$odometer';
+    _touched.addAll(FuelField.values);
+    _computed = null;
+    odometerEstimated = false;
+  }
+
   double value(FuelField field) => double.tryParse(_raw[field]!) ?? 0;
 
   /// The linked field currently being worked out from the other two.
@@ -55,8 +81,8 @@ class FuelEntry {
   };
 
   void type(FuelField field, String key) {
-    // Typing over a worked-out value replaces it.
-    var text = isDerived(field) ? '' : _raw[field]!;
+    // Typing over a worked-out or estimated value replaces it.
+    var text = isDerived(field) || _isEstimate(field) ? '' : _raw[field]!;
     final decimals = _decimalsFor(field);
 
     if (key == '.') {
@@ -79,8 +105,16 @@ class FuelEntry {
   void backspace(FuelField field) {
     final text = _raw[field]!;
     if (text.isEmpty) return;
-    _commit(field, isDerived(field) ? '' : text.substring(0, text.length - 1));
+    _commit(
+      field,
+      isDerived(field) || _isEstimate(field)
+          ? ''
+          : text.substring(0, text.length - 1),
+    );
   }
+
+  bool _isEstimate(FuelField field) =>
+      field == FuelField.odometer && odometerEstimated;
 
   void clear(FuelField field) => _commit(field, '');
 
@@ -98,6 +132,7 @@ class FuelEntry {
   void _commit(FuelField field, String text) {
     _raw[field] = text;
     _touched.add(field);
+    if (field == FuelField.odometer) odometerEstimated = false;
     if (_computed == field) _computed = null;
     if (_linked.contains(field)) {
       _recent
