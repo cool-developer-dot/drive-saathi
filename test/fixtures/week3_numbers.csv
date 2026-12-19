@@ -1,0 +1,32 @@
+id,vehicle,type,at_utc,odometer_km,fuel,quantity,full_tank,missed_previous,meter_reset,category,amount,currency,deleted,edited_from,note
+V1,V1,vehicle,2026-09-30T07:00:00Z,50000,petrol,,,,,car,,,,,Toyota Corolla added with its starting odometer
+V2,V2,vehicle,2026-09-30T07:30:00Z,12000,petrol,,,,,bike,,,,,Honda CD 70 added with its starting odometer
+C01,V1,fuel,2026-10-02T06:00:00Z,50400,petrol,35.000,yes,no,,,9551.15,PKR,,,Full tank
+C02,V1,expense,2026-10-10T09:00:00Z,,,,,,,parking,200.00,PKR,,,
+C03,V1,fuel,2026-10-14T05:30:00Z,50700,petrol,15.000,no,no,,,4093.35,PKR,,,Partial fill-up
+C04,V1,fuel,2026-10-20T12:00:00Z,50950,petrol,25.000,yes,no,,,6822.25,PKR,,,Full tank closes 550 km on 40 L
+C05,V1,service,2026-10-25T08:00:00Z,51000,,,,,,oilChange,6500.00,PKR,,,
+C06,V1,fuel,2026-10-31T20:00:00Z,51300,petrol,28.000,yes,no,,,7432.60,PKR,,,UTC 31 Oct but 1 Nov 01:00 in Karachi
+C07,V1,fuel,2026-11-08T07:00:00Z,51700,petrol,30.000,yes,yes,,,7963.50,PKR,,,Missed the fill-up before: no mileage across the gap
+C08,V1,expense,2026-11-12T10:00:00Z,,,,,,,tokenTax,10500.00,PKR,,,
+C09,V1,fuel,2026-11-18T13:00:00Z,52100,petrol,30.000,yes,no,,,7963.50,PKR,,,
+C10,V1,fuel,2026-11-22T06:00:00Z,52410,petrol,23.500,yes,no,,,6238.08,PKR,,odometer 25410; quantity 32.500; amount 8627.13,Edited after a typo
+C11,V1,fuel,2026-11-26T09:00:00Z,52700,petrol,20.000,yes,no,,,5309.00,PKR,yes,,Deleted: counts nowhere
+C12,V1,expense,2026-11-28T15:00:00Z,,,,,,,toll,50.00,AED,,,Another currency: left out of totals
+C13,V1,fuel,2026-11-30T19:30:00Z,52900,petrol,35.000,yes,no,,,9037.00,PKR,,,UTC 30 Nov but 1 Dec 00:30 in Karachi
+C14,V1,odometer,2026-12-04T08:00:00Z,53050,,,,,,,,,,,Last reading on the old meter
+C15,V1,odometer,2026-12-05T08:00:00Z,150,,,,,yes,,,,,,Meter replaced: new meter shows 150
+C16,V1,fuel,2026-12-08T10:00:00Z,420,petrol,27.000,yes,no,,,6971.40,PKR,,,First full tank on the new meter
+C17,V1,expense,2026-12-12T11:00:00Z,,,,,,,repair,3250.00,PKR,,,
+C18,V1,fuel,2026-12-16T07:00:00Z,780,petrol,25.000,yes,no,,,6455.00,PKR,,,
+C19,V1,expense,2026-12-20T09:00:00Z,,,,,,,insurance,45000.00,PKR,,,
+B01,V2,fuel,2026-10-05T04:00:00Z,12150,petrol,3.500,yes,no,,,955.12,PKR,,,
+B02,V2,fuel,2026-10-19T04:00:00Z,12330,petrol,3.000,yes,no,,,818.67,PKR,,,
+B10,V2,expense,2026-10-31T19:30:00Z,,,,,,,parking,100.00,PKR,,,UTC 31 Oct but 1 Nov 00:30 in Karachi
+B03,V2,fuel,2026-11-03T04:00:00Z,12450,petrol,1.500,no,no,,,398.18,PKR,,,Partial fill-up
+B04,V2,fuel,2026-11-15T04:00:00Z,12640,petrol,4.000,yes,no,,,1061.80,PKR,,,
+B05,V2,expense,2026-11-20T08:00:00Z,,,,,,,challan,500.00,PKR,,,
+B06,V2,service,2026-12-01T06:00:00Z,12700,,,,,,oilChange,1200.00,PKR,,,
+B07,V2,fuel,2026-12-10T05:00:00Z,12950,petrol,4.800,yes,no,,,1239.36,PKR,,,
+B09,V2,service,2026-12-14T06:00:00Z,12990,,,,,,generalService,,,,,Free check-up: no cost
+B08,V2,odometer,2026-12-18T07:00:00Z,13020,,,,,,,,,,,
