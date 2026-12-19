@@ -99,6 +99,29 @@ void main() {
     expect(continueAction(tester), isNotNull);
   });
 
+  testWidgets('picking another country drops "Detected from your SIM"', (
+    tester,
+  ) async {
+    await openRegionStep(tester, const RegionHints(simCountry: 'us'));
+    expect(find.text(en.regionSourceSim), findsOneWidget);
+
+    await tester.tap(find.text('United States'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Saudi Arabia').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text(en.regionSourceSim), findsNothing);
+    expect(find.text(en.regionSourceUnknown), findsOneWidget);
+    expect(find.textContaining('SAR ·'), findsOneWidget);
+
+    // Going back to the detected country brings the SIM line back.
+    await tester.tap(find.text('Saudi Arabia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('United States').last);
+    await tester.pumpAndSettle();
+    expect(find.text(en.regionSourceSim), findsOneWidget);
+  });
+
   testWidgets('roaming: suggests where the phone is, one tap to switch', (
     tester,
   ) async {

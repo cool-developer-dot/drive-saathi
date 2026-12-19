@@ -252,13 +252,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
 
     // One short line under the title; guesses are tinted so they get read.
-    final message = switch (source) {
-      RegionSource.sim => l.regionSourceSim,
-      RegionSource.network => l.regionSourceNetwork,
-      RegionSource.roaming => l.regionSourceRoaming,
-      RegionSource.timeZone => l.regionSourceTimeZone,
-      RegionSource.unknown => l.regionSourceUnknown,
-    };
+    // Once the user picks another country, "Detected from your SIM" is no
+    // longer true, so the neutral line takes its place.
+    final pickedOther =
+        _regionTouched &&
+        country != null &&
+        country.code != detected?.profile?.code;
+    final message = pickedOther
+        ? l.regionSourceUnknown
+        : switch (source) {
+            RegionSource.sim => l.regionSourceSim,
+            RegionSource.network => l.regionSourceNetwork,
+            RegionSource.roaming => l.regionSourceRoaming,
+            RegionSource.timeZone => l.regionSourceTimeZone,
+            RegionSource.unknown => l.regionSourceUnknown,
+          };
 
     Future<void> pickCountry() async {
       final code = await showOptionSheet<String>(

@@ -3,6 +3,7 @@ import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/domain/country/country_detector.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
+import 'package:drive_saathi/features/fuel/add_fuel_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -118,6 +119,31 @@ void main() {
             .push(AppRoutes.addFuel);
         await tester.pumpAndSettle();
         expectTappable(l.actionSave);
+
+        // Every box scrolls fully into view above the keypad when tapped.
+        final form = tester.getRect(find.byType(ListView).first);
+        final list = find.byType(ListView).first;
+        for (var i = 0; i < 4; i++) {
+          final tile = find.byType(FuelEntryTile).at(i);
+          // Scroll by hand until a strip of the box shows, as a user would,
+          // then tap that strip; the app must bring the whole box into view.
+          Rect shown() => tile.evaluate().isEmpty
+              ? Rect.zero
+              : tester.getRect(tile).intersect(form);
+          for (var n = 0; n < 20 && shown().height < 12; n++) {
+            await tester.drag(list, const Offset(0, -40));
+            await tester.pumpAndSettle();
+          }
+          await tester.tapAt(shown().center);
+          await tester.pumpAndSettle();
+          final rect = tester.getRect(tile);
+          expect(rect.top, greaterThanOrEqualTo(form.top - 0.5), reason: '$i');
+          expect(
+            rect.bottom,
+            lessThanOrEqualTo(form.bottom + 0.5),
+            reason: '$i',
+          );
+        }
       });
     }
   }

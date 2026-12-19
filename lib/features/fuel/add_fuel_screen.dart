@@ -30,6 +30,10 @@ class AddFuelScreen extends ConsumerStatefulWidget {
 class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
   final _entry = FuelEntry();
   FuelField _focused = FuelField.amount;
+
+  /// One key per field so the form can scroll the one being typed into
+  /// above the keypad; on a 5.5-inch phone the keypad covers part of it.
+  final _fieldKeys = {for (final field in FuelField.values) field: GlobalKey()};
   FuelType? _fuel;
   bool _fullTank = true;
   bool _saving = false;
@@ -39,6 +43,20 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
   void initState() {
     super.initState();
     _entry.amountDecimals = ref.read(formattersProvider).currency.minorDigits;
+  }
+
+  void _focus(FuelField field) {
+    setState(() => _focused = field);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _fieldKeys[field]?.currentContext;
+      if (target == null || !target.mounted) return;
+      Scrollable.ensureVisible(
+        target,
+        duration: DsMotion.of(context, DsMotion.fast),
+        curve: DsMotion.standard,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
   }
 
   Future<void> _prefillPrice(FuelType fuel) async {
@@ -84,12 +102,12 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
     final price = _entry.value(FuelField.price);
     final quantity = _entry.value(FuelField.quantity);
     if (amount <= 0) {
-      setState(() => _focused = FuelField.amount);
+      _focus(FuelField.amount);
       tell(l.amountRequired);
       return;
     }
     if (price <= 0 && quantity <= 0) {
-      setState(() => _focused = FuelField.price);
+      _focus(FuelField.price);
       tell(l.quantityRequired);
       return;
     }
@@ -162,6 +180,7 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
       bool large = false,
     }) {
       return FuelEntryTile(
+        key: _fieldKeys[which],
         label: label,
         value: _entry.display(which, f),
         prefix: prefix,
@@ -172,7 +191,7 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
         placeholder: f.digits('0'),
         onTap: () {
           HapticFeedback.selectionClick();
-          setState(() => _focused = which);
+          _focus(which);
         },
       );
     }
@@ -294,11 +313,13 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
                     onClear: () => setState(() => _entry.clear(_focused)),
                     digitStyle: f.digitStyle,
                     allowDecimal: _focused != FuelField.odometer,
-                    // Shorter keys on short phones (e.g. 832 dp tall) so the
-                    // form above keeps Full tank in view.
-                    keyHeight: MediaQuery.sizeOf(context).height < 860
-                        ? 46
-                        : 52,
+                    // Shorter keys on short phones so the form above keeps
+                    // room: 832 dp tall (Galaxy A17) and 640 dp (5.5-inch).
+                    keyHeight: switch (MediaQuery.sizeOf(context).height) {
+                      < 700 => 40,
+                      < 860 => 46,
+                      _ => 52,
+                    },
                   ),
                   const SizedBox(height: DsSpacing.xs),
                   Padding(
