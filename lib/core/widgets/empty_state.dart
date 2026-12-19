@@ -26,7 +26,7 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
-    return Center(
+    final content = Center(
       child: Padding(
         padding: const EdgeInsets.all(DsSpacing.xl),
         child: Column(
@@ -63,6 +63,19 @@ class EmptyState extends StatelessWidget {
           ],
         ),
       ),
+    );
+    // Scrolls when a banner, large text or a small screen leaves too
+    // little room; otherwise centred as before.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (!constraints.hasBoundedHeight) return content;
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: content,
+          ),
+        );
+      },
     );
   }
 }
