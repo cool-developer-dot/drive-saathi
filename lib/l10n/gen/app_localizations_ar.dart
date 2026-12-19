@@ -623,4 +623,233 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderCustom => 'تذكير';
+
+  @override
+  String get remindersEmptyTitle => 'لا توجد تذكيرات بعد';
+
+  @override
+  String get remindersEmptyBody =>
+      'أضف مواعيد تغيير الزيت والتأمين والرسوم، وسيذكّرك DriveSaathi في الوقت المناسب.';
+
+  @override
+  String get actionAddReminder => 'إضافة تذكير';
+
+  @override
+  String get addReminderTitle => 'تذكير جديد';
+
+  @override
+  String get editReminderTitle => 'تعديل التذكير';
+
+  @override
+  String get fieldReminderKind => 'نوع التذكير';
+
+  @override
+  String get fieldReminderName => 'الاسم';
+
+  @override
+  String get fieldReminderNameHint => 'مثلًا: غسيل السيارة';
+
+  @override
+  String get fieldTrackBy => 'التذكير حسب';
+
+  @override
+  String get trackByDate => 'التاريخ';
+
+  @override
+  String get trackByDistance => 'المسافة';
+
+  @override
+  String get trackByBoth => 'كلاهما';
+
+  @override
+  String get fieldDueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get fieldDueOdometer => 'عند قراءة العداد';
+
+  @override
+  String get fieldRepeats => 'التكرار';
+
+  @override
+  String get repeatOnce => 'مرة واحدة';
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كل $count شهرًا',
+      few: 'كل $count أشهر',
+      two: 'كل شهرين',
+      one: 'كل شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatEveryYear => 'كل سنة';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كل $count يومًا',
+      few: 'كل $count أيام',
+      two: 'كل يومين',
+      one: 'كل يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldRepeatDistance => 'التكرار كل (اختياري)';
+
+  @override
+  String get fieldReminderOn => 'التنبيهات مفعّلة';
+
+  @override
+  String get reminderSaved => 'تم حفظ التذكير';
+
+  @override
+  String get reminderDeleted => 'تم حذف التذكير';
+
+  @override
+  String get reminderMarkedDone => 'تم التسجيل كمنجز';
+
+  @override
+  String get actionMarkDone => 'تسجيل كمنجز';
+
+  @override
+  String get fieldDoneOn => 'تاريخ الإنجاز';
+
+  @override
+  String get fieldDoneOdometer => 'قراءة العداد حينها (اختياري)';
+
+  @override
+  String get nextDueTitle => 'الموعد التالي';
+
+  @override
+  String get nextDueNothing =>
+      'لا شيء مستحق بعد الآن. كان هذا التذكير لمرة واحدة.';
+
+  @override
+  String get actionSetDate => 'حدّد التاريخ';
+
+  @override
+  String get reminderNeedsDateHint => 'أضف التاريخ من أوراقك';
+
+  @override
+  String get stageDueSoon => 'مستحق قريبًا';
+
+  @override
+  String get stageLater => 'لاحقًا';
+
+  @override
+  String get stageNeedsDate => 'يحتاج إلى تاريخ';
+
+  @override
+  String get stageDone => 'منجز';
+
+  @override
+  String get stageOff => 'متوقف';
+
+  @override
+  String dueOnDate(String date) {
+    return 'مستحق في $date';
+  }
+
+  @override
+  String dueAtOdometer(String distance) {
+    return 'عند $distance';
+  }
+
+  @override
+  String everyDistance(String distance) {
+    return 'كل $distance';
+  }
+
+  @override
+  String doneOnDate(String date) {
+    return 'أُنجز في $date';
+  }
+
+  @override
+  String get errorDueOdometer => 'أدخل قراءة العداد التي يستحق عندها';
+
+  @override
+  String odometerNow(String distance) {
+    return 'الآن: $distance';
+  }
+
+  @override
+  String get notifAskTitle => 'هل تريد تنبيهات التذكير؟';
+
+  @override
+  String get notifAskBody =>
+      'سننبّهك قبل 7 أيام ويوم واحد من موعد التأمين والرسوم والصيانة.';
+
+  @override
+  String get actionAllow => 'السماح';
+
+  @override
+  String get actionNotNow => 'ليس الآن';
+
+  @override
+  String get notifOffBanner => 'التنبيهات متوقفة. ستظل تذكيراتك تظهر هنا.';
+
+  @override
+  String get actionTurnOn => 'تفعيل';
+
+  @override
+  String get notifChannelName => 'التذكيرات';
+
+  @override
+  String get notifChannelDescription =>
+      'تنبيهات قبل موعد التأمين والرسوم والصيانة';
+
+  @override
+  String alertDueInDays(String title, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'موعد $title بعد $days يومًا',
+      few: 'موعد $title بعد $days أيام',
+      two: 'موعد $title بعد يومين',
+      one: 'موعد $title غدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDateBody(String vehicle, String date) {
+    return '$vehicle · في $date';
+  }
+
+  @override
+  String alertKmTitle(String title) {
+    return 'حان موعد $title';
+  }
+
+  @override
+  String alertKmBody(String vehicle, String distance) {
+    return 'وصلت $vehicle إلى $distance.';
+  }
+
+  @override
+  String get devRunReminderCheck => 'تشغيل فحص التذكيرات الآن';
+
+  @override
+  String devReminderCheckDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اكتمل الفحص: $count تنبيهًا',
+      few: 'اكتمل الفحص: $count تنبيهات',
+      two: 'اكتمل الفحص: تنبيهان',
+      one: 'اكتمل الفحص: تنبيه واحد',
+      zero: 'اكتمل الفحص: لا تنبيهات',
+    );
+    return '$_temp0';
+  }
 }

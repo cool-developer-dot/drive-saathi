@@ -619,4 +619,224 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reminderCustom => 'یاد دہانی';
+
+  @override
+  String get remindersEmptyTitle => 'ابھی کوئی یاد دہانی نہیں';
+
+  @override
+  String get remindersEmptyBody =>
+      'آئل چینج، انشورنس اور ٹیکس کی تاریخیں شامل کریں۔ ڈرائیو ساتھی آپ کو وقت پر یاد دلائے گا۔';
+
+  @override
+  String get actionAddReminder => 'یاد دہانی شامل کریں';
+
+  @override
+  String get addReminderTitle => 'نئی یاد دہانی';
+
+  @override
+  String get editReminderTitle => 'یاد دہانی میں تبدیلی';
+
+  @override
+  String get fieldReminderKind => 'کس چیز کی یاد دہانی';
+
+  @override
+  String get fieldReminderName => 'نام';
+
+  @override
+  String get fieldReminderNameHint => 'مثلاً گاڑی کی دھلائی';
+
+  @override
+  String get fieldTrackBy => 'کس حساب سے یاد دلائیں';
+
+  @override
+  String get trackByDate => 'تاریخ';
+
+  @override
+  String get trackByDistance => 'فاصلہ';
+
+  @override
+  String get trackByBoth => 'دونوں';
+
+  @override
+  String get fieldDueDate => 'مقررہ تاریخ';
+
+  @override
+  String get fieldDueOdometer => 'اس میٹر ریڈنگ پر';
+
+  @override
+  String get fieldRepeats => 'دوبارہ';
+
+  @override
+  String get repeatOnce => 'ایک بار';
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ہر $count مہینے',
+      one: 'ہر مہینے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatEveryYear => 'ہر سال';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ہر $count دن',
+      one: 'ہر روز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldRepeatDistance => 'اتنے فاصلے بعد دوبارہ (اختیاری)';
+
+  @override
+  String get fieldReminderOn => 'الرٹ آن';
+
+  @override
+  String get reminderSaved => 'یاد دہانی محفوظ ہو گئی';
+
+  @override
+  String get reminderDeleted => 'یاد دہانی حذف ہو گئی';
+
+  @override
+  String get reminderMarkedDone => 'مکمل درج ہو گیا';
+
+  @override
+  String get actionMarkDone => 'مکمل درج کریں';
+
+  @override
+  String get fieldDoneOn => 'کب کیا';
+
+  @override
+  String get fieldDoneOdometer => 'اس وقت میٹر ریڈنگ (اختیاری)';
+
+  @override
+  String get nextDueTitle => 'اگلی بار';
+
+  @override
+  String get nextDueNothing =>
+      'مزید کچھ باقی نہیں۔ یہ یاد دہانی ایک بار کے لیے تھی۔';
+
+  @override
+  String get actionSetDate => 'تاریخ درج کریں';
+
+  @override
+  String get reminderNeedsDateHint => 'اپنے کاغذات سے تاریخ درج کریں';
+
+  @override
+  String get stageDueSoon => 'جلد';
+
+  @override
+  String get stageLater => 'بعد میں';
+
+  @override
+  String get stageNeedsDate => 'تاریخ درکار';
+
+  @override
+  String get stageDone => 'مکمل';
+
+  @override
+  String get stageOff => 'بند';
+
+  @override
+  String dueOnDate(String date) {
+    return '$date کو';
+  }
+
+  @override
+  String dueAtOdometer(String distance) {
+    return '$distance پر';
+  }
+
+  @override
+  String everyDistance(String distance) {
+    return 'ہر $distance';
+  }
+
+  @override
+  String doneOnDate(String date) {
+    return '$date کو مکمل';
+  }
+
+  @override
+  String get errorDueOdometer => 'وہ میٹر ریڈنگ درج کریں جس پر یہ واجب ہو';
+
+  @override
+  String odometerNow(String distance) {
+    return 'ابھی: $distance';
+  }
+
+  @override
+  String get notifAskTitle => 'یاد دہانی کے الرٹ چاہییں؟';
+
+  @override
+  String get notifAskBody =>
+      'انشورنس، ٹیکس اور سروس سے 7 دن اور 1 دن پہلے ہم آپ کو الرٹ کریں گے۔';
+
+  @override
+  String get actionAllow => 'اجازت دیں';
+
+  @override
+  String get actionNotNow => 'ابھی نہیں';
+
+  @override
+  String get notifOffBanner =>
+      'الرٹ بند ہیں۔ آپ کی یاد دہانیاں یہاں پھر بھی نظر آئیں گی۔';
+
+  @override
+  String get actionTurnOn => 'آن کریں';
+
+  @override
+  String get notifChannelName => 'یاد دہانیاں';
+
+  @override
+  String get notifChannelDescription => 'انشورنس، ٹیکس اور سروس سے پہلے الرٹ';
+
+  @override
+  String alertDueInDays(String title, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$title $days دن میں ہے',
+      one: '$title کل ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDateBody(String vehicle, String date) {
+    return '$vehicle · $date کو';
+  }
+
+  @override
+  String alertKmTitle(String title) {
+    return '$title کا وقت ہو گیا';
+  }
+
+  @override
+  String alertKmBody(String vehicle, String distance) {
+    return '$vehicle $distance تک پہنچ گئی ہے۔';
+  }
+
+  @override
+  String get devRunReminderCheck => 'یاد دہانی کی جانچ ابھی چلائیں';
+
+  @override
+  String devReminderCheckDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جانچ مکمل: $count الرٹ',
+      zero: 'جانچ مکمل: کوئی الرٹ نہیں',
+    );
+    return '$_temp0';
+  }
 }

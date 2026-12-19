@@ -135,8 +135,10 @@ class ChipStrip<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
     return OverflowBox(
-      maxWidth: MediaQuery.sizeOf(context).width,
+      minWidth: width,
+      maxWidth: width,
       fit: OverflowBoxFit.deferToChild,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,

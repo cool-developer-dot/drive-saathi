@@ -12,6 +12,8 @@ import '../features/logs/expense_screen.dart';
 import '../features/logs/odometer_screen.dart';
 import '../features/logs/service_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/reminders/reminder_form_screen.dart';
+import '../features/reminders/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/shell/placeholder_screen.dart';
@@ -96,11 +98,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.reminders,
-                builder: (context, state) => PlaceholderScreen(
-                  title: context.l10n.navReminders,
-                  icon: Icons.notifications_rounded,
-                  week: 3,
-                ),
+                builder: (context, state) =>
+                    RemindersScreen(openId: state.uri.queryParameters['open']),
               ),
             ],
           ),
@@ -125,6 +124,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.addOdometer,
         pageBuilder: (context, state) =>
             _formPage(OdometerScreen(editId: state.uri.queryParameters['id'])),
+      ),
+      GoRoute(
+        path: AppRoutes.addReminder,
+        pageBuilder: (context, state) => _formPage(
+          ReminderFormScreen(vehicleId: state.uri.queryParameters['vehicle']),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.editReminder,
+        pageBuilder: (context, state) => _formPage(
+          ReminderFormScreen(editId: state.uri.queryParameters['id']),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.reminderDone,
+        pageBuilder: (context, state) => _formPage(
+          MarkDoneScreen(reminderId: state.uri.queryParameters['id'] ?? ''),
+        ),
       ),
       GoRoute(
         path: AppRoutes.vehicles,

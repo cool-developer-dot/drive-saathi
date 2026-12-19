@@ -1227,6 +1227,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder'**
   String get reminderCustom;
+
+  /// No description provided for @remindersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get remindersEmptyTitle;
+
+  /// No description provided for @remindersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add oil changes, insurance and tax dates. DriveSaathi will remind you in time.'**
+  String get remindersEmptyBody;
+
+  /// No description provided for @actionAddReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get actionAddReminder;
+
+  /// No description provided for @addReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New reminder'**
+  String get addReminderTitle;
+
+  /// No description provided for @editReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reminder'**
+  String get editReminderTitle;
+
+  /// No description provided for @fieldReminderKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me about'**
+  String get fieldReminderKind;
+
+  /// No description provided for @fieldReminderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldReminderName;
+
+  /// No description provided for @fieldReminderNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, car wash'**
+  String get fieldReminderNameHint;
+
+  /// No description provided for @fieldTrackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me by'**
+  String get fieldTrackBy;
+
+  /// No description provided for @trackByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get trackByDate;
+
+  /// No description provided for @trackByDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get trackByDistance;
+
+  /// No description provided for @trackByBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get trackByBoth;
+
+  /// No description provided for @fieldDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get fieldDueDate;
+
+  /// No description provided for @fieldDueOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at odometer'**
+  String get fieldDueOdometer;
+
+  /// No description provided for @fieldRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get fieldRepeats;
+
+  /// No description provided for @repeatOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get repeatOnce;
+
+  /// No description provided for @repeatEveryMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every month} other{Every {count} months}}'**
+  String repeatEveryMonths(int count);
+
+  /// No description provided for @repeatEveryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get repeatEveryYear;
+
+  /// No description provided for @repeatEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String repeatEveryDays(int count);
+
+  /// No description provided for @fieldRepeatDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (optional)'**
+  String get fieldRepeatDistance;
+
+  /// No description provided for @fieldReminderOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts on'**
+  String get fieldReminderOn;
+
+  /// No description provided for @reminderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder saved'**
+  String get reminderSaved;
+
+  /// No description provided for @reminderDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder deleted'**
+  String get reminderDeleted;
+
+  /// No description provided for @reminderMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get reminderMarkedDone;
+
+  /// No description provided for @actionMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get actionMarkDone;
+
+  /// No description provided for @fieldDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on'**
+  String get fieldDoneOn;
+
+  /// No description provided for @fieldDoneOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer then (optional)'**
+  String get fieldDoneOdometer;
+
+  /// No description provided for @nextDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due'**
+  String get nextDueTitle;
+
+  /// No description provided for @nextDueNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more due. This reminder was for once only.'**
+  String get nextDueNothing;
+
+  /// No description provided for @actionSetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the date'**
+  String get actionSetDate;
+
+  /// No description provided for @reminderNeedsDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the date from your papers'**
+  String get reminderNeedsDateHint;
+
+  /// No description provided for @stageDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get stageDueSoon;
+
+  /// No description provided for @stageLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get stageLater;
+
+  /// No description provided for @stageNeedsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a date'**
+  String get stageNeedsDate;
+
+  /// No description provided for @stageDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stageDone;
+
+  /// No description provided for @stageOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get stageOff;
+
+  /// No description provided for @dueOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOnDate(String date);
+
+  /// No description provided for @dueAtOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'At {distance}'**
+  String dueAtOdometer(String distance);
+
+  /// No description provided for @everyDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {distance}'**
+  String everyDistance(String distance);
+
+  /// No description provided for @doneOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {date}'**
+  String doneOnDate(String date);
+
+  /// No description provided for @errorDueOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the odometer it is due at'**
+  String get errorDueOdometer;
+
+  /// No description provided for @odometerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {distance}'**
+  String odometerNow(String distance);
+
+  /// No description provided for @notifAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminder alerts?'**
+  String get notifAskTitle;
+
+  /// No description provided for @notifAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We alert you 7 days and 1 day before insurance, tax and service are due.'**
+  String get notifAskBody;
+
+  /// No description provided for @actionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get actionAllow;
+
+  /// No description provided for @actionNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get actionNotNow;
+
+  /// No description provided for @notifOffBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are off. Your reminders still show here.'**
+  String get notifOffBanner;
+
+  /// No description provided for @actionTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get actionTurnOn;
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts before insurance, tax and service are due'**
+  String get notifChannelDescription;
+
+  /// No description provided for @alertDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{{title} is due tomorrow} other{{title} is due in {days} days}}'**
+  String alertDueInDays(String title, int days);
+
+  /// No description provided for @alertDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} · due {date}'**
+  String alertDateBody(String vehicle, String date);
+
+  /// No description provided for @alertKmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is due now'**
+  String alertKmTitle(String title);
+
+  /// No description provided for @alertKmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} has reached {distance}.'**
+  String alertKmBody(String vehicle, String distance);
+
+  /// No description provided for @devRunReminderCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Run reminder check now'**
+  String get devRunReminderCheck;
+
+  /// No description provided for @devReminderCheckDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Check done: no alerts} =1{Check done: 1 alert} other{Check done: {count} alerts}}'**
+  String devReminderCheckDone(int count);
 }
 
 class _AppLocalizationsDelegate

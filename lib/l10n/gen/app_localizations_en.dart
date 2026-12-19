@@ -620,4 +620,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderCustom => 'Reminder';
+
+  @override
+  String get remindersEmptyTitle => 'No reminders yet';
+
+  @override
+  String get remindersEmptyBody =>
+      'Add oil changes, insurance and tax dates. DriveSaathi will remind you in time.';
+
+  @override
+  String get actionAddReminder => 'Add reminder';
+
+  @override
+  String get addReminderTitle => 'New reminder';
+
+  @override
+  String get editReminderTitle => 'Edit reminder';
+
+  @override
+  String get fieldReminderKind => 'Remind me about';
+
+  @override
+  String get fieldReminderName => 'Name';
+
+  @override
+  String get fieldReminderNameHint => 'For example, car wash';
+
+  @override
+  String get fieldTrackBy => 'Remind me by';
+
+  @override
+  String get trackByDate => 'Date';
+
+  @override
+  String get trackByDistance => 'Distance';
+
+  @override
+  String get trackByBoth => 'Both';
+
+  @override
+  String get fieldDueDate => 'Due date';
+
+  @override
+  String get fieldDueOdometer => 'Due at odometer';
+
+  @override
+  String get fieldRepeats => 'Repeats';
+
+  @override
+  String get repeatOnce => 'Once';
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeatEveryYear => 'Every year';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldRepeatDistance => 'Repeat every (optional)';
+
+  @override
+  String get fieldReminderOn => 'Alerts on';
+
+  @override
+  String get reminderSaved => 'Reminder saved';
+
+  @override
+  String get reminderDeleted => 'Reminder deleted';
+
+  @override
+  String get reminderMarkedDone => 'Marked as done';
+
+  @override
+  String get actionMarkDone => 'Mark as done';
+
+  @override
+  String get fieldDoneOn => 'Done on';
+
+  @override
+  String get fieldDoneOdometer => 'Odometer then (optional)';
+
+  @override
+  String get nextDueTitle => 'Next due';
+
+  @override
+  String get nextDueNothing =>
+      'Nothing more due. This reminder was for once only.';
+
+  @override
+  String get actionSetDate => 'Set the date';
+
+  @override
+  String get reminderNeedsDateHint => 'Add the date from your papers';
+
+  @override
+  String get stageDueSoon => 'Due soon';
+
+  @override
+  String get stageLater => 'Later';
+
+  @override
+  String get stageNeedsDate => 'Needs a date';
+
+  @override
+  String get stageDone => 'Done';
+
+  @override
+  String get stageOff => 'Off';
+
+  @override
+  String dueOnDate(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String dueAtOdometer(String distance) {
+    return 'At $distance';
+  }
+
+  @override
+  String everyDistance(String distance) {
+    return 'Every $distance';
+  }
+
+  @override
+  String doneOnDate(String date) {
+    return 'Done $date';
+  }
+
+  @override
+  String get errorDueOdometer => 'Enter the odometer it is due at';
+
+  @override
+  String odometerNow(String distance) {
+    return 'Now: $distance';
+  }
+
+  @override
+  String get notifAskTitle => 'Get reminder alerts?';
+
+  @override
+  String get notifAskBody =>
+      'We alert you 7 days and 1 day before insurance, tax and service are due.';
+
+  @override
+  String get actionAllow => 'Allow';
+
+  @override
+  String get actionNotNow => 'Not now';
+
+  @override
+  String get notifOffBanner =>
+      'Alerts are off. Your reminders still show here.';
+
+  @override
+  String get actionTurnOn => 'Turn on';
+
+  @override
+  String get notifChannelName => 'Reminders';
+
+  @override
+  String get notifChannelDescription =>
+      'Alerts before insurance, tax and service are due';
+
+  @override
+  String alertDueInDays(String title, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$title is due in $days days',
+      one: '$title is due tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertDateBody(String vehicle, String date) {
+    return '$vehicle · due $date';
+  }
+
+  @override
+  String alertKmTitle(String title) {
+    return '$title is due now';
+  }
+
+  @override
+  String alertKmBody(String vehicle, String distance) {
+    return '$vehicle has reached $distance.';
+  }
+
+  @override
+  String get devRunReminderCheck => 'Run reminder check now';
+
+  @override
+  String devReminderCheckDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Check done: $count alerts',
+      one: 'Check done: 1 alert',
+      zero: 'Check done: no alerts',
+    );
+    return '$_temp0';
+  }
 }
