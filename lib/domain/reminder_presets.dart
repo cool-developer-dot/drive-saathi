@@ -52,4 +52,45 @@ abstract final class ReminderPresets {
       ],
     };
   }
+
+  /// Kinds a driver can pick for this vehicle type: electric cars have no
+  /// oil to change.
+  static List<ReminderKind> kindsFor(
+    VehicleType type, {
+    required ReminderKind annualTax,
+  }) => [
+    if (type != VehicleType.ev) ReminderKind.oilChange,
+    ReminderKind.service,
+    ReminderKind.insurance,
+    annualTax,
+    if (annualTax != ReminderKind.registration) ReminderKind.registration,
+    ReminderKind.custom,
+  ];
+
+  /// What the form fills in when a kind is picked: how often it repeats,
+  /// by distance, by date, or both. A bike's oil is changed every 1,000 to
+  /// 1,500 km; the form starts at the low end.
+  static ReminderPreset defaultsFor(ReminderKind kind, VehicleType type) =>
+      switch (kind) {
+        ReminderKind.oilChange => ReminderPreset(
+          kind: kind,
+          repeatDistanceM: type == VehicleType.bike ? 1000 * 1000 : 5000 * 1000,
+        ),
+        ReminderKind.service => ReminderPreset(
+          kind: kind,
+          repeatDistanceM: switch (type) {
+            VehicleType.car => 10000 * 1000,
+            VehicleType.bike => 3000 * 1000,
+            VehicleType.ev => 15000 * 1000,
+          },
+          repeatDays: type == VehicleType.bike ? 180 : 365,
+        ),
+        ReminderKind.insurance ||
+        ReminderKind.tokenTax ||
+        ReminderKind.registration => ReminderPreset(
+          kind: kind,
+          repeatDays: 365,
+        ),
+        ReminderKind.custom => ReminderPreset(kind: kind),
+      };
 }
