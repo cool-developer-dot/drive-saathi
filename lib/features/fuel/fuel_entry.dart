@@ -181,7 +181,7 @@ class FuelEntry {
     final dot = text.indexOf('.');
     final whole = dot < 0 ? text : text.substring(0, dot);
     final fraction = dot < 0 ? '' : text.substring(dot);
-    final grouped = field == FuelField.odometer || whole.length <= 3
+    final grouped = whole.length <= 3
         ? whole
         : whole.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
     return f.digits('$grouped$fraction');
