@@ -4,10 +4,8 @@ abstract final class DsFonts {
   static const inter = 'Inter';
   static const nastaliq = 'NotoNastaliqUrdu';
   static const naskh = 'NotoNaskhArabic';
-  static const plexArabic = 'IBMPlexSansArabic';
 
-  /// Arabic body font. Week 1 decision: compare Naskh and Plex on the 3 GB
-  /// phone, then set the winner here.
+  /// Arabic font for every size.
   static const arabic = naskh;
 }
 
@@ -40,46 +38,41 @@ TextStyle _style(
 
 /// Builds the type scale for a language.
 ///
-/// Urdu uses Nastaliq for titles (with the extra line height it needs) and
-/// Naskh for dense text and numbers; Arabic uses one Arabic face; Latin text
-/// always falls back to Inter so mixed text and digits stay crisp.
+/// Inter is always the first family, so Latin letters and digits (names,
+/// plates, units) are sans-serif in every language. Inter has no
+/// Arabic-script letters, so those fall through to the next family: Nastaliq
+/// for Urdu titles (with the extra line height it needs), Naskh for Urdu body
+/// text and for Arabic. Nastaliq and Naskh carry serif Latin letters of their
+/// own, so neither may come before Inter.
 TextTheme buildTextTheme(String languageCode) {
-  final String titleFamily;
-  final String bodyFamily;
+  final List<String> titleFallback;
+  final List<String> bodyFallback;
   final double titleHeight;
   final double bodyHeight;
-  final List<String> fallback;
 
   switch (languageCode) {
-    // Body text lists Inter first so Latin words (names, plates, units) stay
-    // sans-serif; Arabic-script characters fall through to the Arabic face.
     case 'ur':
-      titleFamily = DsFonts.nastaliq;
-      bodyFamily = DsFonts.inter;
+      titleFallback = const [DsFonts.nastaliq, DsFonts.naskh];
+      bodyFallback = const [DsFonts.naskh];
       titleHeight = 2.0;
       bodyHeight = 1.6;
-      // Inter before Naskh: Nastaliq has no Latin letters, and Naskh's are
-      // serif, so "English" or a car name in a title would look out of place.
-      fallback = const [DsFonts.inter, DsFonts.naskh];
     case 'ar':
-      titleFamily = DsFonts.inter;
-      bodyFamily = DsFonts.inter;
+      titleFallback = const [DsFonts.arabic];
+      bodyFallback = const [DsFonts.arabic];
       titleHeight = 1.5;
       bodyHeight = 1.55;
-      fallback = const [DsFonts.arabic];
     default:
-      titleFamily = DsFonts.inter;
-      bodyFamily = DsFonts.inter;
+      titleFallback = const [DsFonts.naskh];
+      bodyFallback = const [DsFonts.naskh];
       titleHeight = 1.25;
       bodyHeight = 1.45;
-      fallback = const [DsFonts.naskh];
   }
 
   TextStyle title(double size, FontWeight weight) => _style(
     size,
     weight,
-    family: titleFamily,
-    fallback: fallback,
+    family: DsFonts.inter,
+    fallback: titleFallback,
     height: titleHeight,
     letterSpacing: languageCode == 'en' ? -0.2 : 0,
   );
@@ -87,8 +80,8 @@ TextTheme buildTextTheme(String languageCode) {
   TextStyle body(double size, FontWeight weight) => _style(
     size,
     weight,
-    family: bodyFamily,
-    fallback: fallback,
+    family: DsFonts.inter,
+    fallback: bodyFallback,
     height: bodyHeight,
   );
 

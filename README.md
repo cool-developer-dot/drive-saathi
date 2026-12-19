@@ -59,6 +59,6 @@ Goldens are compared on macOS in CI because font rendering differs by OS.
 
 ## Fonts
 
-Inter, Noto Nastaliq Urdu, Noto Naskh Arabic and IBM Plex Sans Arabic, from the
+Inter, Noto Nastaliq Urdu and Noto Naskh Arabic, from the
 Google Fonts repository under the SIL Open Font License (see
 `assets/fonts/OFL-*.txt`).
