@@ -132,6 +132,52 @@ class VehicleRepository {
     });
   }
 
+  /// The reading saved with the vehicle when it was added: dated at the
+  /// moment the vehicle was created. Null if the driver deleted it.
+  Future<OdometerReading?> startingReading(String vehicleId) async {
+    final vehicle = await findById(vehicleId);
+    if (vehicle == null) return null;
+    final query = _db.select(_db.odometerReadings)
+      ..where(
+        (r) =>
+            r.vehicleId.equals(vehicleId) &
+            r.readAt.equals(vehicle.createdAt) &
+            r.deletedAt.isNull(),
+      )
+      ..limit(1);
+    return query.getSingleOrNull();
+  }
+
+  /// Corrects the odometer the vehicle was added with.
+  Future<void> setStartingOdometer(String vehicleId, int odometerM) {
+    return _db.transaction(() async {
+      final vehicle = await findById(vehicleId);
+      if (vehicle == null) return;
+      final reading = await startingReading(vehicleId);
+      if (reading == null) {
+        await _db
+            .into(_db.odometerReadings)
+            .insert(
+              OdometerReadingsCompanion.insert(
+                vehicleId: vehicleId,
+                readAt: vehicle.createdAt,
+                odometerM: odometerM,
+              ),
+            );
+      } else if (reading.odometerM != odometerM) {
+        await (_db.update(
+          _db.odometerReadings,
+        )..where((r) => r.id.equals(reading.id))).write(
+          OdometerReadingsCompanion(
+            odometerM: Value(odometerM),
+            updatedAt: Value(nowUtc()),
+          ),
+        );
+      }
+      await refreshOdometer(vehicleId);
+    });
+  }
+
   /// Every odometer value in the vehicle's live logs, for warnings,
   /// pre-filling and the vehicle's own odometer.
   Future<OdometerTimeline> timeline(String vehicleId) async {
