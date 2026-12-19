@@ -66,6 +66,10 @@ void main() {
     expect(OdometerTimeline(const []).expectedAt(day(5)), isNull);
   });
 
+  test('a vehicle added without an odometer gets no suggestion', () {
+    expect(OdometerTimeline([at(0, 0)]).expectedAt(day(5)), isNull);
+  });
+
   test('values less than a day apart give no average', () {
     final t = OdometerTimeline([
       at(0, 42000),

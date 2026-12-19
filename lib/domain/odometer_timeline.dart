@@ -100,6 +100,8 @@ class OdometerTimeline {
     for (final point in sameMeter) {
       if (point.odometerM >= latest.odometerM) latest = point;
     }
+    // A meter never read (only a blank 0 start) has nothing to suggest.
+    if (latest.odometerM <= 0) return null;
     final perDay = dailyDistanceM(now);
     if (perDay == null) return latest.odometerM;
     // Whole days only, so the suggestion stays the same all day.
