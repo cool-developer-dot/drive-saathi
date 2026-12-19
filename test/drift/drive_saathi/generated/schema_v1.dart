@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class Vehicles extends Table with TableInfo {
+class Vehicles extends Table with TableInfo<Vehicles, VehiclesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -112,8 +112,50 @@ class Vehicles extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  VehiclesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VehiclesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      plate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plate'],
+      ),
+      primaryFuel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}primary_fuel'],
+      )!,
+      odometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer_m'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
   }
 
   @override
@@ -127,7 +169,347 @@ class Vehicles extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class FuelLogs extends Table with TableInfo {
+class VehiclesData extends DataClass implements Insertable<VehiclesData> {
+  final String id;
+  final String createdAt;
+  final String updatedAt;
+  final String? deletedAt;
+  final String name;
+  final String type;
+  final String? plate;
+  final String primaryFuel;
+  final int odometerM;
+  final int sortOrder;
+  const VehiclesData({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.name,
+    required this.type,
+    this.plate,
+    required this.primaryFuel,
+    required this.odometerM,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    map['type'] = Variable<String>(type);
+    if (!nullToAbsent || plate != null) {
+      map['plate'] = Variable<String>(plate);
+    }
+    map['primary_fuel'] = Variable<String>(primaryFuel);
+    map['odometer_m'] = Variable<int>(odometerM);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  VehiclesCompanion toCompanion(bool nullToAbsent) {
+    return VehiclesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      type: Value(type),
+      plate: plate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(plate),
+      primaryFuel: Value(primaryFuel),
+      odometerM: Value(odometerM),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory VehiclesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VehiclesData(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      type: serializer.fromJson<String>(json['type']),
+      plate: serializer.fromJson<String?>(json['plate']),
+      primaryFuel: serializer.fromJson<String>(json['primaryFuel']),
+      odometerM: serializer.fromJson<int>(json['odometerM']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'type': serializer.toJson<String>(type),
+      'plate': serializer.toJson<String?>(plate),
+      'primaryFuel': serializer.toJson<String>(primaryFuel),
+      'odometerM': serializer.toJson<int>(odometerM),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  VehiclesData copyWith({
+    String? id,
+    String? createdAt,
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? name,
+    String? type,
+    Value<String?> plate = const Value.absent(),
+    String? primaryFuel,
+    int? odometerM,
+    int? sortOrder,
+  }) => VehiclesData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    plate: plate.present ? plate.value : this.plate,
+    primaryFuel: primaryFuel ?? this.primaryFuel,
+    odometerM: odometerM ?? this.odometerM,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  VehiclesData copyWithCompanion(VehiclesCompanion data) {
+    return VehiclesData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      type: data.type.present ? data.type.value : this.type,
+      plate: data.plate.present ? data.plate.value : this.plate,
+      primaryFuel: data.primaryFuel.present
+          ? data.primaryFuel.value
+          : this.primaryFuel,
+      odometerM: data.odometerM.present ? data.odometerM.value : this.odometerM,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VehiclesData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('plate: $plate, ')
+          ..write('primaryFuel: $primaryFuel, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    name,
+    type,
+    plate,
+    primaryFuel,
+    odometerM,
+    sortOrder,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VehiclesData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.type == this.type &&
+          other.plate == this.plate &&
+          other.primaryFuel == this.primaryFuel &&
+          other.odometerM == this.odometerM &&
+          other.sortOrder == this.sortOrder);
+}
+
+class VehiclesCompanion extends UpdateCompanion<VehiclesData> {
+  final Value<String> id;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> name;
+  final Value<String> type;
+  final Value<String?> plate;
+  final Value<String> primaryFuel;
+  final Value<int> odometerM;
+  final Value<int> sortOrder;
+  final Value<int> rowid;
+  const VehiclesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.type = const Value.absent(),
+    this.plate = const Value.absent(),
+    this.primaryFuel = const Value.absent(),
+    this.odometerM = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VehiclesCompanion.insert({
+    required String id,
+    required String createdAt,
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    required String type,
+    this.plate = const Value.absent(),
+    required String primaryFuel,
+    this.odometerM = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       name = Value(name),
+       type = Value(type),
+       primaryFuel = Value(primaryFuel);
+  static Insertable<VehiclesData> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? type,
+    Expression<String>? plate,
+    Expression<String>? primaryFuel,
+    Expression<int>? odometerM,
+    Expression<int>? sortOrder,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
+      if (plate != null) 'plate': plate,
+      if (primaryFuel != null) 'primary_fuel': primaryFuel,
+      if (odometerM != null) 'odometer_m': odometerM,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VehiclesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? name,
+    Value<String>? type,
+    Value<String?>? plate,
+    Value<String>? primaryFuel,
+    Value<int>? odometerM,
+    Value<int>? sortOrder,
+    Value<int>? rowid,
+  }) {
+    return VehiclesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      plate: plate ?? this.plate,
+      primaryFuel: primaryFuel ?? this.primaryFuel,
+      odometerM: odometerM ?? this.odometerM,
+      sortOrder: sortOrder ?? this.sortOrder,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (plate.present) {
+      map['plate'] = Variable<String>(plate.value);
+    }
+    if (primaryFuel.present) {
+      map['primary_fuel'] = Variable<String>(primaryFuel.value);
+    }
+    if (odometerM.present) {
+      map['odometer_m'] = Variable<int>(odometerM.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VehiclesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('plate: $plate, ')
+          ..write('primaryFuel: $primaryFuel, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class FuelLogs extends Table with TableInfo<FuelLogs, FuelLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -280,8 +662,70 @@ class FuelLogs extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  FuelLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FuelLogsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      filledAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}filled_at'],
+      )!,
+      odometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer_m'],
+      )!,
+      fuelType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fuel_type'],
+      )!,
+      quantityMilli: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_milli'],
+      )!,
+      unitPriceMilli: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_price_milli'],
+      )!,
+      totalMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_minor'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      isFullTank: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_full_tank'],
+      )!,
+      missedPrevious: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}missed_previous'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
   }
 
   @override
@@ -295,7 +739,473 @@ class FuelLogs extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Expenses extends Table with TableInfo {
+class FuelLogsData extends DataClass implements Insertable<FuelLogsData> {
+  final String id;
+  final String createdAt;
+  final String updatedAt;
+  final String? deletedAt;
+  final String vehicleId;
+  final String filledAt;
+  final int odometerM;
+  final String fuelType;
+  final int quantityMilli;
+  final int unitPriceMilli;
+  final int totalMinor;
+  final String currency;
+  final int isFullTank;
+  final int missedPrevious;
+  final String? note;
+  const FuelLogsData({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.vehicleId,
+    required this.filledAt,
+    required this.odometerM,
+    required this.fuelType,
+    required this.quantityMilli,
+    required this.unitPriceMilli,
+    required this.totalMinor,
+    required this.currency,
+    required this.isFullTank,
+    required this.missedPrevious,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['filled_at'] = Variable<String>(filledAt);
+    map['odometer_m'] = Variable<int>(odometerM);
+    map['fuel_type'] = Variable<String>(fuelType);
+    map['quantity_milli'] = Variable<int>(quantityMilli);
+    map['unit_price_milli'] = Variable<int>(unitPriceMilli);
+    map['total_minor'] = Variable<int>(totalMinor);
+    map['currency'] = Variable<String>(currency);
+    map['is_full_tank'] = Variable<int>(isFullTank);
+    map['missed_previous'] = Variable<int>(missedPrevious);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  FuelLogsCompanion toCompanion(bool nullToAbsent) {
+    return FuelLogsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      vehicleId: Value(vehicleId),
+      filledAt: Value(filledAt),
+      odometerM: Value(odometerM),
+      fuelType: Value(fuelType),
+      quantityMilli: Value(quantityMilli),
+      unitPriceMilli: Value(unitPriceMilli),
+      totalMinor: Value(totalMinor),
+      currency: Value(currency),
+      isFullTank: Value(isFullTank),
+      missedPrevious: Value(missedPrevious),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory FuelLogsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FuelLogsData(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      filledAt: serializer.fromJson<String>(json['filledAt']),
+      odometerM: serializer.fromJson<int>(json['odometerM']),
+      fuelType: serializer.fromJson<String>(json['fuelType']),
+      quantityMilli: serializer.fromJson<int>(json['quantityMilli']),
+      unitPriceMilli: serializer.fromJson<int>(json['unitPriceMilli']),
+      totalMinor: serializer.fromJson<int>(json['totalMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      isFullTank: serializer.fromJson<int>(json['isFullTank']),
+      missedPrevious: serializer.fromJson<int>(json['missedPrevious']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'filledAt': serializer.toJson<String>(filledAt),
+      'odometerM': serializer.toJson<int>(odometerM),
+      'fuelType': serializer.toJson<String>(fuelType),
+      'quantityMilli': serializer.toJson<int>(quantityMilli),
+      'unitPriceMilli': serializer.toJson<int>(unitPriceMilli),
+      'totalMinor': serializer.toJson<int>(totalMinor),
+      'currency': serializer.toJson<String>(currency),
+      'isFullTank': serializer.toJson<int>(isFullTank),
+      'missedPrevious': serializer.toJson<int>(missedPrevious),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  FuelLogsData copyWith({
+    String? id,
+    String? createdAt,
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? vehicleId,
+    String? filledAt,
+    int? odometerM,
+    String? fuelType,
+    int? quantityMilli,
+    int? unitPriceMilli,
+    int? totalMinor,
+    String? currency,
+    int? isFullTank,
+    int? missedPrevious,
+    Value<String?> note = const Value.absent(),
+  }) => FuelLogsData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    vehicleId: vehicleId ?? this.vehicleId,
+    filledAt: filledAt ?? this.filledAt,
+    odometerM: odometerM ?? this.odometerM,
+    fuelType: fuelType ?? this.fuelType,
+    quantityMilli: quantityMilli ?? this.quantityMilli,
+    unitPriceMilli: unitPriceMilli ?? this.unitPriceMilli,
+    totalMinor: totalMinor ?? this.totalMinor,
+    currency: currency ?? this.currency,
+    isFullTank: isFullTank ?? this.isFullTank,
+    missedPrevious: missedPrevious ?? this.missedPrevious,
+    note: note.present ? note.value : this.note,
+  );
+  FuelLogsData copyWithCompanion(FuelLogsCompanion data) {
+    return FuelLogsData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      filledAt: data.filledAt.present ? data.filledAt.value : this.filledAt,
+      odometerM: data.odometerM.present ? data.odometerM.value : this.odometerM,
+      fuelType: data.fuelType.present ? data.fuelType.value : this.fuelType,
+      quantityMilli: data.quantityMilli.present
+          ? data.quantityMilli.value
+          : this.quantityMilli,
+      unitPriceMilli: data.unitPriceMilli.present
+          ? data.unitPriceMilli.value
+          : this.unitPriceMilli,
+      totalMinor: data.totalMinor.present
+          ? data.totalMinor.value
+          : this.totalMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      isFullTank: data.isFullTank.present
+          ? data.isFullTank.value
+          : this.isFullTank,
+      missedPrevious: data.missedPrevious.present
+          ? data.missedPrevious.value
+          : this.missedPrevious,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FuelLogsData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('filledAt: $filledAt, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('fuelType: $fuelType, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('unitPriceMilli: $unitPriceMilli, ')
+          ..write('totalMinor: $totalMinor, ')
+          ..write('currency: $currency, ')
+          ..write('isFullTank: $isFullTank, ')
+          ..write('missedPrevious: $missedPrevious, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    vehicleId,
+    filledAt,
+    odometerM,
+    fuelType,
+    quantityMilli,
+    unitPriceMilli,
+    totalMinor,
+    currency,
+    isFullTank,
+    missedPrevious,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FuelLogsData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.vehicleId == this.vehicleId &&
+          other.filledAt == this.filledAt &&
+          other.odometerM == this.odometerM &&
+          other.fuelType == this.fuelType &&
+          other.quantityMilli == this.quantityMilli &&
+          other.unitPriceMilli == this.unitPriceMilli &&
+          other.totalMinor == this.totalMinor &&
+          other.currency == this.currency &&
+          other.isFullTank == this.isFullTank &&
+          other.missedPrevious == this.missedPrevious &&
+          other.note == this.note);
+}
+
+class FuelLogsCompanion extends UpdateCompanion<FuelLogsData> {
+  final Value<String> id;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> vehicleId;
+  final Value<String> filledAt;
+  final Value<int> odometerM;
+  final Value<String> fuelType;
+  final Value<int> quantityMilli;
+  final Value<int> unitPriceMilli;
+  final Value<int> totalMinor;
+  final Value<String> currency;
+  final Value<int> isFullTank;
+  final Value<int> missedPrevious;
+  final Value<String?> note;
+  final Value<int> rowid;
+  const FuelLogsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.filledAt = const Value.absent(),
+    this.odometerM = const Value.absent(),
+    this.fuelType = const Value.absent(),
+    this.quantityMilli = const Value.absent(),
+    this.unitPriceMilli = const Value.absent(),
+    this.totalMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.isFullTank = const Value.absent(),
+    this.missedPrevious = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FuelLogsCompanion.insert({
+    required String id,
+    required String createdAt,
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String vehicleId,
+    required String filledAt,
+    required int odometerM,
+    required String fuelType,
+    required int quantityMilli,
+    required int unitPriceMilli,
+    required int totalMinor,
+    required String currency,
+    this.isFullTank = const Value.absent(),
+    this.missedPrevious = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       vehicleId = Value(vehicleId),
+       filledAt = Value(filledAt),
+       odometerM = Value(odometerM),
+       fuelType = Value(fuelType),
+       quantityMilli = Value(quantityMilli),
+       unitPriceMilli = Value(unitPriceMilli),
+       totalMinor = Value(totalMinor),
+       currency = Value(currency);
+  static Insertable<FuelLogsData> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? vehicleId,
+    Expression<String>? filledAt,
+    Expression<int>? odometerM,
+    Expression<String>? fuelType,
+    Expression<int>? quantityMilli,
+    Expression<int>? unitPriceMilli,
+    Expression<int>? totalMinor,
+    Expression<String>? currency,
+    Expression<int>? isFullTank,
+    Expression<int>? missedPrevious,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (filledAt != null) 'filled_at': filledAt,
+      if (odometerM != null) 'odometer_m': odometerM,
+      if (fuelType != null) 'fuel_type': fuelType,
+      if (quantityMilli != null) 'quantity_milli': quantityMilli,
+      if (unitPriceMilli != null) 'unit_price_milli': unitPriceMilli,
+      if (totalMinor != null) 'total_minor': totalMinor,
+      if (currency != null) 'currency': currency,
+      if (isFullTank != null) 'is_full_tank': isFullTank,
+      if (missedPrevious != null) 'missed_previous': missedPrevious,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FuelLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? vehicleId,
+    Value<String>? filledAt,
+    Value<int>? odometerM,
+    Value<String>? fuelType,
+    Value<int>? quantityMilli,
+    Value<int>? unitPriceMilli,
+    Value<int>? totalMinor,
+    Value<String>? currency,
+    Value<int>? isFullTank,
+    Value<int>? missedPrevious,
+    Value<String?>? note,
+    Value<int>? rowid,
+  }) {
+    return FuelLogsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      vehicleId: vehicleId ?? this.vehicleId,
+      filledAt: filledAt ?? this.filledAt,
+      odometerM: odometerM ?? this.odometerM,
+      fuelType: fuelType ?? this.fuelType,
+      quantityMilli: quantityMilli ?? this.quantityMilli,
+      unitPriceMilli: unitPriceMilli ?? this.unitPriceMilli,
+      totalMinor: totalMinor ?? this.totalMinor,
+      currency: currency ?? this.currency,
+      isFullTank: isFullTank ?? this.isFullTank,
+      missedPrevious: missedPrevious ?? this.missedPrevious,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (filledAt.present) {
+      map['filled_at'] = Variable<String>(filledAt.value);
+    }
+    if (odometerM.present) {
+      map['odometer_m'] = Variable<int>(odometerM.value);
+    }
+    if (fuelType.present) {
+      map['fuel_type'] = Variable<String>(fuelType.value);
+    }
+    if (quantityMilli.present) {
+      map['quantity_milli'] = Variable<int>(quantityMilli.value);
+    }
+    if (unitPriceMilli.present) {
+      map['unit_price_milli'] = Variable<int>(unitPriceMilli.value);
+    }
+    if (totalMinor.present) {
+      map['total_minor'] = Variable<int>(totalMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (isFullTank.present) {
+      map['is_full_tank'] = Variable<int>(isFullTank.value);
+    }
+    if (missedPrevious.present) {
+      map['missed_previous'] = Variable<int>(missedPrevious.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FuelLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('filledAt: $filledAt, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('fuelType: $fuelType, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('unitPriceMilli: $unitPriceMilli, ')
+          ..write('totalMinor: $totalMinor, ')
+          ..write('currency: $currency, ')
+          ..write('isFullTank: $isFullTank, ')
+          ..write('missedPrevious: $missedPrevious, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Expenses extends Table with TableInfo<Expenses, ExpensesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -410,8 +1320,54 @@ class Expenses extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ExpensesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExpensesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}occurred_at'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      odometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer_m'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
   }
 
   @override
@@ -425,7 +1381,377 @@ class Expenses extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class ServiceRecords extends Table with TableInfo {
+class ExpensesData extends DataClass implements Insertable<ExpensesData> {
+  final String id;
+  final String createdAt;
+  final String updatedAt;
+  final String? deletedAt;
+  final String vehicleId;
+  final String occurredAt;
+  final String category;
+  final int amountMinor;
+  final String currency;
+  final int? odometerM;
+  final String? note;
+  const ExpensesData({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.vehicleId,
+    required this.occurredAt,
+    required this.category,
+    required this.amountMinor,
+    required this.currency,
+    this.odometerM,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['occurred_at'] = Variable<String>(occurredAt);
+    map['category'] = Variable<String>(category);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['currency'] = Variable<String>(currency);
+    if (!nullToAbsent || odometerM != null) {
+      map['odometer_m'] = Variable<int>(odometerM);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  ExpensesCompanion toCompanion(bool nullToAbsent) {
+    return ExpensesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      vehicleId: Value(vehicleId),
+      occurredAt: Value(occurredAt),
+      category: Value(category),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      odometerM: odometerM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(odometerM),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory ExpensesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExpensesData(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      occurredAt: serializer.fromJson<String>(json['occurredAt']),
+      category: serializer.fromJson<String>(json['category']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      odometerM: serializer.fromJson<int?>(json['odometerM']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'occurredAt': serializer.toJson<String>(occurredAt),
+      'category': serializer.toJson<String>(category),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<String>(currency),
+      'odometerM': serializer.toJson<int?>(odometerM),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  ExpensesData copyWith({
+    String? id,
+    String? createdAt,
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? vehicleId,
+    String? occurredAt,
+    String? category,
+    int? amountMinor,
+    String? currency,
+    Value<int?> odometerM = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+  }) => ExpensesData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    vehicleId: vehicleId ?? this.vehicleId,
+    occurredAt: occurredAt ?? this.occurredAt,
+    category: category ?? this.category,
+    amountMinor: amountMinor ?? this.amountMinor,
+    currency: currency ?? this.currency,
+    odometerM: odometerM.present ? odometerM.value : this.odometerM,
+    note: note.present ? note.value : this.note,
+  );
+  ExpensesData copyWithCompanion(ExpensesCompanion data) {
+    return ExpensesData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      category: data.category.present ? data.category.value : this.category,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      odometerM: data.odometerM.present ? data.odometerM.value : this.odometerM,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensesData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('category: $category, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    vehicleId,
+    occurredAt,
+    category,
+    amountMinor,
+    currency,
+    odometerM,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExpensesData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.vehicleId == this.vehicleId &&
+          other.occurredAt == this.occurredAt &&
+          other.category == this.category &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.odometerM == this.odometerM &&
+          other.note == this.note);
+}
+
+class ExpensesCompanion extends UpdateCompanion<ExpensesData> {
+  final Value<String> id;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> vehicleId;
+  final Value<String> occurredAt;
+  final Value<String> category;
+  final Value<int> amountMinor;
+  final Value<String> currency;
+  final Value<int?> odometerM;
+  final Value<String?> note;
+  final Value<int> rowid;
+  const ExpensesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.category = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.odometerM = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpensesCompanion.insert({
+    required String id,
+    required String createdAt,
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String vehicleId,
+    required String occurredAt,
+    required String category,
+    required int amountMinor,
+    required String currency,
+    this.odometerM = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       vehicleId = Value(vehicleId),
+       occurredAt = Value(occurredAt),
+       category = Value(category),
+       amountMinor = Value(amountMinor),
+       currency = Value(currency);
+  static Insertable<ExpensesData> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? vehicleId,
+    Expression<String>? occurredAt,
+    Expression<String>? category,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<int>? odometerM,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (category != null) 'category': category,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (odometerM != null) 'odometer_m': odometerM,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpensesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? vehicleId,
+    Value<String>? occurredAt,
+    Value<String>? category,
+    Value<int>? amountMinor,
+    Value<String>? currency,
+    Value<int?>? odometerM,
+    Value<String?>? note,
+    Value<int>? rowid,
+  }) {
+    return ExpensesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      vehicleId: vehicleId ?? this.vehicleId,
+      occurredAt: occurredAt ?? this.occurredAt,
+      category: category ?? this.category,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      odometerM: odometerM ?? this.odometerM,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<String>(occurredAt.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (odometerM.present) {
+      map['odometer_m'] = Variable<int>(odometerM.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('category: $category, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class ServiceRecords extends Table
+    with TableInfo<ServiceRecords, ServiceRecordsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -540,8 +1866,54 @@ class ServiceRecords extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ServiceRecordsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ServiceRecordsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      performedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}performed_at'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      odometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer_m'],
+      ),
+      costMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cost_minor'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
   }
 
   @override
@@ -555,7 +1927,381 @@ class ServiceRecords extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Reminders extends Table with TableInfo {
+class ServiceRecordsData extends DataClass
+    implements Insertable<ServiceRecordsData> {
+  final String id;
+  final String createdAt;
+  final String updatedAt;
+  final String? deletedAt;
+  final String vehicleId;
+  final String performedAt;
+  final String kind;
+  final int? odometerM;
+  final int? costMinor;
+  final String? currency;
+  final String? note;
+  const ServiceRecordsData({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.vehicleId,
+    required this.performedAt,
+    required this.kind,
+    this.odometerM,
+    this.costMinor,
+    this.currency,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['performed_at'] = Variable<String>(performedAt);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || odometerM != null) {
+      map['odometer_m'] = Variable<int>(odometerM);
+    }
+    if (!nullToAbsent || costMinor != null) {
+      map['cost_minor'] = Variable<int>(costMinor);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  ServiceRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ServiceRecordsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      vehicleId: Value(vehicleId),
+      performedAt: Value(performedAt),
+      kind: Value(kind),
+      odometerM: odometerM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(odometerM),
+      costMinor: costMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(costMinor),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory ServiceRecordsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ServiceRecordsData(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      performedAt: serializer.fromJson<String>(json['performedAt']),
+      kind: serializer.fromJson<String>(json['kind']),
+      odometerM: serializer.fromJson<int?>(json['odometerM']),
+      costMinor: serializer.fromJson<int?>(json['costMinor']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'performedAt': serializer.toJson<String>(performedAt),
+      'kind': serializer.toJson<String>(kind),
+      'odometerM': serializer.toJson<int?>(odometerM),
+      'costMinor': serializer.toJson<int?>(costMinor),
+      'currency': serializer.toJson<String?>(currency),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  ServiceRecordsData copyWith({
+    String? id,
+    String? createdAt,
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? vehicleId,
+    String? performedAt,
+    String? kind,
+    Value<int?> odometerM = const Value.absent(),
+    Value<int?> costMinor = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+  }) => ServiceRecordsData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    vehicleId: vehicleId ?? this.vehicleId,
+    performedAt: performedAt ?? this.performedAt,
+    kind: kind ?? this.kind,
+    odometerM: odometerM.present ? odometerM.value : this.odometerM,
+    costMinor: costMinor.present ? costMinor.value : this.costMinor,
+    currency: currency.present ? currency.value : this.currency,
+    note: note.present ? note.value : this.note,
+  );
+  ServiceRecordsData copyWithCompanion(ServiceRecordsCompanion data) {
+    return ServiceRecordsData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      performedAt: data.performedAt.present
+          ? data.performedAt.value
+          : this.performedAt,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      odometerM: data.odometerM.present ? data.odometerM.value : this.odometerM,
+      costMinor: data.costMinor.present ? data.costMinor.value : this.costMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceRecordsData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('performedAt: $performedAt, ')
+          ..write('kind: $kind, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('costMinor: $costMinor, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    vehicleId,
+    performedAt,
+    kind,
+    odometerM,
+    costMinor,
+    currency,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ServiceRecordsData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.vehicleId == this.vehicleId &&
+          other.performedAt == this.performedAt &&
+          other.kind == this.kind &&
+          other.odometerM == this.odometerM &&
+          other.costMinor == this.costMinor &&
+          other.currency == this.currency &&
+          other.note == this.note);
+}
+
+class ServiceRecordsCompanion extends UpdateCompanion<ServiceRecordsData> {
+  final Value<String> id;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> vehicleId;
+  final Value<String> performedAt;
+  final Value<String> kind;
+  final Value<int?> odometerM;
+  final Value<int?> costMinor;
+  final Value<String?> currency;
+  final Value<String?> note;
+  final Value<int> rowid;
+  const ServiceRecordsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.performedAt = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.odometerM = const Value.absent(),
+    this.costMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ServiceRecordsCompanion.insert({
+    required String id,
+    required String createdAt,
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String vehicleId,
+    required String performedAt,
+    required String kind,
+    this.odometerM = const Value.absent(),
+    this.costMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       vehicleId = Value(vehicleId),
+       performedAt = Value(performedAt),
+       kind = Value(kind);
+  static Insertable<ServiceRecordsData> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? vehicleId,
+    Expression<String>? performedAt,
+    Expression<String>? kind,
+    Expression<int>? odometerM,
+    Expression<int>? costMinor,
+    Expression<String>? currency,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (performedAt != null) 'performed_at': performedAt,
+      if (kind != null) 'kind': kind,
+      if (odometerM != null) 'odometer_m': odometerM,
+      if (costMinor != null) 'cost_minor': costMinor,
+      if (currency != null) 'currency': currency,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ServiceRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? vehicleId,
+    Value<String>? performedAt,
+    Value<String>? kind,
+    Value<int?>? odometerM,
+    Value<int?>? costMinor,
+    Value<String?>? currency,
+    Value<String?>? note,
+    Value<int>? rowid,
+  }) {
+    return ServiceRecordsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      vehicleId: vehicleId ?? this.vehicleId,
+      performedAt: performedAt ?? this.performedAt,
+      kind: kind ?? this.kind,
+      odometerM: odometerM ?? this.odometerM,
+      costMinor: costMinor ?? this.costMinor,
+      currency: currency ?? this.currency,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (performedAt.present) {
+      map['performed_at'] = Variable<String>(performedAt.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (odometerM.present) {
+      map['odometer_m'] = Variable<int>(odometerM.value);
+    }
+    if (costMinor.present) {
+      map['cost_minor'] = Variable<int>(costMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('performedAt: $performedAt, ')
+          ..write('kind: $kind, ')
+          ..write('odometerM: $odometerM, ')
+          ..write('costMinor: $costMinor, ')
+          ..write('currency: $currency, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Reminders extends Table with TableInfo<Reminders, RemindersData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -680,8 +2426,58 @@ class Reminders extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  RemindersData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RemindersData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      customTitle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}custom_title'],
+      ),
+      dueAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_at'],
+      ),
+      dueOdometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_odometer_m'],
+      ),
+      repeatDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}repeat_days'],
+      ),
+      repeatDistanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}repeat_distance_m'],
+      ),
+      isEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_enabled'],
+      )!,
+    );
   }
 
   @override
@@ -695,7 +2491,416 @@ class Reminders extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class AppSettings extends Table with TableInfo {
+class RemindersData extends DataClass implements Insertable<RemindersData> {
+  final String id;
+  final String createdAt;
+  final String updatedAt;
+  final String? deletedAt;
+  final String vehicleId;
+  final String kind;
+  final String? customTitle;
+  final String? dueAt;
+  final int? dueOdometerM;
+  final int? repeatDays;
+  final int? repeatDistanceM;
+  final int isEnabled;
+  const RemindersData({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.vehicleId,
+    required this.kind,
+    this.customTitle,
+    this.dueAt,
+    this.dueOdometerM,
+    this.repeatDays,
+    this.repeatDistanceM,
+    required this.isEnabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || customTitle != null) {
+      map['custom_title'] = Variable<String>(customTitle);
+    }
+    if (!nullToAbsent || dueAt != null) {
+      map['due_at'] = Variable<String>(dueAt);
+    }
+    if (!nullToAbsent || dueOdometerM != null) {
+      map['due_odometer_m'] = Variable<int>(dueOdometerM);
+    }
+    if (!nullToAbsent || repeatDays != null) {
+      map['repeat_days'] = Variable<int>(repeatDays);
+    }
+    if (!nullToAbsent || repeatDistanceM != null) {
+      map['repeat_distance_m'] = Variable<int>(repeatDistanceM);
+    }
+    map['is_enabled'] = Variable<int>(isEnabled);
+    return map;
+  }
+
+  RemindersCompanion toCompanion(bool nullToAbsent) {
+    return RemindersCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      vehicleId: Value(vehicleId),
+      kind: Value(kind),
+      customTitle: customTitle == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customTitle),
+      dueAt: dueAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueAt),
+      dueOdometerM: dueOdometerM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueOdometerM),
+      repeatDays: repeatDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(repeatDays),
+      repeatDistanceM: repeatDistanceM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(repeatDistanceM),
+      isEnabled: Value(isEnabled),
+    );
+  }
+
+  factory RemindersData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RemindersData(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      customTitle: serializer.fromJson<String?>(json['customTitle']),
+      dueAt: serializer.fromJson<String?>(json['dueAt']),
+      dueOdometerM: serializer.fromJson<int?>(json['dueOdometerM']),
+      repeatDays: serializer.fromJson<int?>(json['repeatDays']),
+      repeatDistanceM: serializer.fromJson<int?>(json['repeatDistanceM']),
+      isEnabled: serializer.fromJson<int>(json['isEnabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'kind': serializer.toJson<String>(kind),
+      'customTitle': serializer.toJson<String?>(customTitle),
+      'dueAt': serializer.toJson<String?>(dueAt),
+      'dueOdometerM': serializer.toJson<int?>(dueOdometerM),
+      'repeatDays': serializer.toJson<int?>(repeatDays),
+      'repeatDistanceM': serializer.toJson<int?>(repeatDistanceM),
+      'isEnabled': serializer.toJson<int>(isEnabled),
+    };
+  }
+
+  RemindersData copyWith({
+    String? id,
+    String? createdAt,
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? vehicleId,
+    String? kind,
+    Value<String?> customTitle = const Value.absent(),
+    Value<String?> dueAt = const Value.absent(),
+    Value<int?> dueOdometerM = const Value.absent(),
+    Value<int?> repeatDays = const Value.absent(),
+    Value<int?> repeatDistanceM = const Value.absent(),
+    int? isEnabled,
+  }) => RemindersData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    vehicleId: vehicleId ?? this.vehicleId,
+    kind: kind ?? this.kind,
+    customTitle: customTitle.present ? customTitle.value : this.customTitle,
+    dueAt: dueAt.present ? dueAt.value : this.dueAt,
+    dueOdometerM: dueOdometerM.present ? dueOdometerM.value : this.dueOdometerM,
+    repeatDays: repeatDays.present ? repeatDays.value : this.repeatDays,
+    repeatDistanceM: repeatDistanceM.present
+        ? repeatDistanceM.value
+        : this.repeatDistanceM,
+    isEnabled: isEnabled ?? this.isEnabled,
+  );
+  RemindersData copyWithCompanion(RemindersCompanion data) {
+    return RemindersData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      customTitle: data.customTitle.present
+          ? data.customTitle.value
+          : this.customTitle,
+      dueAt: data.dueAt.present ? data.dueAt.value : this.dueAt,
+      dueOdometerM: data.dueOdometerM.present
+          ? data.dueOdometerM.value
+          : this.dueOdometerM,
+      repeatDays: data.repeatDays.present
+          ? data.repeatDays.value
+          : this.repeatDays,
+      repeatDistanceM: data.repeatDistanceM.present
+          ? data.repeatDistanceM.value
+          : this.repeatDistanceM,
+      isEnabled: data.isEnabled.present ? data.isEnabled.value : this.isEnabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemindersData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('kind: $kind, ')
+          ..write('customTitle: $customTitle, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('dueOdometerM: $dueOdometerM, ')
+          ..write('repeatDays: $repeatDays, ')
+          ..write('repeatDistanceM: $repeatDistanceM, ')
+          ..write('isEnabled: $isEnabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    vehicleId,
+    kind,
+    customTitle,
+    dueAt,
+    dueOdometerM,
+    repeatDays,
+    repeatDistanceM,
+    isEnabled,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RemindersData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.vehicleId == this.vehicleId &&
+          other.kind == this.kind &&
+          other.customTitle == this.customTitle &&
+          other.dueAt == this.dueAt &&
+          other.dueOdometerM == this.dueOdometerM &&
+          other.repeatDays == this.repeatDays &&
+          other.repeatDistanceM == this.repeatDistanceM &&
+          other.isEnabled == this.isEnabled);
+}
+
+class RemindersCompanion extends UpdateCompanion<RemindersData> {
+  final Value<String> id;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> vehicleId;
+  final Value<String> kind;
+  final Value<String?> customTitle;
+  final Value<String?> dueAt;
+  final Value<int?> dueOdometerM;
+  final Value<int?> repeatDays;
+  final Value<int?> repeatDistanceM;
+  final Value<int> isEnabled;
+  final Value<int> rowid;
+  const RemindersCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.customTitle = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.dueOdometerM = const Value.absent(),
+    this.repeatDays = const Value.absent(),
+    this.repeatDistanceM = const Value.absent(),
+    this.isEnabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RemindersCompanion.insert({
+    required String id,
+    required String createdAt,
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String vehicleId,
+    required String kind,
+    this.customTitle = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.dueOdometerM = const Value.absent(),
+    this.repeatDays = const Value.absent(),
+    this.repeatDistanceM = const Value.absent(),
+    this.isEnabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       vehicleId = Value(vehicleId),
+       kind = Value(kind);
+  static Insertable<RemindersData> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? vehicleId,
+    Expression<String>? kind,
+    Expression<String>? customTitle,
+    Expression<String>? dueAt,
+    Expression<int>? dueOdometerM,
+    Expression<int>? repeatDays,
+    Expression<int>? repeatDistanceM,
+    Expression<int>? isEnabled,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (kind != null) 'kind': kind,
+      if (customTitle != null) 'custom_title': customTitle,
+      if (dueAt != null) 'due_at': dueAt,
+      if (dueOdometerM != null) 'due_odometer_m': dueOdometerM,
+      if (repeatDays != null) 'repeat_days': repeatDays,
+      if (repeatDistanceM != null) 'repeat_distance_m': repeatDistanceM,
+      if (isEnabled != null) 'is_enabled': isEnabled,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RemindersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? vehicleId,
+    Value<String>? kind,
+    Value<String?>? customTitle,
+    Value<String?>? dueAt,
+    Value<int?>? dueOdometerM,
+    Value<int?>? repeatDays,
+    Value<int?>? repeatDistanceM,
+    Value<int>? isEnabled,
+    Value<int>? rowid,
+  }) {
+    return RemindersCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      vehicleId: vehicleId ?? this.vehicleId,
+      kind: kind ?? this.kind,
+      customTitle: customTitle ?? this.customTitle,
+      dueAt: dueAt ?? this.dueAt,
+      dueOdometerM: dueOdometerM ?? this.dueOdometerM,
+      repeatDays: repeatDays ?? this.repeatDays,
+      repeatDistanceM: repeatDistanceM ?? this.repeatDistanceM,
+      isEnabled: isEnabled ?? this.isEnabled,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (customTitle.present) {
+      map['custom_title'] = Variable<String>(customTitle.value);
+    }
+    if (dueAt.present) {
+      map['due_at'] = Variable<String>(dueAt.value);
+    }
+    if (dueOdometerM.present) {
+      map['due_odometer_m'] = Variable<int>(dueOdometerM.value);
+    }
+    if (repeatDays.present) {
+      map['repeat_days'] = Variable<int>(repeatDays.value);
+    }
+    if (repeatDistanceM.present) {
+      map['repeat_distance_m'] = Variable<int>(repeatDistanceM.value);
+    }
+    if (isEnabled.present) {
+      map['is_enabled'] = Variable<int>(isEnabled.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemindersCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('kind: $kind, ')
+          ..write('customTitle: $customTitle, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('dueOdometerM: $dueOdometerM, ')
+          ..write('repeatDays: $repeatDays, ')
+          ..write('repeatDistanceM: $repeatDistanceM, ')
+          ..write('isEnabled: $isEnabled, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class AppSettings extends Table with TableInfo<AppSettings, AppSettingsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -734,8 +2939,22 @@ class AppSettings extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {settingKey};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  AppSettingsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSettingsData(
+      settingKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}setting_key'],
+      )!,
+      settingValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}setting_value'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
   }
 
   @override
@@ -747,6 +2966,172 @@ class AppSettings extends Table with TableInfo {
   List<String> get customConstraints => const ['PRIMARY KEY (setting_key)'];
   @override
   bool get dontWriteConstraints => true;
+}
+
+class AppSettingsData extends DataClass implements Insertable<AppSettingsData> {
+  final String settingKey;
+  final String settingValue;
+  final String updatedAt;
+  const AppSettingsData({
+    required this.settingKey,
+    required this.settingValue,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['setting_key'] = Variable<String>(settingKey);
+    map['setting_value'] = Variable<String>(settingValue);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  AppSettingsCompanion toCompanion(bool nullToAbsent) {
+    return AppSettingsCompanion(
+      settingKey: Value(settingKey),
+      settingValue: Value(settingValue),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AppSettingsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSettingsData(
+      settingKey: serializer.fromJson<String>(json['settingKey']),
+      settingValue: serializer.fromJson<String>(json['settingValue']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'settingKey': serializer.toJson<String>(settingKey),
+      'settingValue': serializer.toJson<String>(settingValue),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  AppSettingsData copyWith({
+    String? settingKey,
+    String? settingValue,
+    String? updatedAt,
+  }) => AppSettingsData(
+    settingKey: settingKey ?? this.settingKey,
+    settingValue: settingValue ?? this.settingValue,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AppSettingsData copyWithCompanion(AppSettingsCompanion data) {
+    return AppSettingsData(
+      settingKey: data.settingKey.present
+          ? data.settingKey.value
+          : this.settingKey,
+      settingValue: data.settingValue.present
+          ? data.settingValue.value
+          : this.settingValue,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsData(')
+          ..write('settingKey: $settingKey, ')
+          ..write('settingValue: $settingValue, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(settingKey, settingValue, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSettingsData &&
+          other.settingKey == this.settingKey &&
+          other.settingValue == this.settingValue &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AppSettingsCompanion extends UpdateCompanion<AppSettingsData> {
+  final Value<String> settingKey;
+  final Value<String> settingValue;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const AppSettingsCompanion({
+    this.settingKey = const Value.absent(),
+    this.settingValue = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AppSettingsCompanion.insert({
+    required String settingKey,
+    required String settingValue,
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : settingKey = Value(settingKey),
+       settingValue = Value(settingValue),
+       updatedAt = Value(updatedAt);
+  static Insertable<AppSettingsData> custom({
+    Expression<String>? settingKey,
+    Expression<String>? settingValue,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (settingKey != null) 'setting_key': settingKey,
+      if (settingValue != null) 'setting_value': settingValue,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AppSettingsCompanion copyWith({
+    Value<String>? settingKey,
+    Value<String>? settingValue,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AppSettingsCompanion(
+      settingKey: settingKey ?? this.settingKey,
+      settingValue: settingValue ?? this.settingValue,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (settingKey.present) {
+      map['setting_key'] = Variable<String>(settingKey.value);
+    }
+    if (settingValue.present) {
+      map['setting_value'] = Variable<String>(settingValue.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsCompanion(')
+          ..write('settingKey: $settingKey, ')
+          ..write('settingValue: $settingValue, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

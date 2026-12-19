@@ -20,7 +20,7 @@ void main() {
   tearDown(() => db.close());
 
   Future<AppPreferences> onboard({bool reminders = true}) {
-    return OnboardingService(db, store).complete(
+    return OnboardingService(db, store, VehicleRepository(db)).complete(
       OnboardingResult(
         preferences: const AppPreferences(
           languageCode: 'ur',
@@ -48,6 +48,8 @@ void main() {
       expect(vehicles, hasLength(1));
       expect(vehicles.single.id, prefs.activeVehicleId);
       expect(vehicles.single.odometerM, 42000 * 1000);
+      final readings = await db.select(db.odometerReadings).get();
+      expect(readings.single.odometerM, 42000 * 1000);
 
       final reminders = await db.select(db.reminders).get();
       expect(
@@ -79,7 +81,7 @@ void main() {
     final vehicles = VehicleRepository(db);
     final logs = FuelLogRepository(db, vehicles);
 
-    NewFuelLog fill(int odometerKm, int priceMilli) => NewFuelLog(
+    FuelLogInput fill(int odometerKm, int priceMilli) => FuelLogInput(
       vehicleId: vehicleId,
       filledAt: DateTime.utc(2026, 12, 21),
       odometerM: odometerKm * 1000,

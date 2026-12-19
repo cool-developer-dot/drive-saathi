@@ -27,6 +27,10 @@ class Vehicles extends Table with SyncColumns {
   TextColumn get type => textEnum<VehicleType>()();
   TextColumn get plate => text().nullable()();
   TextColumn get primaryFuel => textEnum<FuelType>()();
+
+  /// The highest reading among the vehicle's live logs since its last meter
+  /// reset. The repositories work it out again after every change, so never
+  /// write it directly.
   IntColumn get odometerM => integer().withDefault(const Constant(0))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
@@ -81,6 +85,27 @@ class ServiceRecords extends Table with SyncColumns {
   IntColumn get costMinor => integer().nullable()();
   TextColumn get currency => text().withLength(min: 3, max: 3).nullable()();
   TextColumn get note => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Odometer readings typed in by the user. One is also saved when a vehicle
+/// is added, so its starting reading can be corrected like any other log.
+@DataClassName('OdometerReading')
+@TableIndex(
+  name: 'odometer_readings_vehicle_read',
+  columns: {#vehicleId, #readAt},
+)
+class OdometerReadings extends Table with SyncColumns {
+  TextColumn get vehicleId => text().references(Vehicles, #id)();
+  DateTimeColumn get readAt => dateTime()();
+  IntColumn get odometerM => integer()();
+  TextColumn get note => text().nullable()();
+
+  /// The first reading on a new or replaced meter. Readings dated before it
+  /// no longer count towards the odometer, and mileage never spans it.
+  BoolColumn get meterReset => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};

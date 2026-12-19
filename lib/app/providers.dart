@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/format/app_formatters.dart';
 import '../data/db/app_database.dart';
+import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
+import '../data/repositories/odometer_repository.dart';
 import '../data/repositories/onboarding_service.dart';
+import '../data/repositories/service_repository.dart';
 import '../data/repositories/settings_store.dart';
 import '../data/repositories/vehicle_repository.dart';
 import '../domain/country/country_detector.dart';
@@ -59,10 +62,32 @@ final fuelLogRepositoryProvider = Provider<FuelLogRepository>(
   ),
 );
 
+final expenseRepositoryProvider = Provider<ExpenseRepository>(
+  (ref) => ExpenseRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(vehicleRepositoryProvider),
+  ),
+);
+
+final serviceRepositoryProvider = Provider<ServiceRepository>(
+  (ref) => ServiceRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(vehicleRepositoryProvider),
+  ),
+);
+
+final odometerRepositoryProvider = Provider<OdometerRepository>(
+  (ref) => OdometerRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(vehicleRepositoryProvider),
+  ),
+);
+
 final onboardingServiceProvider = Provider<OnboardingService>(
   (ref) => OnboardingService(
     ref.watch(appDatabaseProvider),
     ref.watch(settingsStoreProvider),
+    ref.watch(vehicleRepositoryProvider),
   ),
 );
 

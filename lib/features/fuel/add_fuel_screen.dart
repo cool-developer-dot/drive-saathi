@@ -122,7 +122,7 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
       await ref
           .read(fuelLogRepositoryProvider)
           .add(
-            NewFuelLog(
+            FuelLogInput(
               vehicleId: vehicle.id,
               filledAt: ref.read(clockProvider)(),
               odometerM: odometerM,

@@ -5,6 +5,7 @@ import '../../domain/preferences.dart';
 import '../../domain/reminder_presets.dart';
 import '../db/app_database.dart';
 import 'settings_store.dart';
+import 'vehicle_repository.dart';
 
 class OnboardingResult {
   const OnboardingResult({
@@ -32,24 +33,23 @@ class OnboardingResult {
 /// Saves everything onboarding collects in one transaction, so a crash
 /// half-way never leaves a vehicle without settings or the reverse.
 class OnboardingService {
-  OnboardingService(this._db, this._settings);
+  OnboardingService(this._db, this._settings, this._vehicles);
 
   final AppDatabase _db;
   final SettingsStore _settings;
+  final VehicleRepository _vehicles;
 
   Future<AppPreferences> complete(OnboardingResult result) {
     return _db.transaction(() async {
-      final vehicle = await _db
-          .into(_db.vehicles)
-          .insertReturning(
-            VehiclesCompanion.insert(
-              name: result.vehicleName,
-              type: result.vehicleType,
-              primaryFuel: result.fuelType,
-              plate: Value(result.plate),
-              odometerM: Value(result.odometerM),
-            ),
-          );
+      final vehicleId = await _vehicles.add(
+        VehicleInput(
+          name: result.vehicleName,
+          type: result.vehicleType,
+          primaryFuel: result.fuelType,
+          plate: result.plate,
+        ),
+        odometerM: result.odometerM,
+      );
 
       if (result.addSuggestedReminders) {
         final presets = ReminderPresets.forVehicle(
@@ -60,7 +60,7 @@ class OnboardingService {
           batch.insertAll(_db.reminders, [
             for (final preset in presets)
               RemindersCompanion.insert(
-                vehicleId: vehicle.id,
+                vehicleId: vehicleId,
                 kind: preset.kind,
                 repeatDays: Value(preset.repeatDays),
                 repeatDistanceM: Value(preset.repeatDistanceM),
@@ -76,7 +76,7 @@ class OnboardingService {
 
       final preferences = result.preferences.copyWith(
         onboardingDone: true,
-        activeVehicleId: vehicle.id,
+        activeVehicleId: vehicleId,
       );
       await _settings.writeAll(preferences.toMap());
       return preferences;

@@ -15,10 +15,10 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers/test_harness.dart';
 
 class _RecordingFuelLogs implements FuelLogRepository {
-  final saved = <NewFuelLog>[];
+  final saved = <FuelLogInput>[];
 
   @override
-  Future<String> add(NewFuelLog log) async {
+  Future<String> add(FuelLogInput log, {bool meterReset = false}) async {
     saved.add(log);
     return 'log-${saved.length}';
   }
@@ -29,6 +29,10 @@ class _RecordingFuelLogs implements FuelLogRepository {
   @override
   Stream<List<FuelLog>> watchForVehicle(String vehicleId) =>
       const Stream.empty();
+
+  // Add fuel never edits or deletes, so the rest may stay unimplemented.
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
