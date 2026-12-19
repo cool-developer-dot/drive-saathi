@@ -262,6 +262,33 @@ class Numbers {
     return result;
   }
 
+  /// Average metres driven per day over the last [days] days before
+  /// [nowUtc], or null with less than a week of readings. Only used to
+  /// sort km reminders among date reminders.
+  double? dailyDistanceM(String vehicleId, DateTime nowUtc, {int days = 90}) {
+    final since = nowUtc.subtract(Duration(days: days));
+    final points = [
+      ...?ledger.odometer[vehicleId]?.where(
+        (p) => !p.at.isBefore(since) && (p.odometerM > 0 || p.meterReset),
+      ),
+    ];
+    final ordered = OdometerTimeline(points).points;
+    if (ordered.length < 2) return null;
+    final span = ordered.last.at.difference(ordered.first.at).inHours / 24;
+    if (span < 7) return null;
+    var gained = 0;
+    int? highest;
+    for (final p in ordered) {
+      if (p.meterReset || highest == null) {
+        highest = p.odometerM;
+      } else if (p.odometerM > highest) {
+        gained += p.odometerM - highest;
+        highest = p.odometerM;
+      }
+    }
+    return gained <= 0 ? null : gained / span;
+  }
+
   int distanceM({String? vehicleId, MonthKey? from, MonthKey? to}) {
     var total = 0;
     for (final id in _vehicles(vehicleId)) {

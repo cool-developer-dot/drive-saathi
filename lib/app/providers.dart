@@ -7,8 +7,10 @@ import '../data/db/app_database.dart';
 import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
 import '../data/repositories/history_repository.dart';
+import '../data/repositories/ledger_repository.dart';
 import '../data/repositories/odometer_repository.dart';
 import '../data/repositories/onboarding_service.dart';
+import '../data/repositories/reminder_repository.dart';
 import '../data/repositories/service_repository.dart';
 import '../data/repositories/settings_store.dart';
 import '../data/repositories/vehicle_repository.dart';
@@ -16,8 +18,11 @@ import '../domain/country/country_detector.dart';
 import '../domain/country/country_profile.dart';
 import '../domain/country/currency.dart';
 import '../domain/enums.dart';
+import '../domain/local_calendar.dart';
+import '../domain/numbers.dart';
 import '../domain/plan_limits.dart';
 import '../domain/preferences.dart';
+import '../domain/reminders.dart';
 import '../platform/device_channel.dart';
 import 'flavor.dart';
 
@@ -202,3 +207,91 @@ final lastFuelPriceProvider = FutureProvider.family<int?, FuelType>(
   (ref, fuelType) =>
       ref.watch(fuelLogRepositoryProvider).lastUnitPriceMilli(fuelType),
 );
+
+// Numbers --------------------------------------------------------------------
+
+/// How UTC times map to the driver's months and days. Tests override it.
+final localCalendarProvider = Provider<LocalCalendar>(
+  (ref) => const DeviceCalendar(),
+);
+
+final ledgerRepositoryProvider = Provider<LedgerRepository>(
+  (ref) => LedgerRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Every cost, fill-up and odometer reading, kept up to date.
+final ledgerProvider = StreamProvider<Ledger>(
+  (ref) => ref.watch(ledgerRepositoryProvider).watch(),
+);
+
+/// The only source of totals, cost per km and mileage for the dashboard
+/// and Reports, worked out from the logs in the current currency.
+final numbersProvider = Provider<AsyncValue<Numbers>>((ref) {
+  final currency = ref.watch(formattersProvider).currency.code;
+  final calendar = ref.watch(localCalendarProvider);
+  return ref
+      .watch(ledgerProvider)
+      .whenData(
+        (ledger) => Numbers(ledger, currency: currency, calendar: calendar),
+      );
+});
+
+// Reminders ------------------------------------------------------------------
+
+final reminderRepositoryProvider = Provider<ReminderRepository>(
+  (ref) => ReminderRepository(ref.watch(appDatabaseProvider)),
+);
+
+final remindersProvider = StreamProvider<List<Reminder>>(
+  (ref) => ref.watch(reminderRepositoryProvider).watchAll(),
+);
+
+/// A reminder with its vehicle and where it stands today.
+class ReminderView {
+  const ReminderView({
+    required this.row,
+    required this.status,
+    required this.vehicle,
+  });
+
+  final Reminder row;
+  final ReminderStatus status;
+  final Vehicle vehicle;
+
+  ReminderInfo get info => row.info;
+}
+
+/// Every reminder of a live vehicle, most urgent first.
+final reminderViewsProvider = Provider<AsyncValue<List<ReminderView>>>((ref) {
+  final reminders = ref.watch(remindersProvider);
+  final vehicles = ref.watch(vehiclesProvider);
+  final numbers = ref.watch(numbersProvider).value;
+  final now = ref.watch(clockProvider)();
+  if (reminders is AsyncError) {
+    return AsyncError(reminders.error!, reminders.stackTrace!);
+  }
+  if (vehicles is AsyncError) {
+    return AsyncError(vehicles.error!, vehicles.stackTrace!);
+  }
+  final rows = reminders.value;
+  final cars = vehicles.value;
+  if (rows == null || cars == null) return const AsyncLoading();
+  final byId = {for (final v in cars) v.id: v};
+  final today = ReminderRules.day(now);
+  final views = <ReminderView>[];
+  for (final row in rows) {
+    final vehicle = byId[row.vehicleId];
+    if (vehicle == null) continue;
+    final status = ReminderRules.statusOf(
+      row.info,
+      today: today,
+      odometerM: vehicle.odometerM > 0 ? vehicle.odometerM : null,
+      dailyM: numbers?.dailyDistanceM(vehicle.id, now.toUtc()),
+    );
+    views.add(ReminderView(row: row, status: status, vehicle: vehicle));
+  }
+  views.sort(
+    (a, b) => ReminderRules.compare((a.info, a.status), (b.info, b.status)),
+  );
+  return AsyncData(views);
+});
