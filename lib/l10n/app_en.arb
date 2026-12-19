@@ -367,7 +367,7 @@
   "actionTurnOn": "Turn on",
   "notifChannelName": "Reminders",
   "notifChannelDescription": "Alerts before insurance, tax and service are due",
-  "alertDueInDays": "{days, plural, =1{{title} is due tomorrow} other{{title} is due in {days} days}}",
+  "alertDueInDays": "{days, plural, =0{{title} is due today} =1{{title} is due tomorrow} other{{title} is due in {days} days}}",
   "@alertDueInDays": {
     "placeholders": {
       "title": {
@@ -416,5 +416,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "devAlertTime": "Alert time (dev)"
 }

@@ -817,6 +817,7 @@ class AppLocalizationsAr extends AppLocalizations {
       few: 'موعد $title بعد $days أيام',
       two: 'موعد $title بعد يومين',
       one: 'موعد $title غدًا',
+      zero: 'موعد $title اليوم',
     );
     return '$_temp0';
   }
@@ -852,4 +853,7 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get devAlertTime => 'وقت التنبيه (للمطوّرين)';
 }

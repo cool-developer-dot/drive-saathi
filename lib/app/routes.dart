@@ -25,8 +25,14 @@ abstract final class AppRoutes {
   static const reminderDone = '/reminders/done';
 
   /// The Reminders tab with reminder [id] opened.
-  static String openReminder(String id) =>
-      Uri(path: reminders, queryParameters: {'open': id}).toString();
+  /// Each call is a new request, so the same reminder opens again when
+  /// asked twice.
+  static String openReminder(String id) => Uri(
+    path: reminders,
+    queryParameters: {'open': id, 'n': '${++_openCount}'},
+  ).toString();
+
+  static int _openCount = 0;
 
   /// The same form as [form], opened to edit the saved entry [id].
   static String edit(String form, String id) =>

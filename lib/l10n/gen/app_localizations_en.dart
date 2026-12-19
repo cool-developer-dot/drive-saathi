@@ -809,6 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$title is due in $days days',
       one: '$title is due tomorrow',
+      zero: '$title is due today',
     );
     return '$_temp0';
   }
@@ -842,4 +843,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get devAlertTime => 'Alert time (dev)';
 }

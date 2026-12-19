@@ -49,7 +49,13 @@ abstract class LocalCalendar {
   DateTime wallClock(DateTime utc);
 
   /// The moment the wall clock in this zone shows the given time.
-  DateTime instant(int year, int month, int day, [int hour = 0]);
+  DateTime instant(
+    int year,
+    int month,
+    int day, [
+    int hour = 0,
+    int minute = 0,
+  ]);
 
   MonthKey monthOf(DateTime utc) => MonthKey.of(wallClock(utc));
 
@@ -68,8 +74,13 @@ class DeviceCalendar extends LocalCalendar {
   DateTime wallClock(DateTime utc) => utc.toLocal();
 
   @override
-  DateTime instant(int year, int month, int day, [int hour = 0]) =>
-      DateTime(year, month, day, hour).toUtc();
+  DateTime instant(
+    int year,
+    int month,
+    int day, [
+    int hour = 0,
+    int minute = 0,
+  ]) => DateTime(year, month, day, hour, minute).toUtc();
 }
 
 /// A named zone from the time zone database, for tests that check month
@@ -94,6 +105,11 @@ class ZoneCalendar extends LocalCalendar {
   }
 
   @override
-  DateTime instant(int year, int month, int day, [int hour = 0]) =>
-      tz.TZDateTime(location, year, month, day, hour).toUtc();
+  DateTime instant(
+    int year,
+    int month,
+    int day, [
+    int hour = 0,
+    int minute = 0,
+  ]) => tz.TZDateTime(location, year, month, day, hour, minute).toUtc();
 }

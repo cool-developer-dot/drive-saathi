@@ -20,7 +20,17 @@ part 'app_database.g.dart';
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'drive_saathi'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'drive_saathi',
+              native: DriftNativeOptions(
+                // The daily reminder check opens its own connection; wait
+                // for the app's writes instead of failing at once.
+                setup: (db) => db.execute('PRAGMA busy_timeout = 5000'),
+              ),
+            ),
+      );
 
   /// Bump this and add a step in [migration] for every schema change, then run
   /// `dart run drift_dev make-migrations` to export the schema and tests.

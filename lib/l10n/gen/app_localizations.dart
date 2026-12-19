@@ -1531,7 +1531,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertDueInDays.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =1{{title} is due tomorrow} other{{title} is due in {days} days}}'**
+  /// **'{days, plural, =0{{title} is due today} =1{{title} is due tomorrow} other{{title} is due in {days} days}}'**
   String alertDueInDays(String title, int days);
 
   /// No description provided for @alertDateBody.
@@ -1563,6 +1563,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Check done: no alerts} =1{Check done: 1 alert} other{Check done: {count} alerts}}'**
   String devReminderCheckDone(int count);
+
+  /// No description provided for @devAlertTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert time (dev)'**
+  String get devAlertTime;
 }
 
 class _AppLocalizationsDelegate

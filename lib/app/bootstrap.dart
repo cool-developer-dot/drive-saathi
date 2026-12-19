@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../background/reminder_check.dart';
 import '../data/db/app_database.dart';
+import '../platform/alerts_platform.dart';
 import 'app.dart';
 import 'flavor.dart';
 import 'providers.dart';
@@ -15,6 +17,10 @@ void bootstrap(AppFlavor flavor) {
       overrides: [
         appFlavorProvider.overrideWithValue(flavor),
         appDatabaseProvider.overrideWithValue(database),
+        alertsPlatformProvider.overrideWithValue(LocalNotificationsAlerts()),
+        backgroundWorkProvider.overrideWithValue(
+          const WorkmanagerBackgroundWork(),
+        ),
       ],
       child: const DriveSaathiApp(),
     ),

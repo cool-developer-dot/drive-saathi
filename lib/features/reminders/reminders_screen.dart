@@ -17,17 +17,20 @@ import '../../data/db/app_database.dart';
 import '../../domain/reminders.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../logs/log_form.dart';
-import 'alert_permission.dart';
+import 'alerts_ui.dart';
 import 'reminder_form_screen.dart';
 import 'reminder_text.dart';
 
 /// Every reminder, most urgent first: overdue, due soon, later, then the
 /// ones waiting for a date, done or switched off.
 class RemindersScreen extends ConsumerStatefulWidget {
-  const RemindersScreen({super.key, this.openId});
+  const RemindersScreen({super.key, this.openId, this.openRequest});
 
   /// A reminder to open as soon as it is shown, such as from an alert.
   final String? openId;
+
+  /// Tells one request to open [openId] from the next.
+  final String? openRequest;
 
   @override
   ConsumerState<RemindersScreen> createState() => _RemindersScreenState();
@@ -41,10 +44,11 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
 
   void _openOnce(List<ReminderView> views) {
     final id = widget.openId;
-    if (id == null || id == _opened) return;
+    final request = widget.openRequest ?? id;
+    if (id == null || request == _opened) return;
     final view = views.where((v) => v.row.id == id).firstOrNull;
     if (view == null) return;
-    _opened = id;
+    _opened = request;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _showActions(view);
     });

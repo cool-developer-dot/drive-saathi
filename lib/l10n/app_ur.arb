@@ -238,10 +238,11 @@
   "actionTurnOn": "آن کریں",
   "notifChannelName": "یاد دہانیاں",
   "notifChannelDescription": "انشورنس، ٹیکس اور سروس سے پہلے الرٹ",
-  "alertDueInDays": "{days, plural, =1{{title} کل ہے} other{{title} {days} دن میں ہے}}",
+  "alertDueInDays": "{days, plural, =0{{title} آج ہے} =1{{title} کل ہے} other{{title} {days} دن میں ہے}}",
   "alertDateBody": "{vehicle} · {date} کو",
   "alertKmTitle": "{title} کا وقت ہو گیا",
   "alertKmBody": "{vehicle} {distance} تک پہنچ گئی ہے۔",
   "devRunReminderCheck": "یاد دہانی کی جانچ ابھی چلائیں",
-  "devReminderCheckDone": "{count, plural, =0{جانچ مکمل: کوئی الرٹ نہیں} other{جانچ مکمل: {count} الرٹ}}"
+  "devReminderCheckDone": "{count, plural, =0{جانچ مکمل: کوئی الرٹ نہیں} other{جانچ مکمل: {count} الرٹ}}",
+  "devAlertTime": "الرٹ کا وقت (ڈیولپر)"
 }

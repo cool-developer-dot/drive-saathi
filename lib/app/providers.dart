@@ -2,7 +2,9 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../background/reminder_check.dart';
 import '../core/format/app_formatters.dart';
+import '../data/alerts/alert_service.dart';
 import '../data/db/app_database.dart';
 import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
@@ -14,6 +16,7 @@ import '../data/repositories/reminder_repository.dart';
 import '../data/repositories/service_repository.dart';
 import '../data/repositories/settings_store.dart';
 import '../data/repositories/vehicle_repository.dart';
+import '../domain/alert_planner.dart';
 import '../domain/country/country_detector.dart';
 import '../domain/country/country_profile.dart';
 import '../domain/country/currency.dart';
@@ -23,6 +26,7 @@ import '../domain/numbers.dart';
 import '../domain/plan_limits.dart';
 import '../domain/preferences.dart';
 import '../domain/reminders.dart';
+import '../platform/alerts_platform.dart';
 import '../platform/device_channel.dart';
 import 'flavor.dart';
 
@@ -294,4 +298,48 @@ final reminderViewsProvider = Provider<AsyncValue<List<ReminderView>>>((ref) {
     (a, b) => ReminderRules.compare((a.info, a.status), (b.info, b.status)),
   );
   return AsyncData(views);
+});
+
+// Alerts ---------------------------------------------------------------------
+
+/// The phone's notifications. Start-up swaps in the real plugin; tests keep
+/// this in-memory one.
+final alertsPlatformProvider = Provider<AlertsPlatform>((ref) => FakeAlerts());
+
+/// The daily background check. Start-up swaps in WorkManager.
+final backgroundWorkProvider = Provider<BackgroundWork>(
+  (ref) => const NoBackgroundWork(),
+);
+
+final alertServiceProvider = Provider<AlertService>(
+  (ref) => AlertService(
+    db: ref.watch(appDatabaseProvider),
+    settings: ref.watch(settingsStoreProvider),
+    platform: ref.watch(alertsPlatformProvider),
+    calendar: ref.watch(localCalendarProvider),
+    clock: ref.watch(clockProvider),
+    deviceLocales: () => ref.read(deviceLocalesProvider),
+  ),
+);
+
+/// Whether the phone lets the app show alerts. Checked again on resume.
+final alertsEnabledProvider = AsyncNotifierProvider<AlertsEnabled, bool>(
+  AlertsEnabled.new,
+);
+
+class AlertsEnabled extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => ref.watch(alertsPlatformProvider).areEnabled();
+
+  Future<void> refresh() async {
+    final enabled = await ref.read(alertsPlatformProvider).areEnabled();
+    if (state.value != enabled) state = AsyncData(enabled);
+  }
+}
+
+/// Dev builds: the alert time set for testing, else 9:00.
+final devAlertTimeProvider = FutureProvider<AlertTime>((ref) async {
+  final values = await ref.watch(settingsStoreProvider).readAll();
+  return AlertTime.tryParse(values[AlertKeys.devAlertTime]) ??
+      AlertTime.standard;
 });

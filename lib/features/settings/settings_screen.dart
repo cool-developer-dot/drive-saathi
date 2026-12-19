@@ -9,6 +9,8 @@ import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/ds_card.dart';
+import '../../data/alerts/alert_service.dart';
+import '../../domain/alert_planner.dart';
 import '../../domain/country/country_profile.dart';
 import '../../domain/country/currency.dart';
 import '../../domain/preferences.dart';
@@ -139,12 +141,17 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: DsSpacing.md),
             DsCard(
               padding: EdgeInsets.zero,
-              child: ListTile(
-                leading: const Icon(Icons.widgets_rounded),
-                title: Text(l.settingsGallery),
-                subtitle: Text(l.settingsGalleryBody),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.push(AppRoutes.gallery),
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.widgets_rounded),
+                    title: Text(l.settingsGallery),
+                    subtitle: Text(l.settingsGalleryBody),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(AppRoutes.gallery),
+                  ),
+                  const _DevAlertTools(),
+                ],
               ),
             ),
           ],
@@ -173,6 +180,57 @@ class _Heading extends StatelessWidget {
         style: Theme.of(context).textTheme.labelLarge
             ?.copyWith(color: context.ds.textSecondary),
       ),
+    );
+  }
+}
+
+/// Dev builds only: check alerts on a phone without waiting for 9:00.
+class _DevAlertTools extends ConsumerWidget {
+  const _DevAlertTools();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final f = ref.watch(formattersProvider);
+    final time = ref.watch(devAlertTimeProvider).value ?? AlertTime.standard;
+    return Column(
+      children: [
+        ListTile(
+          leading: const Icon(Icons.notifications_active_rounded),
+          title: Text(l.devRunReminderCheck),
+          onTap: () async {
+            final messenger = ScaffoldMessenger.of(context);
+            final run = await ref
+                .read(alertServiceProvider)
+                .run(devPreviews: true);
+            messenger
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(f.digits(l.devReminderCheckDone(run.shown))),
+                ),
+              );
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.schedule_rounded),
+          title: Text(l.devAlertTime),
+          subtitle: Text(f.digits(time.toString())),
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: TimeOfDay(hour: time.hour, minute: time.minute),
+            );
+            if (picked == null) return;
+            final value = AlertTime(picked.hour, picked.minute).toString();
+            await ref.read(settingsStoreProvider).writeAll({
+              AlertKeys.devAlertTime: value,
+            });
+            ref.invalidate(devAlertTimeProvider);
+            await ref.read(alertServiceProvider).run();
+          },
+        ),
+      ],
     );
   }
 }

@@ -98,8 +98,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.reminders,
-                builder: (context, state) =>
-                    RemindersScreen(openId: state.uri.queryParameters['open']),
+                builder: (context, state) => RemindersScreen(
+                  openId: state.uri.queryParameters['open'],
+                  openRequest: state.uri.query,
+                ),
               ),
             ],
           ),

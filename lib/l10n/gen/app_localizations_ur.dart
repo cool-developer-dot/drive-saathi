@@ -807,6 +807,7 @@ class AppLocalizationsUr extends AppLocalizations {
       locale: localeName,
       other: '$title $days دن میں ہے',
       one: '$title کل ہے',
+      zero: '$title آج ہے',
     );
     return '$_temp0';
   }
@@ -839,4 +840,7 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get devAlertTime => 'الرٹ کا وقت (ڈیولپر)';
 }

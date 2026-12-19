@@ -238,10 +238,11 @@
   "actionTurnOn": "تفعيل",
   "notifChannelName": "التذكيرات",
   "notifChannelDescription": "تنبيهات قبل موعد التأمين والرسوم والصيانة",
-  "alertDueInDays": "{days, plural, =1{موعد {title} غدًا} =2{موعد {title} بعد يومين} few{موعد {title} بعد {days} أيام} other{موعد {title} بعد {days} يومًا}}",
+  "alertDueInDays": "{days, plural, =0{موعد {title} اليوم} =1{موعد {title} غدًا} =2{موعد {title} بعد يومين} few{موعد {title} بعد {days} أيام} other{موعد {title} بعد {days} يومًا}}",
   "alertDateBody": "{vehicle} · في {date}",
   "alertKmTitle": "حان موعد {title}",
   "alertKmBody": "وصلت {vehicle} إلى {distance}.",
   "devRunReminderCheck": "تشغيل فحص التذكيرات الآن",
-  "devReminderCheckDone": "{count, plural, =0{اكتمل الفحص: لا تنبيهات} =1{اكتمل الفحص: تنبيه واحد} =2{اكتمل الفحص: تنبيهان} few{اكتمل الفحص: {count} تنبيهات} other{اكتمل الفحص: {count} تنبيهًا}}"
+  "devReminderCheckDone": "{count, plural, =0{اكتمل الفحص: لا تنبيهات} =1{اكتمل الفحص: تنبيه واحد} =2{اكتمل الفحص: تنبيهان} few{اكتمل الفحص: {count} تنبيهات} other{اكتمل الفحص: {count} تنبيهًا}}",
+  "devAlertTime": "وقت التنبيه (للمطوّرين)"
 }

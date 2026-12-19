@@ -20,7 +20,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../logs/keypad_form_state.dart';
 import '../logs/log_form.dart';
 import '../logs/number_input.dart';
-import 'alert_permission.dart';
+import 'alerts_ui.dart';
 import 'reminder_text.dart';
 
 enum _Field { dueOdometer, repeatDistance }
