@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/data/repositories/settings_store.dart';
@@ -26,14 +28,30 @@ final testVehicle = Vehicle(
   sortOrder: 0,
 );
 
-/// Overrides that run the whole app without a phone or a database.
+/// An empty database in memory. Streams close at once, so a test never
+/// ends with a timer still pending.
+AppDatabase testDatabase() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  return AppDatabase(
+    DatabaseConnection(
+      NativeDatabase.memory(),
+      closeStreamsSynchronously: true,
+    ),
+  );
+}
+
+/// Overrides that run the whole app without a phone. Without [database]
+/// the vehicle is the fixed [testVehicle] and logs go to an empty database;
+/// with it, vehicles and logs come from that database.
 List<Override> testOverrides({
   required AppPreferences preferences,
   MemorySettingsStore? store,
   String simCountry = 'PK',
   RegionHints? regionHints,
+  AppDatabase? database,
 }) {
   return [
+    appDatabaseProvider.overrideWithValue(database ?? testDatabase()),
     settingsStoreProvider.overrideWithValue(
       store ?? MemorySettingsStore(preferences.toMap()),
     ),
@@ -47,8 +65,10 @@ List<Override> testOverrides({
     deviceCapabilitiesProvider.overrideWith(
       (ref) async => DeviceCapabilities.unknown,
     ),
-    activeVehicleProvider.overrideWith((ref) => Stream.value(testVehicle)),
-    lastFuelPriceProvider.overrideWith((ref, fuel) async => 272890),
+    if (database == null) ...[
+      activeVehicleProvider.overrideWith((ref) => Stream.value(testVehicle)),
+      lastFuelPriceProvider.overrideWith((ref, fuel) async => 272890),
+    ],
   ];
 }
 

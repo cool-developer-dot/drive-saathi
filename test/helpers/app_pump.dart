@@ -1,0 +1,153 @@
+import 'package:drive_saathi/app/app.dart';
+import 'package:drive_saathi/data/db/app_database.dart';
+import 'package:drive_saathi/domain/country/country_detector.dart';
+import 'package:drive_saathi/domain/enums.dart';
+import 'package:drive_saathi/domain/preferences.dart';
+import 'package:drive_saathi/domain/units.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'sample_data.dart';
+import 'test_harness.dart';
+
+/// One look of the app: language, region and theme.
+class Variant {
+  const Variant(this.name, this.preferences);
+
+  final String name;
+  final AppPreferences preferences;
+
+  String get language => preferences.languageCode!;
+  String get currency => preferences.currencyCode!;
+}
+
+/// The four looks every screen's golden image is taken in.
+const goldenVariants = [
+  Variant(
+    'en_light',
+    AppPreferences(
+      languageCode: 'en',
+      countryCode: 'PK',
+      currencyCode: 'PKR',
+      themeMode: ThemeMode.light,
+    ),
+  ),
+  Variant(
+    'en_dark',
+    AppPreferences(
+      languageCode: 'en',
+      countryCode: 'GB',
+      currencyCode: 'GBP',
+      distanceUnit: DistanceUnit.mi,
+      efficiencyUnit: EfficiencyUnit.mpgUk,
+      themeMode: ThemeMode.dark,
+    ),
+  ),
+  Variant(
+    'ur_dark',
+    AppPreferences(
+      languageCode: 'ur',
+      countryCode: 'PK',
+      currencyCode: 'PKR',
+      themeMode: ThemeMode.dark,
+    ),
+  ),
+  Variant(
+    'ar_light',
+    AppPreferences(
+      languageCode: 'ar',
+      countryCode: 'AE',
+      currencyCode: 'AED',
+      digitStyle: DigitStyle.arabicIndic,
+      themeMode: ThemeMode.light,
+    ),
+  ),
+];
+
+/// What the database holds when the app starts.
+enum Seed {
+  /// No vehicles at all.
+  none,
+
+  /// One vehicle, nothing logged.
+  vehicleOnly,
+
+  /// Two vehicles and every kind of log.
+  logs,
+}
+
+/// Starts the whole app on a real in-memory database, past onboarding.
+/// [size] is in dp; the default is a 360 × 800 phone.
+Future<AppDatabase> pumpAppWithData(
+  WidgetTester tester,
+  AppPreferences preferences, {
+  Seed seed = Seed.logs,
+  Size size = const Size(360, 800),
+  double textScale = 1,
+  RegionHints? regionHints,
+  List<Override> extra = const [],
+}) async {
+  tester.view.physicalSize = size * 2;
+  tester.view.devicePixelRatio = 2;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  // The caret blinks forever; reduce motion stops it so frames settle.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+  final db = testDatabase();
+  await tester.runAsync(() async {
+    switch (seed) {
+      case Seed.none:
+        break;
+      case Seed.vehicleOnly:
+        await addVehicle(
+          db,
+          id: cityId,
+          name: 'Honda City',
+          type: VehicleType.car,
+          fuel: FuelType.petrol,
+          plate: 'LEA-1234',
+          odometerKm: 42000,
+          createdAt: DateTime.utc(2026, 12, 1, 12),
+        );
+      case Seed.logs:
+        await seedSampleLogs(db, currency: preferences.currencyCode ?? 'PKR');
+    }
+  });
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...testOverrides(
+          preferences: preferences.copyWith(
+            onboardingDone: true,
+            activeVehicleId: seed == Seed.none ? null : cityId,
+          ),
+          regionHints: regionHints,
+          database: db,
+        ),
+        ...extra,
+      ],
+      child: const DriveSaathiApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return db;
+}
+
+/// Opens [location] on top of the current screen.
+Future<void> pushRoute(WidgetTester tester, String location) async {
+  GoRouter.of(tester.element(find.byType(Navigator).first)).push(location);
+  await tester.pumpAndSettle();
+}
+
+/// Switches to a bottom-navigation tab.
+Future<void> goRoute(WidgetTester tester, String location) async {
+  GoRouter.of(tester.element(find.byType(Navigator).first)).go(location);
+  await tester.pumpAndSettle();
+}

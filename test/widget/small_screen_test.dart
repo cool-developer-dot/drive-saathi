@@ -1,9 +1,9 @@
 import 'package:drive_saathi/app/app.dart';
 import 'package:drive_saathi/app/routes.dart';
+import 'package:drive_saathi/core/widgets/keypad_field.dart';
 import 'package:drive_saathi/domain/country/country_detector.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
-import 'package:drive_saathi/features/fuel/add_fuel_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,7 +124,7 @@ void main() {
         final form = tester.getRect(find.byType(ListView).first);
         final list = find.byType(ListView).first;
         for (var i = 0; i < 4; i++) {
-          final tile = find.byType(FuelEntryTile).at(i);
+          final tile = find.byType(KeypadField).at(i);
           // Scroll by hand until a strip of the box shows, as a user would,
           // then tap that strip; the app must bring the whole box into view.
           Rect shown() => tile.evaluate().isEmpty
