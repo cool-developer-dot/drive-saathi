@@ -819,6 +819,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Developer build only'**
   String get settingsGalleryBody;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @actionAddVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get actionAddVehicle;
+
+  /// No description provided for @actionUseVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this vehicle'**
+  String get actionUseVehicle;
+
+  /// No description provided for @actionManageVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage vehicles'**
+  String get actionManageVehicles;
+
+  /// No description provided for @actionClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get actionClearFilters;
+
+  /// No description provided for @actionFixReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix reading'**
+  String get actionFixReading;
+
+  /// No description provided for @actionMeterReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter replaced'**
+  String get actionMeterReplaced;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get changesSaved;
+
+  /// No description provided for @vehiclesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles yet'**
+  String get vehiclesEmptyTitle;
+
+  /// No description provided for @vehiclesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your car or bike to start logging fuel and costs.'**
+  String get vehiclesEmptyBody;
+
+  /// No description provided for @addVehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get addVehicleTitle;
+
+  /// No description provided for @editVehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vehicle'**
+  String get editVehicleTitle;
+
+  /// No description provided for @vehicleInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get vehicleInUse;
+
+  /// No description provided for @vehicleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle saved'**
+  String get vehicleSaved;
+
+  /// No description provided for @vehicleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle deleted'**
+  String get vehicleDeleted;
+
+  /// No description provided for @deleteVehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteVehicleTitle(String name);
+
+  /// No description provided for @deleteVehicleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its fuel, expense and service logs are hidden too. You can undo this for a few seconds.'**
+  String get deleteVehicleBody;
+
+  /// No description provided for @vehicleLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle limit reached'**
+  String get vehicleLimitTitle;
+
+  /// No description provided for @vehicleLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan includes up to {count} vehicles.'**
+  String vehicleLimitBody(int count);
+
+  /// No description provided for @switchVehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch vehicle'**
+  String get switchVehicleTitle;
+
+  /// No description provided for @editFuelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit fill-up'**
+  String get editFuelTitle;
+
+  /// No description provided for @missedFillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed a fill-up before this'**
+  String get missedFillTitle;
+
+  /// No description provided for @missedFillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage starts again from the next full tank.'**
+  String get missedFillBody;
+
+  /// No description provided for @estimatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get estimatedLabel;
+
+  /// No description provided for @fieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fieldDate;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dateToday;
+
+  /// No description provided for @meterLowerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower than the last reading'**
+  String get meterLowerTitle;
+
+  /// No description provided for @meterLowerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The last reading was {previous}. If the meter was replaced, a new count starts here and mileage won\'t span the change.'**
+  String meterLowerBody(String previous);
+
+  /// No description provided for @meterReplacedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New meter'**
+  String get meterReplacedTag;
+
+  /// No description provided for @addExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get addExpenseTitle;
+
+  /// No description provided for @editExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get editExpenseTitle;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get fieldAmount;
+
+  /// No description provided for @fieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get fieldNote;
+
+  /// No description provided for @expenseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved'**
+  String get expenseSaved;
+
+  /// No description provided for @categoryRoadTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Road tax'**
+  String get categoryRoadTax;
+
+  /// No description provided for @categoryTrafficFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic fine'**
+  String get categoryTrafficFine;
+
+  /// No description provided for @categoryTollPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Toll'**
+  String get categoryTollPlain;
+
+  /// No description provided for @addServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get addServiceTitle;
+
+  /// No description provided for @editServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service'**
+  String get editServiceTitle;
+
+  /// No description provided for @fieldServiceKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done'**
+  String get fieldServiceKind;
+
+  /// No description provided for @serviceOilChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil change'**
+  String get serviceOilChange;
+
+  /// No description provided for @serviceGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General service'**
+  String get serviceGeneral;
+
+  /// No description provided for @serviceTyres.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyres'**
+  String get serviceTyres;
+
+  /// No description provided for @serviceBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get serviceBattery;
+
+  /// No description provided for @serviceBrakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Brakes'**
+  String get serviceBrakes;
+
+  /// No description provided for @serviceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get serviceOther;
+
+  /// No description provided for @fieldCostOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost (optional)'**
+  String get fieldCostOptional;
+
+  /// No description provided for @serviceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Service saved'**
+  String get serviceSaved;
+
+  /// No description provided for @addOdometerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer reading'**
+  String get addOdometerTitle;
+
+  /// No description provided for @editOdometerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reading'**
+  String get editOdometerTitle;
+
+  /// No description provided for @odometerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading saved'**
+  String get odometerSaved;
+
+  /// No description provided for @odometerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reading'**
+  String get odometerRequired;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill-ups, expenses and services you log show up here.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @historyNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching logs'**
+  String get historyNoMatchTitle;
+
+  /// No description provided for @historyNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another type or vehicle.'**
+  String get historyNoMatchBody;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get filterExpenses;
+
+  /// No description provided for @allVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'All vehicles'**
+  String get allVehicles;
+
+  /// No description provided for @logDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get logDeleted;
+
+  /// No description provided for @partialFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get partialFill;
+
+  /// No description provided for @fieldStartingOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer when added'**
+  String get fieldStartingOdometer;
 }
 
 class _AppLocalizationsDelegate

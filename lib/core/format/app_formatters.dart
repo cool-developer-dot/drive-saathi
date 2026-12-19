@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../../domain/country/currency.dart';
+import '../../domain/enums.dart';
 import '../../domain/units.dart';
 
 /// Formats money, distances and efficiency for display.
@@ -75,6 +76,17 @@ class AppFormatters {
     return digits(format.format(value));
   }
 
+  /// The same formatting with another currency, for an entry saved in it.
+  AppFormatters withCurrency(CurrencyInfo other) => other.code == currency.code
+      ? this
+      : AppFormatters(
+          languageCode: languageCode,
+          currency: other,
+          distanceUnit: distanceUnit,
+          efficiencyUnit: efficiencyUnit,
+          digitStyle: digitStyle,
+        );
+
   /// [minor] is in the currency's minor units, e.g. paisa for PKR.
   String money(int minor) => moneyMajor(currency.toMajor(minor));
 
@@ -111,6 +123,23 @@ class AppFormatters {
     );
   }
 
+  /// Mileage for any fuel. [kmPerUnit] is km per litre, kg or kWh; litres
+  /// follow the chosen unit (km/L, L/100 km or MPG), while CNG and electric
+  /// use km or miles per kg or kWh, or kg/kWh per 100 km.
+  String efficiencyFor(double kmPerUnit, EnergyUnit unit) {
+    if (unit == EnergyUnit.litre) return efficiency(kmPerUnit);
+    final per = unit == EnergyUnit.kilogram ? 'kg' : 'kWh';
+    if (distanceUnit == DistanceUnit.mi) {
+      final value = kmPerUnit / UnitConversions.kmPerMile;
+      return ltr('${number(value, decimals: 1)} mi/$per');
+    }
+    if (efficiencyUnit == EfficiencyUnit.litresPer100Km) {
+      final value = kmPerUnit == 0 ? 0 : 100 / kmPerUnit;
+      return ltr('${number(value, decimals: 1)} $per/100 km');
+    }
+    return ltr('${number(kmPerUnit, decimals: 1)} km/$per');
+  }
+
   String percentChange(double ratio) {
     final percent = (ratio * 100).round();
     final sign = percent > 0 ? '+' : (percent < 0 ? '−' : '');
@@ -123,6 +152,12 @@ class AppFormatters {
 
   String shortMonth(DateTime date) =>
       digits(_date(DateFormat.MMM(languageCode)).format(date));
+
+  String fullDate(DateTime date) =>
+      digits(_date(DateFormat.yMMMd(languageCode)).format(date));
+
+  String monthYear(DateTime date) =>
+      digits(_date(DateFormat.yMMMM(languageCode)).format(date));
 
   String dayMonth(DateTime date) =>
       digits(_date(DateFormat.MMMd(languageCode)).format(date));

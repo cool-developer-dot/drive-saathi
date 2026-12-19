@@ -399,4 +399,212 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsGalleryBody => 'في نسخة المطوّر فقط';
+
+  @override
+  String get actionEdit => 'تعديل';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionUndo => 'تراجع';
+
+  @override
+  String get actionAddVehicle => 'إضافة مركبة';
+
+  @override
+  String get actionUseVehicle => 'استخدام هذه المركبة';
+
+  @override
+  String get actionManageVehicles => 'إدارة المركبات';
+
+  @override
+  String get actionClearFilters => 'مسح التصفية';
+
+  @override
+  String get actionFixReading => 'تصحيح القراءة';
+
+  @override
+  String get actionMeterReplaced => 'تم تغيير العداد';
+
+  @override
+  String get changesSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get vehiclesEmptyTitle => 'لا توجد مركبات بعد';
+
+  @override
+  String get vehiclesEmptyBody =>
+      'أضف سيارتك أو دراجتك لتبدأ تسجيل الوقود والمصاريف.';
+
+  @override
+  String get addVehicleTitle => 'إضافة مركبة';
+
+  @override
+  String get editVehicleTitle => 'تعديل المركبة';
+
+  @override
+  String get vehicleInUse => 'قيد الاستخدام';
+
+  @override
+  String get vehicleSaved => 'تم حفظ المركبة';
+
+  @override
+  String get vehicleDeleted => 'تم حذف المركبة';
+
+  @override
+  String deleteVehicleTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteVehicleBody =>
+      'ستُخفى سجلات الوقود والمصاريف والصيانة الخاصة بها أيضًا. يمكنك التراجع خلال بضع ثوانٍ.';
+
+  @override
+  String get vehicleLimitTitle => 'تم بلوغ حد المركبات';
+
+  @override
+  String vehicleLimitBody(int count) {
+    return 'تشمل الخطة المجانية حتى $count مركبات.';
+  }
+
+  @override
+  String get switchVehicleTitle => 'تبديل المركبة';
+
+  @override
+  String get editFuelTitle => 'تعديل التعبئة';
+
+  @override
+  String get missedFillTitle => 'فاتتني تعبئة قبل هذه';
+
+  @override
+  String get missedFillBody =>
+      'يبدأ حساب الاستهلاك من جديد عند التعبئة الكاملة التالية.';
+
+  @override
+  String get estimatedLabel => 'تقديري';
+
+  @override
+  String get fieldDate => 'التاريخ';
+
+  @override
+  String get dateToday => 'اليوم';
+
+  @override
+  String get meterLowerTitle => 'أقل من القراءة السابقة';
+
+  @override
+  String meterLowerBody(String previous) {
+    return 'كانت القراءة السابقة $previous. إذا تم تغيير العداد فسيبدأ عدّ جديد من هنا، ولن يُحسب الاستهلاك عبر هذا التغيير.';
+  }
+
+  @override
+  String get meterReplacedTag => 'عداد جديد';
+
+  @override
+  String get addExpenseTitle => 'إضافة مصروف';
+
+  @override
+  String get editExpenseTitle => 'تعديل المصروف';
+
+  @override
+  String get fieldCategory => 'الفئة';
+
+  @override
+  String get fieldAmount => 'المبلغ';
+
+  @override
+  String get fieldNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get expenseSaved => 'تم حفظ المصروف';
+
+  @override
+  String get categoryRoadTax => 'ضريبة الطرق';
+
+  @override
+  String get categoryTrafficFine => 'مخالفة مرورية';
+
+  @override
+  String get categoryTollPlain => 'رسوم الطرق';
+
+  @override
+  String get addServiceTitle => 'إضافة صيانة';
+
+  @override
+  String get editServiceTitle => 'تعديل الصيانة';
+
+  @override
+  String get fieldServiceKind => 'ما الذي تم';
+
+  @override
+  String get serviceOilChange => 'تغيير الزيت';
+
+  @override
+  String get serviceGeneral => 'صيانة عامة';
+
+  @override
+  String get serviceTyres => 'الإطارات';
+
+  @override
+  String get serviceBattery => 'البطارية';
+
+  @override
+  String get serviceBrakes => 'الفرامل';
+
+  @override
+  String get serviceOther => 'أخرى';
+
+  @override
+  String get fieldCostOptional => 'التكلفة (اختياري)';
+
+  @override
+  String get serviceSaved => 'تم حفظ الصيانة';
+
+  @override
+  String get addOdometerTitle => 'قراءة العداد';
+
+  @override
+  String get editOdometerTitle => 'تعديل القراءة';
+
+  @override
+  String get odometerSaved => 'تم حفظ القراءة';
+
+  @override
+  String get odometerRequired => 'أدخل القراءة';
+
+  @override
+  String get historyEmptyTitle => 'لا يوجد شيء مسجّل بعد';
+
+  @override
+  String get historyEmptyBody =>
+      'ستظهر هنا التعبئات والمصاريف والصيانة التي تسجّلها.';
+
+  @override
+  String get historyNoMatchTitle => 'لا توجد سجلات مطابقة';
+
+  @override
+  String get historyNoMatchBody => 'جرّب نوعًا أو مركبة أخرى.';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterExpenses => 'المصاريف';
+
+  @override
+  String get allVehicles => 'كل المركبات';
+
+  @override
+  String get logDeleted => 'تم حذف السجل';
+
+  @override
+  String get partialFill => 'جزئي';
+
+  @override
+  String get fieldStartingOdometer => 'قراءة العداد عند الإضافة';
 }

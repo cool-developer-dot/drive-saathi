@@ -181,5 +181,92 @@
   "fieldOdometerOptional": "Odometer (optional)",
   "noVehicle": "Add a vehicle first",
   "settingsGallery": "Component gallery",
-  "settingsGalleryBody": "Developer build only"
+  "settingsGalleryBody": "Developer build only",
+  "actionEdit": "Edit",
+  "actionDelete": "Delete",
+  "actionCancel": "Cancel",
+  "actionUndo": "Undo",
+  "actionAddVehicle": "Add vehicle",
+  "actionUseVehicle": "Use this vehicle",
+  "actionManageVehicles": "Manage vehicles",
+  "actionClearFilters": "Clear filters",
+  "actionFixReading": "Fix reading",
+  "actionMeterReplaced": "Meter replaced",
+  "changesSaved": "Changes saved",
+  "vehiclesEmptyTitle": "No vehicles yet",
+  "vehiclesEmptyBody": "Add your car or bike to start logging fuel and costs.",
+  "addVehicleTitle": "Add vehicle",
+  "editVehicleTitle": "Edit vehicle",
+  "vehicleInUse": "In use",
+  "vehicleSaved": "Vehicle saved",
+  "vehicleDeleted": "Vehicle deleted",
+  "deleteVehicleTitle": "Delete {name}?",
+  "@deleteVehicleTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteVehicleBody": "Its fuel, expense and service logs are hidden too. You can undo this for a few seconds.",
+  "vehicleLimitTitle": "Vehicle limit reached",
+  "vehicleLimitBody": "The free plan includes up to {count} vehicles.",
+  "@vehicleLimitBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "switchVehicleTitle": "Switch vehicle",
+  "editFuelTitle": "Edit fill-up",
+  "missedFillTitle": "Missed a fill-up before this",
+  "missedFillBody": "Mileage starts again from the next full tank.",
+  "estimatedLabel": "Estimated",
+  "fieldDate": "Date",
+  "dateToday": "Today",
+  "meterLowerTitle": "Lower than the last reading",
+  "meterLowerBody": "The last reading was {previous}. If the meter was replaced, a new count starts here and mileage won't span the change.",
+  "@meterLowerBody": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "meterReplacedTag": "New meter",
+  "addExpenseTitle": "Add expense",
+  "editExpenseTitle": "Edit expense",
+  "fieldCategory": "Category",
+  "fieldAmount": "Amount",
+  "fieldNote": "Note (optional)",
+  "expenseSaved": "Expense saved",
+  "categoryRoadTax": "Road tax",
+  "categoryTrafficFine": "Traffic fine",
+  "categoryTollPlain": "Toll",
+  "addServiceTitle": "Add service",
+  "editServiceTitle": "Edit service",
+  "fieldServiceKind": "What was done",
+  "serviceOilChange": "Oil change",
+  "serviceGeneral": "General service",
+  "serviceTyres": "Tyres",
+  "serviceBattery": "Battery",
+  "serviceBrakes": "Brakes",
+  "serviceOther": "Other",
+  "fieldCostOptional": "Cost (optional)",
+  "serviceSaved": "Service saved",
+  "addOdometerTitle": "Odometer reading",
+  "editOdometerTitle": "Edit reading",
+  "odometerSaved": "Reading saved",
+  "odometerRequired": "Enter the reading",
+  "historyEmptyTitle": "Nothing logged yet",
+  "historyEmptyBody": "Fill-ups, expenses and services you log show up here.",
+  "historyNoMatchTitle": "No matching logs",
+  "historyNoMatchBody": "Try another type or vehicle.",
+  "filterAll": "All",
+  "filterExpenses": "Expenses",
+  "allVehicles": "All vehicles",
+  "logDeleted": "Entry deleted",
+  "partialFill": "Partial",
+  "fieldStartingOdometer": "Odometer when added"
 }

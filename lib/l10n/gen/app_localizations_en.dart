@@ -399,4 +399,211 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsGalleryBody => 'Developer build only';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionAddVehicle => 'Add vehicle';
+
+  @override
+  String get actionUseVehicle => 'Use this vehicle';
+
+  @override
+  String get actionManageVehicles => 'Manage vehicles';
+
+  @override
+  String get actionClearFilters => 'Clear filters';
+
+  @override
+  String get actionFixReading => 'Fix reading';
+
+  @override
+  String get actionMeterReplaced => 'Meter replaced';
+
+  @override
+  String get changesSaved => 'Changes saved';
+
+  @override
+  String get vehiclesEmptyTitle => 'No vehicles yet';
+
+  @override
+  String get vehiclesEmptyBody =>
+      'Add your car or bike to start logging fuel and costs.';
+
+  @override
+  String get addVehicleTitle => 'Add vehicle';
+
+  @override
+  String get editVehicleTitle => 'Edit vehicle';
+
+  @override
+  String get vehicleInUse => 'In use';
+
+  @override
+  String get vehicleSaved => 'Vehicle saved';
+
+  @override
+  String get vehicleDeleted => 'Vehicle deleted';
+
+  @override
+  String deleteVehicleTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteVehicleBody =>
+      'Its fuel, expense and service logs are hidden too. You can undo this for a few seconds.';
+
+  @override
+  String get vehicleLimitTitle => 'Vehicle limit reached';
+
+  @override
+  String vehicleLimitBody(int count) {
+    return 'The free plan includes up to $count vehicles.';
+  }
+
+  @override
+  String get switchVehicleTitle => 'Switch vehicle';
+
+  @override
+  String get editFuelTitle => 'Edit fill-up';
+
+  @override
+  String get missedFillTitle => 'Missed a fill-up before this';
+
+  @override
+  String get missedFillBody => 'Mileage starts again from the next full tank.';
+
+  @override
+  String get estimatedLabel => 'Estimated';
+
+  @override
+  String get fieldDate => 'Date';
+
+  @override
+  String get dateToday => 'Today';
+
+  @override
+  String get meterLowerTitle => 'Lower than the last reading';
+
+  @override
+  String meterLowerBody(String previous) {
+    return 'The last reading was $previous. If the meter was replaced, a new count starts here and mileage won\'t span the change.';
+  }
+
+  @override
+  String get meterReplacedTag => 'New meter';
+
+  @override
+  String get addExpenseTitle => 'Add expense';
+
+  @override
+  String get editExpenseTitle => 'Edit expense';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldAmount => 'Amount';
+
+  @override
+  String get fieldNote => 'Note (optional)';
+
+  @override
+  String get expenseSaved => 'Expense saved';
+
+  @override
+  String get categoryRoadTax => 'Road tax';
+
+  @override
+  String get categoryTrafficFine => 'Traffic fine';
+
+  @override
+  String get categoryTollPlain => 'Toll';
+
+  @override
+  String get addServiceTitle => 'Add service';
+
+  @override
+  String get editServiceTitle => 'Edit service';
+
+  @override
+  String get fieldServiceKind => 'What was done';
+
+  @override
+  String get serviceOilChange => 'Oil change';
+
+  @override
+  String get serviceGeneral => 'General service';
+
+  @override
+  String get serviceTyres => 'Tyres';
+
+  @override
+  String get serviceBattery => 'Battery';
+
+  @override
+  String get serviceBrakes => 'Brakes';
+
+  @override
+  String get serviceOther => 'Other';
+
+  @override
+  String get fieldCostOptional => 'Cost (optional)';
+
+  @override
+  String get serviceSaved => 'Service saved';
+
+  @override
+  String get addOdometerTitle => 'Odometer reading';
+
+  @override
+  String get editOdometerTitle => 'Edit reading';
+
+  @override
+  String get odometerSaved => 'Reading saved';
+
+  @override
+  String get odometerRequired => 'Enter the reading';
+
+  @override
+  String get historyEmptyTitle => 'Nothing logged yet';
+
+  @override
+  String get historyEmptyBody =>
+      'Fill-ups, expenses and services you log show up here.';
+
+  @override
+  String get historyNoMatchTitle => 'No matching logs';
+
+  @override
+  String get historyNoMatchBody => 'Try another type or vehicle.';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterExpenses => 'Expenses';
+
+  @override
+  String get allVehicles => 'All vehicles';
+
+  @override
+  String get logDeleted => 'Entry deleted';
+
+  @override
+  String get partialFill => 'Partial';
+
+  @override
+  String get fieldStartingOdometer => 'Odometer when added';
 }

@@ -214,3 +214,39 @@ class CountryProfile {
     ),
   ];
 }
+
+/// Which words fit three everyday costs. Pakistani drivers say token tax,
+/// challan and M-Tag; elsewhere the plain names road tax, traffic fine and
+/// toll fit better.
+enum ExpenseNaming { pakistan, plain }
+
+extension CountryExpenses on CountryProfile {
+  ExpenseNaming get expenseNaming =>
+      code == 'PK' ? ExpenseNaming.pakistan : ExpenseNaming.plain;
+
+  /// Expense chips in the order drivers in this country use them most.
+  List<ExpenseCategory> get expenseCategories => switch (expenseNaming) {
+    ExpenseNaming.pakistan => const [
+      ExpenseCategory.tokenTax,
+      ExpenseCategory.challan,
+      ExpenseCategory.toll,
+      ExpenseCategory.parking,
+      ExpenseCategory.repair,
+      ExpenseCategory.insurance,
+      ExpenseCategory.service,
+      ExpenseCategory.registration,
+      ExpenseCategory.other,
+    ],
+    ExpenseNaming.plain => const [
+      ExpenseCategory.parking,
+      ExpenseCategory.toll,
+      ExpenseCategory.repair,
+      ExpenseCategory.insurance,
+      ExpenseCategory.registration,
+      ExpenseCategory.tokenTax,
+      ExpenseCategory.challan,
+      ExpenseCategory.service,
+      ExpenseCategory.other,
+    ],
+  };
+}

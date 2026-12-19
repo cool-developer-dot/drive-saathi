@@ -398,4 +398,211 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsGalleryBody => 'صرف ڈویلپر بلڈ';
+
+  @override
+  String get actionEdit => 'ترمیم کریں';
+
+  @override
+  String get actionDelete => 'حذف کریں';
+
+  @override
+  String get actionCancel => 'منسوخ کریں';
+
+  @override
+  String get actionUndo => 'واپس لیں';
+
+  @override
+  String get actionAddVehicle => 'گاڑی شامل کریں';
+
+  @override
+  String get actionUseVehicle => 'یہ گاڑی استعمال کریں';
+
+  @override
+  String get actionManageVehicles => 'گاڑیوں کا انتظام';
+
+  @override
+  String get actionClearFilters => 'فلٹر ہٹائیں';
+
+  @override
+  String get actionFixReading => 'ریڈنگ درست کریں';
+
+  @override
+  String get actionMeterReplaced => 'میٹر بدل گیا';
+
+  @override
+  String get changesSaved => 'تبدیلیاں محفوظ ہو گئیں';
+
+  @override
+  String get vehiclesEmptyTitle => 'ابھی کوئی گاڑی نہیں';
+
+  @override
+  String get vehiclesEmptyBody =>
+      'ایندھن اور اخراجات لکھنے کے لیے اپنی کار یا بائیک شامل کریں۔';
+
+  @override
+  String get addVehicleTitle => 'گاڑی شامل کریں';
+
+  @override
+  String get editVehicleTitle => 'گاڑی میں ترمیم';
+
+  @override
+  String get vehicleInUse => 'زیرِ استعمال';
+
+  @override
+  String get vehicleSaved => 'گاڑی محفوظ ہو گئی';
+
+  @override
+  String get vehicleDeleted => 'گاڑی حذف ہو گئی';
+
+  @override
+  String deleteVehicleTitle(String name) {
+    return '$name حذف کریں؟';
+  }
+
+  @override
+  String get deleteVehicleBody =>
+      'اس کے ایندھن، اخراجات اور سروس کے اندراجات بھی چھپ جائیں گے۔ آپ چند سیکنڈ تک اسے واپس لے سکتے ہیں۔';
+
+  @override
+  String get vehicleLimitTitle => 'گاڑیوں کی حد پوری ہو گئی';
+
+  @override
+  String vehicleLimitBody(int count) {
+    return 'مفت پلان میں $count گاڑیوں تک کی گنجائش ہے۔';
+  }
+
+  @override
+  String get switchVehicleTitle => 'گاڑی بدلیں';
+
+  @override
+  String get editFuelTitle => 'ایندھن میں ترمیم';
+
+  @override
+  String get missedFillTitle => 'اس سے پہلے والا ایندھن درج نہیں کیا';
+
+  @override
+  String get missedFillBody => 'مائلیج اگلی فل ٹینکی سے دوبارہ شروع ہو گی۔';
+
+  @override
+  String get estimatedLabel => 'اندازہ';
+
+  @override
+  String get fieldDate => 'تاریخ';
+
+  @override
+  String get dateToday => 'آج';
+
+  @override
+  String get meterLowerTitle => 'پچھلی ریڈنگ سے کم';
+
+  @override
+  String meterLowerBody(String previous) {
+    return 'پچھلی ریڈنگ $previous تھی۔ اگر میٹر بدلا گیا ہے تو گنتی یہاں سے نئی شروع ہو گی، اور مائلیج میں پرانا اور نیا میٹر نہیں ملایا جائے گا۔';
+  }
+
+  @override
+  String get meterReplacedTag => 'نیا میٹر';
+
+  @override
+  String get addExpenseTitle => 'خرچ شامل کریں';
+
+  @override
+  String get editExpenseTitle => 'خرچ میں ترمیم';
+
+  @override
+  String get fieldCategory => 'قسم';
+
+  @override
+  String get fieldAmount => 'رقم';
+
+  @override
+  String get fieldNote => 'نوٹ (اختیاری)';
+
+  @override
+  String get expenseSaved => 'خرچ محفوظ ہو گیا';
+
+  @override
+  String get categoryRoadTax => 'روڈ ٹیکس';
+
+  @override
+  String get categoryTrafficFine => 'ٹریفک جرمانہ';
+
+  @override
+  String get categoryTollPlain => 'ٹول';
+
+  @override
+  String get addServiceTitle => 'سروس شامل کریں';
+
+  @override
+  String get editServiceTitle => 'سروس میں ترمیم';
+
+  @override
+  String get fieldServiceKind => 'کیا کام ہوا';
+
+  @override
+  String get serviceOilChange => 'آئل چینج';
+
+  @override
+  String get serviceGeneral => 'جنرل سروس';
+
+  @override
+  String get serviceTyres => 'ٹائر';
+
+  @override
+  String get serviceBattery => 'بیٹری';
+
+  @override
+  String get serviceBrakes => 'بریک';
+
+  @override
+  String get serviceOther => 'دیگر';
+
+  @override
+  String get fieldCostOptional => 'خرچ (اختیاری)';
+
+  @override
+  String get serviceSaved => 'سروس محفوظ ہو گئی';
+
+  @override
+  String get addOdometerTitle => 'میٹر ریڈنگ';
+
+  @override
+  String get editOdometerTitle => 'ریڈنگ میں ترمیم';
+
+  @override
+  String get odometerSaved => 'ریڈنگ محفوظ ہو گئی';
+
+  @override
+  String get odometerRequired => 'ریڈنگ درج کریں';
+
+  @override
+  String get historyEmptyTitle => 'ابھی کچھ درج نہیں';
+
+  @override
+  String get historyEmptyBody =>
+      'آپ کے ایندھن، اخراجات اور سروس کے اندراجات یہاں نظر آئیں گے۔';
+
+  @override
+  String get historyNoMatchTitle => 'کوئی اندراج نہیں ملا';
+
+  @override
+  String get historyNoMatchBody => 'کوئی اور قسم یا گاڑی منتخب کریں۔';
+
+  @override
+  String get filterAll => 'سب';
+
+  @override
+  String get filterExpenses => 'اخراجات';
+
+  @override
+  String get allVehicles => 'تمام گاڑیاں';
+
+  @override
+  String get logDeleted => 'اندراج حذف ہو گیا';
+
+  @override
+  String get partialFill => 'جزوی';
+
+  @override
+  String get fieldStartingOdometer => 'شامل کرتے وقت میٹر ریڈنگ';
 }

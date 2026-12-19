@@ -92,7 +92,7 @@ class OdometerTimeline {
   }
 
   /// What the meter probably shows at [now]: the last value plus the
-  /// average daily distance for each day since. Used to pre-fill forms.
+  /// average daily distance for each full day since. Used to pre-fill forms.
   int? expectedAt(DateTime now) {
     final sameMeter = _sameMeterUpTo(now).toList();
     if (sameMeter.isEmpty) return null;
@@ -102,7 +102,8 @@ class OdometerTimeline {
     }
     final perDay = dailyDistanceM(now);
     if (perDay == null) return latest.odometerM;
-    final days = now.difference(latest.at).inMinutes / Duration.minutesPerDay;
+    // Whole days only, so the suggestion stays the same all day.
+    final days = now.difference(latest.at).inHours ~/ Duration.hoursPerDay;
     if (days <= 0) return latest.odometerM;
     return latest.odometerM + (perDay * days).round();
   }

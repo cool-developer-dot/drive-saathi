@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../domain/country/country_profile.dart';
 import '../../domain/enums.dart';
 import '../../domain/units.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -41,16 +42,33 @@ extension EnumLabels on AppLocalizations {
     ReminderKind.custom => reminderService,
   };
 
-  String expenseCategory(ExpenseCategory category) => switch (category) {
-    ExpenseCategory.insurance => categoryInsurance,
-    ExpenseCategory.tokenTax => categoryTokenTax,
-    ExpenseCategory.registration => categoryRegistration,
-    ExpenseCategory.challan => categoryChallan,
-    ExpenseCategory.toll => categoryToll,
-    ExpenseCategory.parking => categoryParking,
-    ExpenseCategory.repair => categoryRepair,
-    ExpenseCategory.service => categoryService,
-    ExpenseCategory.other => categoryOther,
+  /// The category's name in words that fit the driver's country.
+  String expenseCategory(
+    ExpenseCategory category, {
+    required ExpenseNaming naming,
+  }) {
+    final pakistan = naming == ExpenseNaming.pakistan;
+    return switch (category) {
+      ExpenseCategory.insurance => categoryInsurance,
+      ExpenseCategory.tokenTax => pakistan ? categoryTokenTax : categoryRoadTax,
+      ExpenseCategory.registration => categoryRegistration,
+      ExpenseCategory.challan =>
+        pakistan ? categoryChallan : categoryTrafficFine,
+      ExpenseCategory.toll => pakistan ? categoryToll : categoryTollPlain,
+      ExpenseCategory.parking => categoryParking,
+      ExpenseCategory.repair => categoryRepair,
+      ExpenseCategory.service => categoryService,
+      ExpenseCategory.other => categoryOther,
+    };
+  }
+
+  String serviceKind(ServiceKind kind) => switch (kind) {
+    ServiceKind.oilChange => serviceOilChange,
+    ServiceKind.generalService => serviceGeneral,
+    ServiceKind.tyres => serviceTyres,
+    ServiceKind.battery => serviceBattery,
+    ServiceKind.brakes => serviceBrakes,
+    ServiceKind.other => serviceOther,
   };
 
   String energyUnit(EnergyUnit unit) => switch (unit) {
