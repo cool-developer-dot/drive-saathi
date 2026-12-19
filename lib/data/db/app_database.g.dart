@@ -2969,6 +2969,28 @@ class $RemindersTable extends Reminders
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _lastDoneAtMeta = const VerificationMeta(
+    'lastDoneAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastDoneAt = GeneratedColumn<DateTime>(
+    'last_done_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastDoneOdometerMMeta = const VerificationMeta(
+    'lastDoneOdometerM',
+  );
+  @override
+  late final GeneratedColumn<int> lastDoneOdometerM = GeneratedColumn<int>(
+    'last_done_odometer_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2983,6 +3005,8 @@ class $RemindersTable extends Reminders
     repeatDays,
     repeatDistanceM,
     isEnabled,
+    lastDoneAt,
+    lastDoneOdometerM,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3070,6 +3094,24 @@ class $RemindersTable extends Reminders
         isEnabled.isAcceptableOrUnknown(data['is_enabled']!, _isEnabledMeta),
       );
     }
+    if (data.containsKey('last_done_at')) {
+      context.handle(
+        _lastDoneAtMeta,
+        lastDoneAt.isAcceptableOrUnknown(
+          data['last_done_at']!,
+          _lastDoneAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_done_odometer_m')) {
+      context.handle(
+        _lastDoneOdometerMMeta,
+        lastDoneOdometerM.isAcceptableOrUnknown(
+          data['last_done_odometer_m']!,
+          _lastDoneOdometerMMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3129,6 +3171,14 @@ class $RemindersTable extends Reminders
         DriftSqlType.bool,
         data['${effectivePrefix}is_enabled'],
       )!,
+      lastDoneAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_done_at'],
+      ),
+      lastDoneOdometerM: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_done_odometer_m'],
+      ),
     );
   }
 
@@ -3149,11 +3199,19 @@ class Reminder extends DataClass implements Insertable<Reminder> {
   final String vehicleId;
   final ReminderKind kind;
   final String? customTitle;
+
+  /// A calendar day, saved as midnight UTC: only its year, month and day
+  /// count, so it is the same day in every time zone.
   final DateTime? dueAt;
   final int? dueOdometerM;
   final int? repeatDays;
   final int? repeatDistanceM;
   final bool isEnabled;
+
+  /// When it was last marked as done, and the odometer then. The next due
+  /// date and km count from here.
+  final DateTime? lastDoneAt;
+  final int? lastDoneOdometerM;
   const Reminder({
     required this.id,
     required this.createdAt,
@@ -3167,6 +3225,8 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     this.repeatDays,
     this.repeatDistanceM,
     required this.isEnabled,
+    this.lastDoneAt,
+    this.lastDoneOdometerM,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3199,6 +3259,12 @@ class Reminder extends DataClass implements Insertable<Reminder> {
       map['repeat_distance_m'] = Variable<int>(repeatDistanceM);
     }
     map['is_enabled'] = Variable<bool>(isEnabled);
+    if (!nullToAbsent || lastDoneAt != null) {
+      map['last_done_at'] = Variable<DateTime>(lastDoneAt);
+    }
+    if (!nullToAbsent || lastDoneOdometerM != null) {
+      map['last_done_odometer_m'] = Variable<int>(lastDoneOdometerM);
+    }
     return map;
   }
 
@@ -3228,6 +3294,12 @@ class Reminder extends DataClass implements Insertable<Reminder> {
           ? const Value.absent()
           : Value(repeatDistanceM),
       isEnabled: Value(isEnabled),
+      lastDoneAt: lastDoneAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastDoneAt),
+      lastDoneOdometerM: lastDoneOdometerM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastDoneOdometerM),
     );
   }
 
@@ -3251,6 +3323,8 @@ class Reminder extends DataClass implements Insertable<Reminder> {
       repeatDays: serializer.fromJson<int?>(json['repeatDays']),
       repeatDistanceM: serializer.fromJson<int?>(json['repeatDistanceM']),
       isEnabled: serializer.fromJson<bool>(json['isEnabled']),
+      lastDoneAt: serializer.fromJson<DateTime?>(json['lastDoneAt']),
+      lastDoneOdometerM: serializer.fromJson<int?>(json['lastDoneOdometerM']),
     );
   }
   @override
@@ -3271,6 +3345,8 @@ class Reminder extends DataClass implements Insertable<Reminder> {
       'repeatDays': serializer.toJson<int?>(repeatDays),
       'repeatDistanceM': serializer.toJson<int?>(repeatDistanceM),
       'isEnabled': serializer.toJson<bool>(isEnabled),
+      'lastDoneAt': serializer.toJson<DateTime?>(lastDoneAt),
+      'lastDoneOdometerM': serializer.toJson<int?>(lastDoneOdometerM),
     };
   }
 
@@ -3287,6 +3363,8 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     Value<int?> repeatDays = const Value.absent(),
     Value<int?> repeatDistanceM = const Value.absent(),
     bool? isEnabled,
+    Value<DateTime?> lastDoneAt = const Value.absent(),
+    Value<int?> lastDoneOdometerM = const Value.absent(),
   }) => Reminder(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
@@ -3302,6 +3380,10 @@ class Reminder extends DataClass implements Insertable<Reminder> {
         ? repeatDistanceM.value
         : this.repeatDistanceM,
     isEnabled: isEnabled ?? this.isEnabled,
+    lastDoneAt: lastDoneAt.present ? lastDoneAt.value : this.lastDoneAt,
+    lastDoneOdometerM: lastDoneOdometerM.present
+        ? lastDoneOdometerM.value
+        : this.lastDoneOdometerM,
   );
   Reminder copyWithCompanion(RemindersCompanion data) {
     return Reminder(
@@ -3325,6 +3407,12 @@ class Reminder extends DataClass implements Insertable<Reminder> {
           ? data.repeatDistanceM.value
           : this.repeatDistanceM,
       isEnabled: data.isEnabled.present ? data.isEnabled.value : this.isEnabled,
+      lastDoneAt: data.lastDoneAt.present
+          ? data.lastDoneAt.value
+          : this.lastDoneAt,
+      lastDoneOdometerM: data.lastDoneOdometerM.present
+          ? data.lastDoneOdometerM.value
+          : this.lastDoneOdometerM,
     );
   }
 
@@ -3342,7 +3430,9 @@ class Reminder extends DataClass implements Insertable<Reminder> {
           ..write('dueOdometerM: $dueOdometerM, ')
           ..write('repeatDays: $repeatDays, ')
           ..write('repeatDistanceM: $repeatDistanceM, ')
-          ..write('isEnabled: $isEnabled')
+          ..write('isEnabled: $isEnabled, ')
+          ..write('lastDoneAt: $lastDoneAt, ')
+          ..write('lastDoneOdometerM: $lastDoneOdometerM')
           ..write(')'))
         .toString();
   }
@@ -3361,6 +3451,8 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     repeatDays,
     repeatDistanceM,
     isEnabled,
+    lastDoneAt,
+    lastDoneOdometerM,
   );
   @override
   bool operator ==(Object other) =>
@@ -3377,7 +3469,9 @@ class Reminder extends DataClass implements Insertable<Reminder> {
           other.dueOdometerM == this.dueOdometerM &&
           other.repeatDays == this.repeatDays &&
           other.repeatDistanceM == this.repeatDistanceM &&
-          other.isEnabled == this.isEnabled);
+          other.isEnabled == this.isEnabled &&
+          other.lastDoneAt == this.lastDoneAt &&
+          other.lastDoneOdometerM == this.lastDoneOdometerM);
 }
 
 class RemindersCompanion extends UpdateCompanion<Reminder> {
@@ -3393,6 +3487,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
   final Value<int?> repeatDays;
   final Value<int?> repeatDistanceM;
   final Value<bool> isEnabled;
+  final Value<DateTime?> lastDoneAt;
+  final Value<int?> lastDoneOdometerM;
   final Value<int> rowid;
   const RemindersCompanion({
     this.id = const Value.absent(),
@@ -3407,6 +3503,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     this.repeatDays = const Value.absent(),
     this.repeatDistanceM = const Value.absent(),
     this.isEnabled = const Value.absent(),
+    this.lastDoneAt = const Value.absent(),
+    this.lastDoneOdometerM = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RemindersCompanion.insert({
@@ -3422,6 +3520,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     this.repeatDays = const Value.absent(),
     this.repeatDistanceM = const Value.absent(),
     this.isEnabled = const Value.absent(),
+    this.lastDoneAt = const Value.absent(),
+    this.lastDoneOdometerM = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : vehicleId = Value(vehicleId),
        kind = Value(kind);
@@ -3438,6 +3538,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     Expression<int>? repeatDays,
     Expression<int>? repeatDistanceM,
     Expression<bool>? isEnabled,
+    Expression<DateTime>? lastDoneAt,
+    Expression<int>? lastDoneOdometerM,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3453,6 +3555,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
       if (repeatDays != null) 'repeat_days': repeatDays,
       if (repeatDistanceM != null) 'repeat_distance_m': repeatDistanceM,
       if (isEnabled != null) 'is_enabled': isEnabled,
+      if (lastDoneAt != null) 'last_done_at': lastDoneAt,
+      if (lastDoneOdometerM != null) 'last_done_odometer_m': lastDoneOdometerM,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3470,6 +3574,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     Value<int?>? repeatDays,
     Value<int?>? repeatDistanceM,
     Value<bool>? isEnabled,
+    Value<DateTime?>? lastDoneAt,
+    Value<int?>? lastDoneOdometerM,
     Value<int>? rowid,
   }) {
     return RemindersCompanion(
@@ -3485,6 +3591,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
       repeatDays: repeatDays ?? this.repeatDays,
       repeatDistanceM: repeatDistanceM ?? this.repeatDistanceM,
       isEnabled: isEnabled ?? this.isEnabled,
+      lastDoneAt: lastDoneAt ?? this.lastDoneAt,
+      lastDoneOdometerM: lastDoneOdometerM ?? this.lastDoneOdometerM,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3530,6 +3638,12 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     if (isEnabled.present) {
       map['is_enabled'] = Variable<bool>(isEnabled.value);
     }
+    if (lastDoneAt.present) {
+      map['last_done_at'] = Variable<DateTime>(lastDoneAt.value);
+    }
+    if (lastDoneOdometerM.present) {
+      map['last_done_odometer_m'] = Variable<int>(lastDoneOdometerM.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3551,6 +3665,8 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
           ..write('repeatDays: $repeatDays, ')
           ..write('repeatDistanceM: $repeatDistanceM, ')
           ..write('isEnabled: $isEnabled, ')
+          ..write('lastDoneAt: $lastDoneAt, ')
+          ..write('lastDoneOdometerM: $lastDoneOdometerM, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6613,6 +6729,8 @@ typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
   Value<int?> repeatDays,
   Value<int?> repeatDistanceM,
   Value<bool> isEnabled,
+  Value<DateTime?> lastDoneAt,
+  Value<int?> lastDoneOdometerM,
   Value<int> rowid,
 });
 typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
@@ -6628,6 +6746,8 @@ typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
   Value<int?> repeatDays,
   Value<int?> repeatDistanceM,
   Value<bool> isEnabled,
+  Value<DateTime?> lastDoneAt,
+  Value<int?> lastDoneOdometerM,
   Value<int> rowid,
 });
 
@@ -6715,6 +6835,16 @@ class $$RemindersTableFilterComposer
 
   ColumnFilters<bool> get isEnabled => $composableBuilder(
     column: $table.isEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastDoneAt => $composableBuilder(
+    column: $table.lastDoneAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastDoneOdometerM => $composableBuilder(
+    column: $table.lastDoneOdometerM,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6806,6 +6936,16 @@ class $$RemindersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get lastDoneAt => $composableBuilder(
+    column: $table.lastDoneAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastDoneOdometerM => $composableBuilder(
+    column: $table.lastDoneOdometerM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$VehiclesTableOrderingComposer get vehicleId {
     final $$VehiclesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6880,6 +7020,16 @@ class $$RemindersTableAnnotationComposer
   GeneratedColumn<bool> get isEnabled =>
       $composableBuilder(column: $table.isEnabled, builder: (column) => column);
 
+  GeneratedColumn<DateTime> get lastDoneAt => $composableBuilder(
+    column: $table.lastDoneAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastDoneOdometerM => $composableBuilder(
+    column: $table.lastDoneOdometerM,
+    builder: (column) => column,
+  );
+
   $$VehiclesTableAnnotationComposer get vehicleId {
     final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -6944,6 +7094,8 @@ class $$RemindersTableTableManager
                 Value<int?> repeatDays = const Value.absent(),
                 Value<int?> repeatDistanceM = const Value.absent(),
                 Value<bool> isEnabled = const Value.absent(),
+                Value<DateTime?> lastDoneAt = const Value.absent(),
+                Value<int?> lastDoneOdometerM = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RemindersCompanion(
                 id: id,
@@ -6958,6 +7110,8 @@ class $$RemindersTableTableManager
                 repeatDays: repeatDays,
                 repeatDistanceM: repeatDistanceM,
                 isEnabled: isEnabled,
+                lastDoneAt: lastDoneAt,
+                lastDoneOdometerM: lastDoneOdometerM,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6974,6 +7128,8 @@ class $$RemindersTableTableManager
                 Value<int?> repeatDays = const Value.absent(),
                 Value<int?> repeatDistanceM = const Value.absent(),
                 Value<bool> isEnabled = const Value.absent(),
+                Value<DateTime?> lastDoneAt = const Value.absent(),
+                Value<int?> lastDoneOdometerM = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RemindersCompanion.insert(
                 id: id,
@@ -6988,6 +7144,8 @@ class $$RemindersTableTableManager
                 repeatDays: repeatDays,
                 repeatDistanceM: repeatDistanceM,
                 isEnabled: isEnabled,
+                lastDoneAt: lastDoneAt,
+                lastDoneOdometerM: lastDoneOdometerM,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

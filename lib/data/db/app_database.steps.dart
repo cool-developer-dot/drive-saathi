@@ -680,8 +680,240 @@ i1.GeneratedColumn<int> _column_38(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 0 CHECK (meter_reset IN (0, 1))',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    vehicles,
+    fuelLogs,
+    expenses,
+    serviceRecords,
+    reminders,
+    appSettings,
+    odometerReadings,
+    fuelLogsVehicleFilled,
+    expensesVehicleOccurred,
+    odometerReadingsVehicleRead,
+  ];
+  late final Shape0 vehicles = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'vehicles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 fuelLogs = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'fuel_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 expenses = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'expenses',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_17,
+        _column_24,
+        _column_20,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 serviceRecords = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'service_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_25,
+        _column_26,
+        _column_24,
+        _column_27,
+        _column_28,
+        _column_20,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 reminders = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'reminders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_26,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_39,
+        _column_40,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 appSettings = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'app_settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (setting_key)'],
+      columns: [_column_35, _column_36, _column_2],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 odometerReadings = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'odometer_readings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_37,
+        _column_12,
+        _column_20,
+        _column_38,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index fuelLogsVehicleFilled = i1.Index(
+    'fuel_logs_vehicle_filled',
+    'CREATE INDEX fuel_logs_vehicle_filled ON fuel_logs (vehicle_id, filled_at)',
+  );
+  final i1.Index expensesVehicleOccurred = i1.Index(
+    'expenses_vehicle_occurred',
+    'CREATE INDEX expenses_vehicle_occurred ON expenses (vehicle_id, occurred_at)',
+  );
+  final i1.Index odometerReadingsVehicleRead = i1.Index(
+    'odometer_readings_vehicle_read',
+    'CREATE INDEX odometer_readings_vehicle_read ON odometer_readings (vehicle_id, read_at)',
+  );
+}
+
+class Shape7 extends i0.VersionedTable {
+  Shape7({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get vehicleId =>
+      columnsByName['vehicle_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get customTitle =>
+      columnsByName['custom_title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get dueAt =>
+      columnsByName['due_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get dueOdometerM =>
+      columnsByName['due_odometer_m']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get repeatDays =>
+      columnsByName['repeat_days']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get repeatDistanceM =>
+      columnsByName['repeat_distance_m']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get isEnabled =>
+      columnsByName['is_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get lastDoneAt =>
+      columnsByName['last_done_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get lastDoneOdometerM =>
+      columnsByName['last_done_odometer_m']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_39(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'last_done_at',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_40(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'last_done_odometer_m',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -690,6 +922,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -698,6 +935,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(from1To2: from1To2, from2To3: from2To3),
 );

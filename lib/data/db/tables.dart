@@ -111,16 +111,25 @@ class OdometerReadings extends Table with SyncColumns {
   Set<Column> get primaryKey => {id};
 }
 
+/// Something due by a date, a distance, or both.
 @DataClassName('Reminder')
 class Reminders extends Table with SyncColumns {
   TextColumn get vehicleId => text().references(Vehicles, #id)();
   TextColumn get kind => textEnum<ReminderKind>()();
   TextColumn get customTitle => text().nullable()();
+
+  /// A calendar day, saved as midnight UTC: only its year, month and day
+  /// count, so it is the same day in every time zone.
   DateTimeColumn get dueAt => dateTime().nullable()();
   IntColumn get dueOdometerM => integer().nullable()();
   IntColumn get repeatDays => integer().nullable()();
   IntColumn get repeatDistanceM => integer().nullable()();
   BoolColumn get isEnabled => boolean().withDefault(const Constant(true))();
+
+  /// When it was last marked as done, and the odometer then. The next due
+  /// date and km count from here.
+  DateTimeColumn get lastDoneAt => dateTime().nullable()();
+  IntColumn get lastDoneOdometerM => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

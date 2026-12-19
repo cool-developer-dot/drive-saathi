@@ -25,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   /// Bump this and add a step in [migration] for every schema change, then run
   /// `dart run drift_dev make-migrations` to export the schema and tests.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -35,6 +35,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.odometerReadings);
         await m.createIndex(schema.odometerReadingsVehicleRead);
         await _addStartingReadings();
+      },
+      from2To3: (m, schema) async {
+        await m.addColumn(schema.reminders, schema.reminders.lastDoneAt);
+        await m.addColumn(schema.reminders, schema.reminders.lastDoneOdometerM);
       },
     ),
     beforeOpen: (details) async {

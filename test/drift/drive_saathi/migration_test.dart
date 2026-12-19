@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 /// Schema v1 is the first schema users got. Every later version is tested
 /// from it, so user data survives app updates.
@@ -21,32 +22,34 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('the app is on schema v2', () async {
+  test('the app is on schema v3', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, 2);
+    expect(db.schemaVersion, 3);
   });
 
-  test('a fresh install creates exactly schema v2', () async {
-    final schema = await verifier.schemaAt(2);
+  test('a fresh install creates exactly schema v3', () async {
+    final schema = await verifier.schemaAt(3);
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
+    await verifier.migrateAndValidate(db, 3);
   });
 
-  test('upgrading from v1 gives exactly schema v2', () async {
-    final schema = await verifier.schemaAt(1);
-    final db = AppDatabase(schema.newConnection());
-    addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
-  });
+  for (final from in [1, 2]) {
+    test('upgrading from v$from gives exactly schema v3', () async {
+      final schema = await verifier.schemaAt(from);
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 3);
+    });
+  }
 
-  test('every v1 row survives the update to v2', () async {
+  test('every v1 row survives the updates to v3', () async {
     await verifier.testWithDataIntegrity(
       oldVersion: 1,
-      newVersion: 2,
+      newVersion: 3,
       createOld: v1.DatabaseAtV1.new,
-      createNew: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
       openTestedDatabase: AppDatabase.new,
       createItems: (batch, oldDb) {
         batch
@@ -83,9 +86,13 @@ void main() {
           await rowsOf(newDb.serviceRecords),
           unorderedEquals(json(_V1.services)),
         );
+        // v3 adds when a reminder was last done; old reminders never were.
         expect(
           await rowsOf(newDb.reminders),
-          unorderedEquals(json(_V1.reminders)),
+          unorderedEquals([
+            for (final row in json(_V1.reminders))
+              {...row, 'lastDoneAt': null, 'lastDoneOdometerM': null},
+          ]),
         );
         expect(
           await rowsOf(newDb.appSettings),
@@ -107,6 +114,36 @@ void main() {
           expect(reading.meterReset, 0);
         }
         expect(readings.map((r) => r.id).toSet(), hasLength(readings.length));
+      },
+    );
+  });
+
+  test('every v2 reminder survives the update to v3', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch
+          ..insertAll(oldDb.vehicles, [
+            for (final v in _V1.vehicles) v2.VehiclesData.fromJson(v.toJson()),
+          ])
+          ..insertAll(oldDb.reminders, [
+            for (final r in _V1.reminders)
+              v2.RemindersData.fromJson(r.toJson()),
+          ]);
+      },
+      validateItems: (newDb) async {
+        final rows = await newDb.select(newDb.reminders).get();
+        expect(
+          [for (final row in rows) row.toJson()],
+          unorderedEquals([
+            for (final r in _V1.reminders)
+              {...r.toJson(), 'lastDoneAt': null, 'lastDoneOdometerM': null},
+          ]),
+        );
       },
     );
   });
