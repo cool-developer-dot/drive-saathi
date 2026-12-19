@@ -21,7 +21,6 @@ import '../../core/widgets/undo_snack_bar.dart';
 import '../../core/widgets/vehicle_fields.dart';
 import '../../core/widgets/vehicle_switcher_pill.dart';
 import '../../domain/enums.dart';
-import '../dashboard/dashboard_snapshot.dart';
 
 /// Developer-only catalogue of every design-system piece, with dark-mode and
 /// right-to-left switches. This replaces a separate design file: review the
@@ -69,7 +68,6 @@ class _ComponentGalleryScreenState
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
     final f = ref.watch(formattersProvider);
-    final snapshot = ref.watch(dashboardSnapshotProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -177,7 +175,6 @@ class _ComponentGalleryScreenState
                   children: [
                     ChangeBadge(label: '+8% vs last month', isIncrease: true),
                     ChangeBadge(label: '−5% vs last month', isIncrease: false),
-                    SampleBadge(label: 'Sample data'),
                   ],
                 ),
               ],
@@ -251,7 +248,7 @@ class _ComponentGalleryScreenState
           const _Title('Spending chart'),
           DsCard(
             child: SpendingBarChart(
-              months: snapshot.months,
+              months: _demoMonths(),
               monthLabel: f.shortMonth,
             ),
           ),
@@ -369,4 +366,18 @@ class _Swatch extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Six months of made-up spending for the chart demo.
+List<MonthSpend> _demoMonths() {
+  const fuel = [12100, 13400, 11800, 14200, 13050, 15200];
+  const other = [3200, 1100, 6500, 2000, 4030, 3250];
+  return [
+    for (var i = 0; i < 6; i++)
+      MonthSpend(
+        month: DateTime(2026, 7 + i),
+        fuelMinor: fuel[i] * 100,
+        otherMinor: other[i] * 100,
+      ),
+  ];
 }

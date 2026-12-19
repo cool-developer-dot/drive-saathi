@@ -78,8 +78,6 @@
   "legendFuel": "ایندھن",
   "legendOther": "دیگر اخراجات",
   "recentActivityTitle": "حالیہ اندراجات",
-  "fuelPriceToday": "آج {fuel}: {price}",
-  "sampleDataBadge": "نمونہ ڈیٹا",
   "emptyDashboardTitle": "اپنا پہلا ایندھن درج کریں",
   "emptyDashboardBody": "دو بار ٹینک فل کرنے کے بعد آپ کا اصل مائلیج اور فی کلومیٹر خرچ نظر آئے گا۔",
   "addFuelTitle": "ایندھن درج کریں",
@@ -184,5 +182,10 @@
   "allVehicles": "تمام گاڑیاں",
   "logDeleted": "اندراج حذف ہو گیا",
   "partialFill": "جزوی",
-  "fieldStartingOdometer": "شامل کرتے وقت میٹر ریڈنگ"
+  "fieldStartingOdometer": "شامل کرتے وقت میٹر ریڈنگ",
+  "dashboardMileageNeedsFull": "مائلیج جاننے کے لیے ٹینک فل کروائیں۔",
+  "dashboardMileageAfterNextFull": "اگلی بار ٹینک فل کروانے کے بعد مائلیج نظر آئے گا۔",
+  "excludedRecords": "{count, plural, =1{دوسری کرنسی کا 1 اندراج شامل نہیں} other{دوسری کرنسی کے {count} اندراجات شامل نہیں}}",
+  "valueUnknown": "—",
+  "reminderCustom": "یاد دہانی"
 }

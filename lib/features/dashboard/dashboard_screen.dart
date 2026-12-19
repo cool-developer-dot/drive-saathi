@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/routes.dart';
-import '../../core/format/app_formatters.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
@@ -18,14 +17,74 @@ import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/spending_bar_chart.dart';
 import '../../core/widgets/stat_chip.dart';
 import '../../core/widgets/vehicle_switcher_pill.dart';
-import '../../domain/country/country_profile.dart';
+import '../../data/db/app_database.dart';
+import '../../data/repositories/history_repository.dart';
 import '../../domain/enums.dart';
-import '../../l10n/gen/app_localizations.dart';
+import '../../domain/local_calendar.dart';
+import '../../domain/numbers.dart';
+import '../history/history_screen.dart';
+import '../reminders/reminder_text.dart';
+import '../vehicles/vehicle_actions.dart';
 import '../vehicles/vehicle_switcher_sheet.dart';
-import 'dashboard_snapshot.dart';
 
-/// Answers three questions at a glance: what this vehicle costs, how efficient
-/// it is, and what is due next.
+/// What the dashboard shows for one vehicle, all worked out from its logs.
+class DashboardData {
+  DashboardData({
+    required this.numbers,
+    required this.vehicleId,
+    required this.thisMonth,
+  });
+
+  final Numbers numbers;
+  final String vehicleId;
+  final MonthKey thisMonth;
+
+  /// The chart's six months; cost per km and mileage use the same window.
+  MonthKey get windowStart => thisMonth.plus(-5);
+
+  late final PeriodTotals month = numbers.month(
+    thisMonth,
+    vehicleId: vehicleId,
+  );
+  late final PeriodTotals lastMonth = numbers.month(
+    thisMonth.plus(-1),
+    vehicleId: vehicleId,
+  );
+  late final PeriodTotals window = numbers.totals(
+    vehicleId: vehicleId,
+    from: windowStart,
+    to: thisMonth,
+  );
+  late final List<MonthTotals> months = numbers.monthly(
+    vehicleId: vehicleId,
+    last: thisMonth,
+  );
+  late final double? costPerKmMinor = numbers.costPerKmMinor(
+    vehicleId: vehicleId,
+    from: windowStart,
+    to: thisMonth,
+  );
+  late final Efficiency? efficiency = numbers.efficiency(
+    vehicleId: vehicleId,
+    from: windowStart,
+    to: thisMonth,
+  );
+  late final int fillUps = numbers.fillUpCount(vehicleId: vehicleId);
+  late final int fullTanks = numbers.fullTankCount(vehicleId: vehicleId);
+
+  /// Anything spent, in any currency, at any time.
+  late final bool hasCosts = numbers.ledger.costs.any(
+    (c) => c.vehicleId == vehicleId,
+  );
+
+  /// Change against last month, or null when last month had nothing.
+  double? get change => lastMonth.totalMinor == 0
+      ? null
+      : (month.totalMinor - lastMonth.totalMinor) / lastMonth.totalMinor;
+}
+
+/// Answers three questions at a glance: what this vehicle costs, how
+/// efficient it is, and what is due next.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -33,11 +92,11 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final colors = context.ds;
-    final snapshot = ref.watch(dashboardSnapshotProvider);
-    final vehicle = switch (ref.watch(activeVehicleProvider)) {
-      AsyncData(:final value) => value,
-      _ => null,
-    };
+    final vehicleValue = ref.watch(activeVehicleProvider);
+    final vehicle = vehicleValue.value;
+    final numbers = ref.watch(numbersProvider).value;
+    final now = ref.watch(clockProvider)();
+    final calendar = ref.watch(localCalendarProvider);
 
     final header = Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -69,6 +128,61 @@ class DashboardScreen extends ConsumerWidget {
       ),
     );
 
+    final Widget body;
+    if (vehicleValue is AsyncData && vehicle == null) {
+      body = Column(
+        children: [
+          header,
+          Expanded(
+            child: EmptyState(
+              icon: Icons.directions_car_rounded,
+              title: l.vehiclesEmptyTitle,
+              body: l.vehiclesEmptyBody,
+              actionLabel: l.actionAddVehicle,
+              onAction: () => openAddVehicle(context, ref),
+            ),
+          ),
+        ],
+      );
+    } else if (vehicle == null || numbers == null) {
+      body = Column(children: [header]);
+    } else {
+      final data = DashboardData(
+        numbers: numbers,
+        vehicleId: vehicle.id,
+        thisMonth: calendar.monthOf(now.toUtc()),
+      );
+      body = ListView(
+        padding: const EdgeInsets.only(bottom: DsSpacing.navClearance),
+        children: [
+          header,
+          if (data.fillUps == 0) const _Section(child: _FirstFillUpCard()),
+          if (data.hasCosts)
+            _Section(
+              padTop: data.fillUps == 0 ? DsSpacing.md : 0,
+              child: _HeroCard(data: data),
+            ),
+          _DueNext(vehicleId: vehicle.id),
+          _Section(
+            padTop: DsSpacing.md,
+            child: DsCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DsSpacing.xs,
+                vertical: DsSpacing.sm,
+              ),
+              child: QuickLogRow(actions: quickLogActions(context)),
+            ),
+          ),
+          if (data.window.totalMinor > 0)
+            _Section(
+              padTop: DsSpacing.md,
+              child: _SpendingCard(data: data),
+            ),
+          _Recent(vehicle: vehicle),
+        ],
+      );
+    }
+
     return Stack(
       children: [
         Positioned(
@@ -86,67 +200,7 @@ class DashboardScreen extends ConsumerWidget {
             ),
           ),
         ),
-        SafeArea(
-          bottom: false,
-          child: snapshot.isEmpty
-              ? Column(
-                  children: [
-                    header,
-                    Expanded(
-                      child: EmptyState(
-                        icon: Icons.local_gas_station_rounded,
-                        title: l.emptyDashboardTitle,
-                        body: l.emptyDashboardBody,
-                        actionLabel: l.addFuelTitle,
-                        onAction: () => context.push(AppRoutes.addFuel),
-                      ),
-                    ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.only(
-                    bottom: DsSpacing.navClearance,
-                  ),
-                  children: [
-                    header,
-                    _Section(child: _HeroCard(snapshot: snapshot)),
-                    if (snapshot.dueNext.isNotEmpty) ...[
-                      _Section(
-                        padTop: DsSpacing.md,
-                        child: SectionHeader(
-                          title: l.dueNextTitle,
-                          actionLabel: l.actionSeeAll,
-                          onAction: () => context.go(AppRoutes.reminders),
-                        ),
-                      ),
-                      _DueNextRow(items: snapshot.dueNext),
-                    ],
-                    _Section(
-                      padTop: DsSpacing.md,
-                      child: DsCard(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: DsSpacing.xs,
-                          vertical: DsSpacing.sm,
-                        ),
-                        child: QuickLogRow(actions: quickLogActions(context)),
-                      ),
-                    ),
-                    _Section(
-                      padTop: DsSpacing.md,
-                      child: _SpendingCard(snapshot: snapshot),
-                    ),
-                    _Section(
-                      padTop: DsSpacing.md,
-                      child: _RecentCard(items: snapshot.recent),
-                    ),
-                    if (snapshot.fuelPrice != null)
-                      _Section(
-                        padTop: DsSpacing.md,
-                        child: _FuelPriceChip(price: snapshot.fuelPrice!),
-                      ),
-                  ],
-                ),
-        ),
+        SafeArea(bottom: false, child: body),
       ],
     );
   }
@@ -165,73 +219,42 @@ class _Section extends StatelessWidget {
   );
 }
 
-class _HeroCard extends ConsumerWidget {
-  const _HeroCard({required this.snapshot});
-
-  final DashboardSnapshot snapshot;
+/// Shown until the first fill-up is saved. The day-one mileage estimate
+/// comes later with Remote Config.
+class _FirstFillUpCard extends StatelessWidget {
+  const _FirstFillUpCard();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = context.l10n;
-    final f = ref.watch(formattersProvider);
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
-    final change = snapshot.changeRatio;
-    final distanceUnit = l.distanceShort(f.distanceUnit);
-    // Cost per km (or per mile) in major units; small values need decimals.
-    final costPerDistance =
-        snapshot.costPerKmMinor /
-        f.currency.minorPerMajor /
-        f.distanceValue(1000);
-    final costDecimals = f.currency.displayDecimals == 0 ? 1 : 2;
-
     return DsCard(
       padding: const EdgeInsets.all(DsSpacing.lg - 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.dashboardSpentThisMonth,
-                  style: text.labelLarge?.copyWith(color: colors.textSecondary),
-                ),
-              ),
-              if (snapshot.isSample) SampleBadge(label: l.sampleDataBadge),
-            ],
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: colors.brand.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.local_gas_station_rounded, color: colors.brand),
           ),
+          const SizedBox(height: DsSpacing.sm),
+          Text(l.emptyDashboardTitle, style: text.titleLarge),
           const SizedBox(height: DsSpacing.xs),
-          CountUpText(
-            value: f.currency.toMajor(snapshot.monthSpendMinor),
-            format: (v) => f.moneyMajor(v),
-            style: figureStyle(text.displaySmall!)
-                .copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: DsSpacing.xs),
-          ChangeBadge(
-            label: l.dashboardVsLastMonth(f.percentChange(change)),
-            isIncrease: change > 0,
+          Text(
+            l.emptyDashboardBody,
+            style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: DsSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: StatChip(
-                  icon: Icons.route_rounded,
-                  label: l.statCostPerDistance(distanceUnit),
-                  value: f.moneyMajor(costPerDistance, decimals: costDecimals),
-                ),
-              ),
-              const SizedBox(width: DsSpacing.sm),
-              Expanded(
-                child: StatChip(
-                  icon: Icons.local_gas_station_rounded,
-                  label: l.statEfficiency,
-                  value: f.efficiency(snapshot.kmPerLitre),
-                ),
-              ),
-            ],
+          FilledButton.icon(
+            onPressed: () => context.push(AppRoutes.addFuel),
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l.addFuelTitle),
           ),
         ],
       ),
@@ -239,71 +262,172 @@ class _HeroCard extends ConsumerWidget {
   }
 }
 
-class _DueNextRow extends ConsumerWidget {
-  const _DueNextRow({required this.items});
+class _HeroCard extends ConsumerWidget {
+  const _HeroCard({required this.data});
 
-  final List<DueItem> items;
-
-  static IconData _icon(ReminderKind kind) => switch (kind) {
-    ReminderKind.oilChange => Icons.oil_barrel_rounded,
-    ReminderKind.service => Icons.build_rounded,
-    ReminderKind.insurance => Icons.shield_rounded,
-    ReminderKind.tokenTax || ReminderKind.registration => Icons.receipt_rounded,
-    ReminderKind.custom => Icons.event_rounded,
-  };
+  final DashboardData data;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final f = ref.watch(formattersProvider);
+    final colors = context.ds;
+    final text = Theme.of(context).textTheme;
+    final change = data.change;
+    final distanceUnit = l.distanceShort(f.distanceUnit);
 
-    String dueText(DueItem item) {
-      if (item.status == DueStatus.overdue) return l.dueOverdue;
-      if (item.remainingM != null) {
-        return l.dueInDistance(
-          f.distance(
-            item.remainingM!,
-            unitLabel: l.distanceShort(f.distanceUnit),
-          ),
-        );
-      }
-      return f.digits(l.dueInDays(item.remainingDays ?? 0));
+    final String costValue;
+    if (data.costPerKmMinor case final perKm?) {
+      // Per km (or per mile) in major units; small values need decimals.
+      final perUnit = perKm / f.currency.minorPerMajor / f.distanceValue(1000);
+      costValue = f.moneyMajor(
+        perUnit,
+        decimals: f.currency.displayDecimals == 0 ? 1 : 2,
+      );
+    } else {
+      costValue = l.valueUnknown;
     }
+    final efficiency = data.efficiency;
+    final String? mileageHint = efficiency != null || data.fillUps == 0
+        ? null
+        : data.fullTanks == 0
+        ? l.dashboardMileageNeedsFull
+        : l.dashboardMileageAfterNextFull;
+    final excluded = data.window.excludedCount;
 
-    final cards = [
-      for (final item in items)
-        (title: l.reminder(item.kind), dueText: dueText(item)),
-    ];
-
-    return SizedBox(
-      // Grows with the phone's text size instead of clipping.
-      height: ReminderCard.heightFor(context, cards),
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: DsSpacing.page),
-        itemCount: items.length,
-        separatorBuilder: (context, index) =>
-            const SizedBox(width: DsSpacing.sm),
-        itemBuilder: (context, index) {
-          final item = items[index];
-          return ReminderCard(
-            title: cards[index].title,
-            dueText: cards[index].dueText,
-            progress: item.progress,
-            status: item.status,
-            icon: _icon(item.kind),
-            onTap: () => context.go(AppRoutes.reminders),
-          );
-        },
+    return DsCard(
+      padding: const EdgeInsets.all(DsSpacing.lg - 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.dashboardSpentThisMonth,
+            style: text.labelLarge?.copyWith(color: colors.textSecondary),
+          ),
+          const SizedBox(height: DsSpacing.xs),
+          CountUpText(
+            value: f.currency.toMajor(data.month.totalMinor),
+            format: (v) => f.moneyMajor(v),
+            style: figureStyle(text.displaySmall!)
+                .copyWith(color: colors.textPrimary),
+          ),
+          if (change != null) ...[
+            const SizedBox(height: DsSpacing.xs),
+            ChangeBadge(
+              label: l.dashboardVsLastMonth(f.percentChange(change)),
+              isIncrease: change > 0,
+            ),
+          ],
+          const SizedBox(height: DsSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: StatChip(
+                  icon: Icons.route_rounded,
+                  label: l.statCostPerDistance(distanceUnit),
+                  value: costValue,
+                ),
+              ),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                child: StatChip(
+                  icon: Icons.local_gas_station_rounded,
+                  label: l.statEfficiency,
+                  value: efficiency == null
+                      ? l.valueUnknown
+                      : f.efficiencyFor(efficiency.kmPerUnit, efficiency.unit),
+                ),
+              ),
+            ],
+          ),
+          if (mileageHint != null) ...[
+            const SizedBox(height: DsSpacing.sm),
+            Text(
+              mileageHint,
+              style: text.bodySmall?.copyWith(color: colors.textSecondary),
+            ),
+          ],
+          if (excluded > 0) ...[
+            const SizedBox(height: DsSpacing.xs),
+            Text(
+              f.digits(l.excludedRecords(excluded)),
+              style: text.bodySmall?.copyWith(color: colors.textSecondary),
+            ),
+          ],
+        ],
       ),
     );
   }
 }
 
-class _SpendingCard extends ConsumerWidget {
-  const _SpendingCard({required this.snapshot});
+/// Up to three reminders that come due next: amber when due soon, red
+/// when overdue.
+class _DueNext extends ConsumerWidget {
+  const _DueNext({required this.vehicleId});
 
-  final DashboardSnapshot snapshot;
+  final String vehicleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final f = ref.watch(formattersProvider);
+    final views = [
+      for (final v
+          in ref.watch(reminderViewsProvider).value ?? const <ReminderView>[])
+        if (v.vehicle.id == vehicleId && v.status.isDue) v,
+    ].take(3).toList();
+    if (views.isEmpty) return const SizedBox.shrink();
+
+    final cards = [
+      for (final v in views)
+        (
+          title: l.reminderTitle(v.info),
+          dueText: l.reminderDueText(v.status, f) ?? '',
+        ),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Section(
+          padTop: DsSpacing.md,
+          child: SectionHeader(
+            title: l.dueNextTitle,
+            actionLabel: l.actionSeeAll,
+            onAction: () => context.go(AppRoutes.reminders),
+          ),
+        ),
+        SizedBox(
+          // Grows with the phone's text size instead of clipping.
+          height: ReminderCard.heightFor(context, cards),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: DsSpacing.page),
+            itemCount: views.length,
+            separatorBuilder: (context, index) =>
+                const SizedBox(width: DsSpacing.sm),
+            itemBuilder: (context, index) {
+              final v = views[index];
+              return ReminderCard(
+                title: cards[index].title,
+                dueText: cards[index].dueText,
+                progress: v.status.progress,
+                status: v.status.dueStatus,
+                icon: reminderIcon(v.info.kind),
+                onTap: () => context.go(AppRoutes.openReminder(v.row.id)),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SpendingCard extends ConsumerWidget {
+  const _SpendingCard({required this.data});
+
+  final DashboardData data;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -324,163 +448,62 @@ class _SpendingCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: DsSpacing.md),
-          SpendingBarChart(months: snapshot.months, monthLabel: f.shortMonth),
+          SpendingBarChart(
+            months: [
+              for (final m in data.months)
+                MonthSpend(
+                  month: m.month.firstDay,
+                  fuelMinor: m.totals.fuelMinor,
+                  otherMinor: m.totals.otherMinor,
+                ),
+            ],
+            monthLabel: f.shortMonth,
+          ),
         ],
       ),
     );
   }
 }
 
-class _RecentCard extends ConsumerWidget {
-  const _RecentCard({required this.items});
+/// The last five entries of this vehicle.
+class _Recent extends ConsumerWidget {
+  const _Recent({required this.vehicle});
 
-  final List<ActivityItem> items;
+  final Vehicle vehicle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final f = ref.watch(formattersProvider);
-    final naming = ref.watch(countryProfileProvider).expenseNaming;
-    return DsCard(
-      padding: const EdgeInsets.fromLTRB(
-        DsSpacing.md + 4,
-        DsSpacing.sm,
-        DsSpacing.md + 4,
-        DsSpacing.xs,
-      ),
-      child: Column(
-        children: [
-          SectionHeader(
-            title: l.recentActivityTitle,
-            actionLabel: l.actionSeeAll,
-            onAction: () => context.go(AppRoutes.history),
-          ),
-          for (final item in items.take(5))
-            _ActivityRow(item: item, l: l, f: f, naming: naming),
-        ],
-      ),
-    );
-  }
-}
-
-class _ActivityRow extends StatelessWidget {
-  const _ActivityRow({
-    required this.item,
-    required this.l,
-    required this.f,
-    required this.naming,
-  });
-
-  final ExpenseNaming naming;
-
-  final ActivityItem item;
-  final AppLocalizations l;
-  final AppFormatters f;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.ds;
-    final text = Theme.of(context).textTheme;
-    final (IconData icon, String title) = switch (item) {
-      FuelActivity(:final fuelType, :final quantityMilli) => (
-        Icons.local_gas_station_rounded,
-        '${l.fuel(fuelType)} · ${f.number(quantityMilli / 1000, decimals: 1)} '
-            '${l.energyUnit(fuelType.unit)}',
-      ),
-      ExpenseActivity(:final category) => (
-        category == ExpenseCategory.service
-            ? Icons.build_rounded
-            : Icons.receipt_long_rounded,
-        l.expenseCategory(category, naming: naming),
-      ),
-    };
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: colors.surfaceMuted,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 20, color: colors.textSecondary),
-          ),
-          const SizedBox(width: DsSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                ),
-                Text(
-                  f.dayMonth(item.date),
-                  style: text.bodySmall?.copyWith(color: colors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: DsSpacing.xs),
-          Text(
-            f.money(item.amountMinor),
-            style: figureStyle(text.bodyMedium!, weight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FuelPriceChip extends ConsumerWidget {
-  const _FuelPriceChip({required this.price});
-
-  final FuelPrice price;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    final f = ref.watch(formattersProvider);
-    final colors = context.ds;
-    final label = l.fuelPriceToday(
-      l.fuel(price.fuelType),
-      f.unitPrice(price.priceMilli, l.energyUnit(price.fuelType.unit)),
-    );
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: colors.surfaceSolid,
-          borderRadius: BorderRadius.circular(DsRadii.pill),
-          border: Border.all(color: colors.outline),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+    final entries = <LogEntry>[
+      for (final e
+          in ref.watch(historyProvider).value?.entries ?? const <LogEntry>[])
+        if (e.vehicleId == vehicle.id) e,
+    ].take(5).toList();
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return _Section(
+      padTop: DsSpacing.md,
+      child: DsCard(
+        padding: const EdgeInsets.fromLTRB(0, DsSpacing.sm, 0, DsSpacing.xs),
+        child: Column(
           children: [
-            Icon(
-              Icons.local_gas_station_outlined,
-              size: 16,
-              color: colors.brand,
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.labelMedium,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md + 4),
+              child: SectionHeader(
+                title: l.recentActivityTitle,
+                actionLabel: l.actionSeeAll,
+                onAction: () => context.go(AppRoutes.history),
               ),
             ),
-            const SizedBox(width: 6),
-            Text(
-              '· ${f.dayMonth(price.date)}',
-              style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(color: colors.textSecondary),
-            ),
+            for (final entry in entries)
+              HistoryRow(
+                entry: entry,
+                background: Colors.transparent,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DsSpacing.md + 4,
+                  vertical: DsSpacing.xs,
+                ),
+                onTap: () => editLogEntry(context, entry),
+              ),
           ],
         ),
       ),

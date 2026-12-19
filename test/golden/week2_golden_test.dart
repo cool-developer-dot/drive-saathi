@@ -4,7 +4,6 @@ library;
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/domain/units.dart';
-import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
 import 'package:drive_saathi/features/history/history_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,9 +125,4 @@ void main() {
       await _matchGolden('meter_replaced_${v.name}');
     });
   }
-
-  testWidgets('dashboard still shows the sample numbers', (tester) async {
-    await pumpAppWithData(tester, goldenVariants.first.preferences);
-    expect(find.byType(DashboardScreen), findsOneWidget);
-  });
 }

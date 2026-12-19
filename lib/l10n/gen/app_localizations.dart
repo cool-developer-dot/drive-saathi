@@ -568,18 +568,6 @@ abstract class AppLocalizations {
   /// **'Recent activity'**
   String get recentActivityTitle;
 
-  /// No description provided for @fuelPriceToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{fuel} today: {price}'**
-  String fuelPriceToday(String fuel, String price);
-
-  /// No description provided for @sampleDataBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample data'**
-  String get sampleDataBadge;
-
   /// No description provided for @emptyDashboardTitle.
   ///
   /// In en, this message translates to:
@@ -1209,6 +1197,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Odometer when added'**
   String get fieldStartingOdometer;
+
+  /// No description provided for @dashboardMileageNeedsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the tank to full to start tracking mileage.'**
+  String get dashboardMileageNeedsFull;
+
+  /// No description provided for @dashboardMileageAfterNextFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage appears after your next full tank.'**
+  String get dashboardMileageAfterNextFull;
+
+  /// No description provided for @excludedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record in another currency is not counted} other{{count} records in other currencies are not counted}}'**
+  String excludedRecords(int count);
+
+  /// No description provided for @valueUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get valueUnknown;
+
+  /// No description provided for @reminderCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminderCustom;
 }
 
 class _AppLocalizationsDelegate

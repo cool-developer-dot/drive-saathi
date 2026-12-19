@@ -39,7 +39,7 @@ extension EnumLabels on AppLocalizations {
     ReminderKind.insurance => reminderInsurance,
     ReminderKind.tokenTax => reminderTokenTax,
     ReminderKind.registration => reminderRegistration,
-    ReminderKind.custom => reminderService,
+    ReminderKind.custom => reminderCustom,
   };
 
   /// The category's name in words that fit the driver's country.

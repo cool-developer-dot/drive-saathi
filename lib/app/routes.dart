@@ -20,6 +20,14 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const gallery = '/gallery';
 
+  static const addReminder = '/reminders/new';
+  static const editReminder = '/reminders/edit';
+  static const reminderDone = '/reminders/done';
+
+  /// The Reminders tab with reminder [id] opened.
+  static String openReminder(String id) =>
+      Uri(path: reminders, queryParameters: {'open': id}).toString();
+
   /// The same form as [form], opened to edit the saved entry [id].
   static String edit(String form, String id) =>
       Uri(path: form, queryParameters: {'id': id}).toString();

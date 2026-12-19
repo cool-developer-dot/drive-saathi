@@ -115,27 +115,3 @@ class ChangeBadge extends StatelessWidget {
     );
   }
 }
-
-/// Marks screens that still show sample numbers.
-class SampleBadge extends StatelessWidget {
-  const SampleBadge({super.key, required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.ds;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        border: Border.all(color: colors.outline),
-        borderRadius: BorderRadius.circular(DsRadii.pill),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall
-            ?.copyWith(color: colors.textSecondary),
-      ),
-    );
-  }
-}

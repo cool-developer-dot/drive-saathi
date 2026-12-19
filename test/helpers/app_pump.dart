@@ -77,6 +77,9 @@ enum Seed {
 
   /// Two vehicles and every kind of log.
   logs,
+
+  /// [logs] plus reminders in every state.
+  full,
 }
 
 /// Starts the whole app on a real in-memory database, past onboarding.
@@ -117,6 +120,9 @@ Future<AppDatabase> pumpAppWithData(
         );
       case Seed.logs:
         await seedSampleLogs(db, currency: preferences.currencyCode ?? 'PKR');
+      case Seed.full:
+        await seedSampleLogs(db, currency: preferences.currencyCode ?? 'PKR');
+        await seedReminders(db);
     }
   });
 

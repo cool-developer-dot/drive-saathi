@@ -116,18 +116,6 @@
   "legendFuel": "Fuel",
   "legendOther": "Other costs",
   "recentActivityTitle": "Recent activity",
-  "fuelPriceToday": "{fuel} today: {price}",
-  "@fuelPriceToday": {
-    "placeholders": {
-      "fuel": {
-        "type": "String"
-      },
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "sampleDataBadge": "Sample data",
   "emptyDashboardTitle": "Log your first fill-up",
   "emptyDashboardBody": "Your real mileage and cost per km appear after two full tanks.",
   "addFuelTitle": "Add fuel",
@@ -267,5 +255,17 @@
   "allVehicles": "All vehicles",
   "logDeleted": "Entry deleted",
   "partialFill": "Partial",
-  "fieldStartingOdometer": "Odometer when added"
+  "fieldStartingOdometer": "Odometer when added",
+  "dashboardMileageNeedsFull": "Fill the tank to full to start tracking mileage.",
+  "dashboardMileageAfterNextFull": "Mileage appears after your next full tank.",
+  "excludedRecords": "{count, plural, =1{1 record in another currency is not counted} other{{count} records in other currencies are not counted}}",
+  "@excludedRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "valueUnknown": "—",
+  "reminderCustom": "Reminder"
 }

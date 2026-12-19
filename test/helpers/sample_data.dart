@@ -138,3 +138,67 @@ Future<void> seedSampleLogs(AppDatabase db, {String currency = 'PKR'}) async {
     ),
   );
 }
+
+/// Reminders for the two sample vehicles, in every state the list shows.
+/// The city car is at 42,600 km and "today" is 21 Dec 2026.
+Future<void> seedReminders(AppDatabase db) async {
+  var order = 0;
+  Future<void> add(
+    String vehicle,
+    ReminderKind kind, {
+    String? title,
+    DateTime? dueAt,
+    int? dueKm,
+    int? repeatDays,
+    int? repeatKm,
+    int? lastDoneKm,
+    bool enabled = true,
+  }) => db
+      .into(db.reminders)
+      .insert(
+        RemindersCompanion.insert(
+          vehicleId: vehicle,
+          kind: kind,
+          customTitle: Value(title),
+          dueAt: Value(dueAt),
+          dueOdometerM: Value(dueKm == null ? null : dueKm * _km),
+          repeatDays: Value(repeatDays),
+          repeatDistanceM: Value(repeatKm == null ? null : repeatKm * _km),
+          lastDoneOdometerM: Value(
+            lastDoneKm == null ? null : lastDoneKm * _km,
+          ),
+          isEnabled: Value(enabled),
+          createdAt: Value(DateTime.utc(2026, 11, 1, 12, order++)),
+        ),
+      );
+
+  await add(
+    cityId,
+    ReminderKind.oilChange,
+    dueKm: 42800,
+    repeatKm: 5000,
+    lastDoneKm: 37800,
+  );
+  await add(
+    cityId,
+    ReminderKind.insurance,
+    dueAt: DateTime.utc(2026, 12, 15),
+    repeatDays: 365,
+  );
+  await add(cityId, ReminderKind.tokenTax, repeatDays: 365);
+  await add(
+    cityId,
+    ReminderKind.service,
+    dueAt: DateTime.utc(2027, 2, 20),
+    dueKm: 50000,
+    repeatDays: 365,
+    repeatKm: 10000,
+  );
+  await add(
+    cityId,
+    ReminderKind.custom,
+    title: 'Wash and wax',
+    dueAt: DateTime.utc(2026, 12, 30),
+  );
+  await add(bikeId, ReminderKind.oilChange, dueKm: 19300, repeatKm: 1000);
+}

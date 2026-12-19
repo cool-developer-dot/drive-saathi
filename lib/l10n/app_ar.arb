@@ -78,8 +78,6 @@
   "legendFuel": "الوقود",
   "legendOther": "تكاليف أخرى",
   "recentActivityTitle": "النشاط الأخير",
-  "fuelPriceToday": "سعر {fuel} اليوم: {price}",
-  "sampleDataBadge": "بيانات تجريبية",
   "emptyDashboardTitle": "سجّل أول تعبئة",
   "emptyDashboardBody": "يظهر استهلاكك الفعلي وتكلفة الكيلومتر بعد تعبئتين كاملتين.",
   "addFuelTitle": "إضافة وقود",
@@ -184,5 +182,10 @@
   "allVehicles": "كل المركبات",
   "logDeleted": "تم حذف السجل",
   "partialFill": "جزئي",
-  "fieldStartingOdometer": "قراءة العداد عند الإضافة"
+  "fieldStartingOdometer": "قراءة العداد عند الإضافة",
+  "dashboardMileageNeedsFull": "املأ الخزان بالكامل لبدء حساب الاستهلاك.",
+  "dashboardMileageAfterNextFull": "يظهر الاستهلاك بعد تعبئتك الكاملة القادمة.",
+  "excludedRecords": "{count, plural, =1{لم يُحتسب سجل واحد بعملة أخرى} =2{لم يُحتسب سجلان بعملة أخرى} few{لم تُحتسب {count} سجلات بعملات أخرى} other{لم يُحتسب {count} سجلًا بعملات أخرى}}",
+  "valueUnknown": "—",
+  "reminderCustom": "تذكير"
 }

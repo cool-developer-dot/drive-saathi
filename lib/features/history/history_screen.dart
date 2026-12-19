@@ -21,6 +21,17 @@ import '../../domain/enums.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../vehicles/vehicle_actions.dart';
 
+/// Opens the form that saved [entry], to edit it.
+void editLogEntry(BuildContext context, LogEntry entry) {
+  final form = switch (entry) {
+    FuelEntryRow() => AppRoutes.addFuel,
+    ExpenseEntryRow() => AppRoutes.addExpense,
+    ServiceEntryRow() => AppRoutes.addService,
+    OdometerEntryRow() => AppRoutes.addOdometer,
+  };
+  context.push(AppRoutes.edit(form, entry.id));
+}
+
 enum HistoryFilter { all, fuel, expenses, service, odometer }
 
 extension on HistoryFilter {
@@ -74,15 +85,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     setState(() => _vehicleId = picked == all ? null : picked);
   }
 
-  void _edit(LogEntry entry) {
-    final form = switch (entry) {
-      FuelEntryRow() => AppRoutes.addFuel,
-      ExpenseEntryRow() => AppRoutes.addExpense,
-      ServiceEntryRow() => AppRoutes.addService,
-      OdometerEntryRow() => AppRoutes.addOdometer,
-    };
-    context.push(AppRoutes.edit(form, entry.id));
-  }
+  void _edit(LogEntry entry) => editLogEntry(context, entry);
 
   Future<void> _delete(LogEntry entry) async {
     final l = context.l10n;
@@ -446,11 +449,21 @@ class HistoryRow extends ConsumerWidget {
     required this.entry,
     this.vehicleName,
     this.onTap,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: DsSpacing.page,
+      vertical: DsSpacing.sm,
+    ),
+    this.background,
   });
 
   final LogEntry entry;
   final String? vehicleName;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+
+  /// Defaults to the page background, so swiped rows cover what is under
+  /// them.
+  final Color? background;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -513,14 +526,11 @@ class HistoryRow extends ConsumerWidget {
     ].join(' · ');
 
     return Material(
-      color: colors.background,
+      color: background ?? colors.background,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: DsSpacing.page,
-            vertical: DsSpacing.sm,
-          ),
+          padding: padding,
           child: Row(
             children: [
               Container(

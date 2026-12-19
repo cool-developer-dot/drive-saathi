@@ -264,14 +264,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get recentActivityTitle => 'حالیہ اندراجات';
 
   @override
-  String fuelPriceToday(String fuel, String price) {
-    return 'آج $fuel: $price';
-  }
-
-  @override
-  String get sampleDataBadge => 'نمونہ ڈیٹا';
-
-  @override
   String get emptyDashboardTitle => 'اپنا پہلا ایندھن درج کریں';
 
   @override
@@ -602,4 +594,29 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fieldStartingOdometer => 'شامل کرتے وقت میٹر ریڈنگ';
+
+  @override
+  String get dashboardMileageNeedsFull =>
+      'مائلیج جاننے کے لیے ٹینک فل کروائیں۔';
+
+  @override
+  String get dashboardMileageAfterNextFull =>
+      'اگلی بار ٹینک فل کروانے کے بعد مائلیج نظر آئے گا۔';
+
+  @override
+  String excludedRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دوسری کرنسی کے $count اندراجات شامل نہیں',
+      one: 'دوسری کرنسی کا 1 اندراج شامل نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get valueUnknown => '—';
+
+  @override
+  String get reminderCustom => 'یاد دہانی';
 }

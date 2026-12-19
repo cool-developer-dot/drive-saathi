@@ -265,14 +265,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recentActivityTitle => 'Recent activity';
 
   @override
-  String fuelPriceToday(String fuel, String price) {
-    return '$fuel today: $price';
-  }
-
-  @override
-  String get sampleDataBadge => 'Sample data';
-
-  @override
   String get emptyDashboardTitle => 'Log your first fill-up';
 
   @override
@@ -603,4 +595,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldStartingOdometer => 'Odometer when added';
+
+  @override
+  String get dashboardMileageNeedsFull =>
+      'Fill the tank to full to start tracking mileage.';
+
+  @override
+  String get dashboardMileageAfterNextFull =>
+      'Mileage appears after your next full tank.';
+
+  @override
+  String excludedRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records in other currencies are not counted',
+      one: '1 record in another currency is not counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get valueUnknown => '—';
+
+  @override
+  String get reminderCustom => 'Reminder';
 }
