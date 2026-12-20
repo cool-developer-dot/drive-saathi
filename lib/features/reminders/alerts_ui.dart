@@ -138,47 +138,58 @@ class _PermissionSheet extends StatelessWidget {
     final l = context.l10n;
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
+    // Sheets are see-through by theme; each draws its own card.
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          DsSpacing.lg,
-          DsSpacing.lg,
-          DsSpacing.lg,
-          DsSpacing.md,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.notifications_active_rounded,
-              size: 32,
-              color: colors.brand,
+        padding: const EdgeInsets.all(DsSpacing.sm),
+        child: Material(
+          color: colors.surfaceSolid,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(DsRadii.sheet),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DsSpacing.lg,
+              DsSpacing.lg,
+              DsSpacing.lg,
+              DsSpacing.md,
             ),
-            const SizedBox(height: DsSpacing.sm),
-            Text(l.notifAskTitle, style: text.titleLarge),
-            const SizedBox(height: DsSpacing.xs),
-            Text(
-              l.notifAskBody,
-              style: text.bodyMedium?.copyWith(color: colors.textSecondary),
-            ),
-            const SizedBox(height: DsSpacing.lg),
-            OverflowBar(
-              alignment: MainAxisAlignment.end,
-              overflowAlignment: OverflowBarAlignment.end,
-              spacing: DsSpacing.xs,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text(l.actionNotNow),
+                Icon(
+                  Icons.notifications_active_rounded,
+                  size: 32,
+                  color: colors.brand,
                 ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: Text(l.actionAllow),
+                const SizedBox(height: DsSpacing.sm),
+                Text(l.notifAskTitle, style: text.titleLarge),
+                const SizedBox(height: DsSpacing.xs),
+                Text(
+                  l.notifAskBody,
+                  style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+                ),
+                const SizedBox(height: DsSpacing.lg),
+                OverflowBar(
+                  alignment: MainAxisAlignment.end,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  spacing: DsSpacing.xs,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(false),
+                      child: Text(l.actionNotNow),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.of(context).pop(true),
+                      child: Text(l.actionAllow),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
