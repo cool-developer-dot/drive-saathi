@@ -203,6 +203,14 @@ void main() {
       expect(12.5 > min && 12.5 < max, isTrue);
     });
 
+    test('axis labels carry only the decimals the step needs', () {
+      expect(stepDecimals(20), 0);
+      expect(stepDecimals(1), 0);
+      expect(stepDecimals(2.5), 1);
+      expect(stepDecimals(0.5), 1);
+      expect(stepDecimals(0.25), 2);
+    });
+
     test('never below zero', () {
       expect(niceScale(0.4, 1.0).$1, 0);
     });

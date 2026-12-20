@@ -446,7 +446,7 @@ class _CostTrendCard extends ConsumerWidget {
             TrendLineChart(
               color: colors.chartFuel,
               monthLabel: f.shortMonth,
-              axisLabel: (v) => f.number(v, decimals: decimals),
+              axisLabel: (v, d) => f.number(v, decimals: d),
               valueLabel: (v) => f.moneyMajor(v, decimals: decimals),
               points: [
                 for (var i = 0; i < months.length; i++)
@@ -485,7 +485,7 @@ class _MileageTrendCard extends ConsumerWidget {
             TrendLineChart(
               color: colors.chartFuel,
               monthLabel: f.shortMonth,
-              axisLabel: (v) => f.number(v, decimals: 1),
+              axisLabel: (v, d) => f.number(v, decimals: d),
               valueLabel: (v) => f.ltr(
                 '${f.number(v, decimals: 1)} '
                 '${f.efficiencyUnitLabel(unit)}',

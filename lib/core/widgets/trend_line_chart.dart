@@ -33,8 +33,9 @@ class TrendLineChart extends StatelessWidget {
   final Color color;
   final String Function(DateTime month) monthLabel;
 
-  /// Short labels for the value axis.
-  final String Function(double value) axisLabel;
+  /// Short labels for the value axis, with as many [decimals] as the
+  /// grid step needs: none for 20, 40, 60; one for 2.5, 5.0, 7.5.
+  final String Function(double value, int decimals) axisLabel;
 
   /// The full value, for the tooltip.
   final String Function(double value) valueLabel;
@@ -56,6 +57,7 @@ class TrendLineChart extends StatelessWidget {
       values.reduce(math.min),
       values.reduce(math.max),
     );
+    final decimals = stepDecimals(step);
 
     // Every month labelled up to 6; beyond that every other one, always
     // including the latest.
@@ -69,7 +71,7 @@ class TrendLineChart extends StatelessWidget {
         interval: step,
         getTitlesWidget: (value, meta) => SideTitleWidget(
           meta: meta,
-          child: Text(axisLabel(value), style: labelStyle),
+          child: Text(axisLabel(value, decimals), style: labelStyle),
         ),
       ),
     );
@@ -201,4 +203,14 @@ class TrendLineChart extends StatelessWidget {
   if (maxY == hi) maxY += step;
   if (minY < 0) minY = 0;
   return (minY, maxY, step);
+}
+
+/// Decimals that show every line of a grid with this [step] exactly:
+/// 0 for 20, 1 for 2.5 or 0.5, 2 for 0.25.
+int stepDecimals(double step) {
+  for (var d = 0; d < 3; d++) {
+    final scaled = step * math.pow(10, d);
+    if ((scaled - scaled.roundToDouble()).abs() < 1e-9) return d;
+  }
+  return 3;
 }

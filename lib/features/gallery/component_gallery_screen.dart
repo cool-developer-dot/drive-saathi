@@ -289,7 +289,7 @@ class _ComponentGalleryScreenState
             child: TrendLineChart(
               color: colors.chartFuel,
               monthLabel: f.shortMonth,
-              axisLabel: (v) => f.number(v, decimals: 1),
+              axisLabel: (v, d) => f.number(v, decimals: d),
               valueLabel: (v) => '${f.number(v, decimals: 1)} km/L',
               points: [
                 for (final (i, v) in const [
