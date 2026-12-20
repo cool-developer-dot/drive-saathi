@@ -16,7 +16,9 @@ import '../../core/widgets/numeric_keypad.dart';
 import '../../core/widgets/pill_button.dart';
 import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/spending_bar_chart.dart';
+import '../../core/widgets/spending_donut.dart';
 import '../../core/widgets/stat_chip.dart';
+import '../../core/widgets/trend_line_chart.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../core/widgets/vehicle_fields.dart';
 import '../../core/widgets/vehicle_switcher_pill.dart';
@@ -250,6 +252,56 @@ class _ComponentGalleryScreenState
             child: SpendingBarChart(
               months: _demoMonths(),
               monthLabel: f.shortMonth,
+            ),
+          ),
+          const _Title('Spending donut'),
+          DsCard(
+            child: SpendingDonut(
+              total: f.money(4947500),
+              money: f.money,
+              percent: (p) => f.digits('$p%'),
+              slices: [
+                DonutSlice(
+                  label: 'Fuel',
+                  amountMinor: 3247500,
+                  color: colors.chartFuel,
+                ),
+                DonutSlice(
+                  label: 'Maintenance and repairs',
+                  amountMinor: 650000,
+                  color: colors.chartMaintenance,
+                ),
+                DonutSlice(
+                  label: 'Insurance and tax',
+                  amountMinor: 1050000,
+                  color: colors.chartInsuranceTax,
+                ),
+                DonutSlice(
+                  label: 'Tolls, fines and other',
+                  amountMinor: 120000,
+                  color: colors.chartRest,
+                ),
+              ],
+            ),
+          ),
+          const _Title('Trend line'),
+          DsCard(
+            child: TrendLineChart(
+              color: colors.chartFuel,
+              monthLabel: f.shortMonth,
+              axisLabel: (v) => f.number(v, decimals: 1),
+              valueLabel: (v) => '${f.number(v, decimals: 1)} km/L',
+              points: [
+                for (final (i, v) in const [
+                  12.1,
+                  12.8,
+                  null,
+                  13.4,
+                  12.6,
+                  13.9,
+                ].indexed)
+                  TrendPoint(DateTime(2026, 7 + i), v),
+              ],
             ),
           ),
           const _Title('Keypad'),

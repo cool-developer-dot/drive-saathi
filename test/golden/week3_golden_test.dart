@@ -4,6 +4,7 @@ library;
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
 import 'package:drive_saathi/features/reminders/reminders_screen.dart';
+import 'package:drive_saathi/features/reports/reports_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,6 +53,24 @@ void main() {
       );
       await pushRoute(tester, '${AppRoutes.reminderDone}?id=${oil!.id}');
       await _matchGolden('reminder_done_${v.name}');
+    });
+
+    testWidgets('reports, ${v.name}', (tester) async {
+      await pumpAppWithData(
+        tester,
+        prefs,
+        seed: Seed.full,
+        size: const Size(360, 2560),
+      );
+      await goRoute(tester, AppRoutes.reports);
+      expect(find.byType(ReportsScreen), findsOneWidget);
+      await _matchGolden('reports_${v.name}');
+    });
+
+    testWidgets('reports with nothing logged, ${v.name}', (tester) async {
+      await pumpAppWithData(tester, prefs, seed: Seed.vehicleOnly);
+      await goRoute(tester, AppRoutes.reports);
+      await _matchGolden('reports_empty_${v.name}');
     });
   }
 }

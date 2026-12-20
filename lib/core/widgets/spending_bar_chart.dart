@@ -20,7 +20,7 @@ class MonthSpend {
   int get totalMinor => fuelMinor + otherMinor;
 }
 
-/// Last six months as stacked bars: fuel at the bottom, other costs on top.
+/// Months as stacked bars: fuel at the bottom, other costs on top.
 /// In right-to-left languages the time axis runs right to left.
 class SpendingBarChart extends StatelessWidget {
   const SpendingBarChart({
@@ -40,6 +40,11 @@ class SpendingBarChart extends StatelessWidget {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final data = isRtl ? months.reversed.toList() : months;
     final maxTotal = data.fold<int>(0, (m, e) => math.max(m, e.totalMinor));
+    // Up to 6 months every bar is labelled; beyond that every other one,
+    // always including the latest, and the bars get thinner.
+    final latest = isRtl ? 0 : data.length - 1;
+    bool labelled(int i) => data.length <= 6 || (latest - i).isEven;
+    final barWidth = data.length <= 6 ? 20.0 : 12.0;
     final labelStyle = Theme.of(context).textTheme.labelSmall
         ?.copyWith(color: colors.textSecondary);
 
@@ -62,7 +67,7 @@ class SpendingBarChart extends StatelessWidget {
                 reservedSize: 30,
                 getTitlesWidget: (value, meta) {
                   final index = value.toInt();
-                  if (index < 0 || index >= data.length) {
+                  if (index < 0 || index >= data.length || !labelled(index)) {
                     return const SizedBox.shrink();
                   }
                   return Padding(
@@ -83,7 +88,7 @@ class SpendingBarChart extends StatelessWidget {
                 barRods: [
                   BarChartRodData(
                     toY: data[i].totalMinor.toDouble(),
-                    width: 20,
+                    width: barWidth,
                     color: Colors.transparent,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(6),

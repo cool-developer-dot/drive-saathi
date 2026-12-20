@@ -628,18 +628,6 @@ abstract class AppLocalizations {
   /// **'Enter the amount paid'**
   String get amountRequired;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in Week {week}'**
-  String comingSoon(int week);
-
-  /// No description provided for @placeholderBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This screen is being built. Your data is safe on this phone.'**
-  String get placeholderBody;
-
   /// No description provided for @categoryInsurance.
   ///
   /// In en, this message translates to:
@@ -1569,6 +1557,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alert time (dev)'**
   String get devAlertTime;
+
+  /// No description provided for @periodLast6Months.
+  ///
+  /// In en, this message translates to:
+  /// **'6 months'**
+  String get periodLast6Months;
+
+  /// No description provided for @periodLast12Months.
+  ///
+  /// In en, this message translates to:
+  /// **'12 months'**
+  String get periodLast12Months;
+
+  /// No description provided for @periodThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get periodThisYear;
+
+  /// No description provided for @periodLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get periodLastYear;
+
+  /// No description provided for @reportSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent in this period'**
+  String get reportSpent;
+
+  /// No description provided for @reportDriven.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} driven'**
+  String reportDriven(String distance);
+
+  /// No description provided for @reportNothingInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing spent in this period.'**
+  String get reportNothingInPeriod;
+
+  /// No description provided for @reportsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get reportsEmptyTitle;
+
+  /// No description provided for @reportsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a fill-up or an expense and your totals and charts appear here.'**
+  String get reportsEmptyBody;
+
+  /// No description provided for @reportWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money went'**
+  String get reportWhereTitle;
+
+  /// No description provided for @sliceFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get sliceFuel;
+
+  /// No description provided for @sliceMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance and repairs'**
+  String get sliceMaintenance;
+
+  /// No description provided for @sliceInsuranceTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance and tax'**
+  String get sliceInsuranceTax;
+
+  /// No description provided for @sliceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls, fines and other'**
+  String get sliceOther;
+
+  /// No description provided for @reportMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month by month'**
+  String get reportMonthlyTitle;
+
+  /// No description provided for @reportYearlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Year by year'**
+  String get reportYearlyTitle;
+
+  /// No description provided for @reportNotEnoughData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet.'**
+  String get reportNotEnoughData;
+
+  /// No description provided for @reportPerDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} per {unit}'**
+  String reportPerDistance(String value, String unit);
+
+  /// No description provided for @reportPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String reportPercent(String percent);
 }
 
 class _AppLocalizationsDelegate

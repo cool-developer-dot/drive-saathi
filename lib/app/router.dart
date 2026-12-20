@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/l10n/labels.dart';
 import '../domain/preferences.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/fuel/add_fuel_screen.dart';
@@ -14,9 +13,9 @@ import '../features/logs/service_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/reminders/reminder_form_screen.dart';
 import '../features/reminders/reminders_screen.dart';
+import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
-import '../features/shell/placeholder_screen.dart';
 import '../features/vehicles/vehicle_form_screen.dart';
 import '../features/vehicles/vehicles_screen.dart';
 import 'providers.dart';
@@ -86,11 +85,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.reports,
-                builder: (context, state) => PlaceholderScreen(
-                  title: context.l10n.navReports,
-                  icon: Icons.insights_rounded,
-                  week: 3,
-                ),
+                builder: (context, state) => const ReportsScreen(),
               ),
             ],
           ),

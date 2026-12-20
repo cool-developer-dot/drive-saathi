@@ -299,15 +299,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get amountRequired => 'أدخل المبلغ المدفوع';
 
   @override
-  String comingSoon(int week) {
-    return 'قادم في الأسبوع $week';
-  }
-
-  @override
-  String get placeholderBody =>
-      'هذه الشاشة قيد الإنشاء. بياناتك محفوظة على هذا الهاتف.';
-
-  @override
   String get categoryInsurance => 'التأمين';
 
   @override
@@ -856,4 +847,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get devAlertTime => 'وقت التنبيه (للمطوّرين)';
+
+  @override
+  String get periodLast6Months => '6 أشهر';
+
+  @override
+  String get periodLast12Months => '12 شهرًا';
+
+  @override
+  String get periodThisYear => 'هذا العام';
+
+  @override
+  String get periodLastYear => 'العام الماضي';
+
+  @override
+  String get reportSpent => 'المصروف في هذه الفترة';
+
+  @override
+  String reportDriven(String distance) {
+    return 'قطعت $distance';
+  }
+
+  @override
+  String get reportNothingInPeriod => 'لا مصاريف في هذه الفترة.';
+
+  @override
+  String get reportsEmptyTitle => 'لا تقارير بعد';
+
+  @override
+  String get reportsEmptyBody =>
+      'سجّل تعبئة وقود أو مصروفًا، وستظهر هنا المجاميع والرسوم البيانية.';
+
+  @override
+  String get reportWhereTitle => 'أين ذهبت الأموال';
+
+  @override
+  String get sliceFuel => 'الوقود';
+
+  @override
+  String get sliceMaintenance => 'الصيانة والإصلاح';
+
+  @override
+  String get sliceInsuranceTax => 'التأمين والضرائب';
+
+  @override
+  String get sliceOther => 'رسوم الطرق والمخالفات وغيرها';
+
+  @override
+  String get reportMonthlyTitle => 'شهرًا بشهر';
+
+  @override
+  String get reportYearlyTitle => 'عامًا بعام';
+
+  @override
+  String get reportNotEnoughData => 'لا توجد بيانات كافية بعد.';
+
+  @override
+  String reportPerDistance(String value, String unit) {
+    return '$value لكل $unit';
+  }
+
+  @override
+  String reportPercent(String percent) {
+    return '$percent٪';
+  }
 }

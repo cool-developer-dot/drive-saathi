@@ -298,15 +298,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get amountRequired => 'ادا کی گئی رقم درج کریں';
 
   @override
-  String comingSoon(int week) {
-    return 'ہفتہ $week میں آ رہا ہے';
-  }
-
-  @override
-  String get placeholderBody =>
-      'یہ اسکرین تیار کی جا رہی ہے۔ آپ کا ڈیٹا اس فون پر محفوظ ہے۔';
-
-  @override
   String get categoryInsurance => 'انشورنس';
 
   @override
@@ -843,4 +834,68 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get devAlertTime => 'الرٹ کا وقت (ڈیولپر)';
+
+  @override
+  String get periodLast6Months => '6 ماہ';
+
+  @override
+  String get periodLast12Months => '12 ماہ';
+
+  @override
+  String get periodThisYear => 'اس سال';
+
+  @override
+  String get periodLastYear => 'پچھلا سال';
+
+  @override
+  String get reportSpent => 'اس مدت میں خرچ';
+
+  @override
+  String reportDriven(String distance) {
+    return '$distance کا سفر';
+  }
+
+  @override
+  String get reportNothingInPeriod => 'اس مدت میں کوئی خرچ نہیں۔';
+
+  @override
+  String get reportsEmptyTitle => 'ابھی کوئی رپورٹ نہیں';
+
+  @override
+  String get reportsEmptyBody =>
+      'فیول یا کوئی خرچ درج کریں، آپ کے کل اور چارٹ یہاں نظر آئیں گے۔';
+
+  @override
+  String get reportWhereTitle => 'پیسہ کہاں گیا';
+
+  @override
+  String get sliceFuel => 'فیول';
+
+  @override
+  String get sliceMaintenance => 'مرمت اور دیکھ بھال';
+
+  @override
+  String get sliceInsuranceTax => 'انشورنس اور ٹیکس';
+
+  @override
+  String get sliceOther => 'ٹول، جرمانے اور دیگر';
+
+  @override
+  String get reportMonthlyTitle => 'ماہ بہ ماہ';
+
+  @override
+  String get reportYearlyTitle => 'سال بہ سال';
+
+  @override
+  String get reportNotEnoughData => 'ابھی کافی ڈیٹا نہیں۔';
+
+  @override
+  String reportPerDistance(String value, String unit) {
+    return '$value فی $unit';
+  }
+
+  @override
+  String reportPercent(String percent) {
+    return '$percent%';
+  }
 }

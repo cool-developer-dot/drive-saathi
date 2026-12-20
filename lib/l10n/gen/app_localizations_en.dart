@@ -299,15 +299,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amountRequired => 'Enter the amount paid';
 
   @override
-  String comingSoon(int week) {
-    return 'Coming in Week $week';
-  }
-
-  @override
-  String get placeholderBody =>
-      'This screen is being built. Your data is safe on this phone.';
-
-  @override
   String get categoryInsurance => 'Insurance';
 
   @override
@@ -846,4 +837,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devAlertTime => 'Alert time (dev)';
+
+  @override
+  String get periodLast6Months => '6 months';
+
+  @override
+  String get periodLast12Months => '12 months';
+
+  @override
+  String get periodThisYear => 'This year';
+
+  @override
+  String get periodLastYear => 'Last year';
+
+  @override
+  String get reportSpent => 'Spent in this period';
+
+  @override
+  String reportDriven(String distance) {
+    return '$distance driven';
+  }
+
+  @override
+  String get reportNothingInPeriod => 'Nothing spent in this period.';
+
+  @override
+  String get reportsEmptyTitle => 'No reports yet';
+
+  @override
+  String get reportsEmptyBody =>
+      'Log a fill-up or an expense and your totals and charts appear here.';
+
+  @override
+  String get reportWhereTitle => 'Where the money went';
+
+  @override
+  String get sliceFuel => 'Fuel';
+
+  @override
+  String get sliceMaintenance => 'Maintenance and repairs';
+
+  @override
+  String get sliceInsuranceTax => 'Insurance and tax';
+
+  @override
+  String get sliceOther => 'Tolls, fines and other';
+
+  @override
+  String get reportMonthlyTitle => 'Month by month';
+
+  @override
+  String get reportYearlyTitle => 'Year by year';
+
+  @override
+  String get reportNotEnoughData => 'Not enough data yet.';
+
+  @override
+  String reportPerDistance(String value, String unit) {
+    return '$value per $unit';
+  }
+
+  @override
+  String reportPercent(String percent) {
+    return '$percent%';
+  }
 }

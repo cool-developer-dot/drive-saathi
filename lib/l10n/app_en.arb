@@ -133,15 +133,6 @@
   "fullTankBody": "Turn on when you fill to the top. Mileage is worked out between full tanks.",
   "fuelSaved": "Fill-up saved",
   "amountRequired": "Enter the amount paid",
-  "comingSoon": "Coming in Week {week}",
-  "@comingSoon": {
-    "placeholders": {
-      "week": {
-        "type": "int"
-      }
-    }
-  },
-  "placeholderBody": "This screen is being built. Your data is safe on this phone.",
   "categoryInsurance": "Insurance",
   "categoryTokenTax": "Token tax",
   "categoryRegistration": "Registration",
@@ -417,5 +408,48 @@
       }
     }
   },
-  "devAlertTime": "Alert time (dev)"
+  "devAlertTime": "Alert time (dev)",
+  "periodLast6Months": "6 months",
+  "periodLast12Months": "12 months",
+  "periodThisYear": "This year",
+  "periodLastYear": "Last year",
+  "reportSpent": "Spent in this period",
+  "reportDriven": "{distance} driven",
+  "@reportDriven": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNothingInPeriod": "Nothing spent in this period.",
+  "reportsEmptyTitle": "No reports yet",
+  "reportsEmptyBody": "Log a fill-up or an expense and your totals and charts appear here.",
+  "reportWhereTitle": "Where the money went",
+  "sliceFuel": "Fuel",
+  "sliceMaintenance": "Maintenance and repairs",
+  "sliceInsuranceTax": "Insurance and tax",
+  "sliceOther": "Tolls, fines and other",
+  "reportMonthlyTitle": "Month by month",
+  "reportYearlyTitle": "Year by year",
+  "reportNotEnoughData": "Not enough data yet.",
+  "reportPerDistance": "{value} per {unit}",
+  "@reportPerDistance": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPercent": "{percent}%",
+  "@reportPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
 }
