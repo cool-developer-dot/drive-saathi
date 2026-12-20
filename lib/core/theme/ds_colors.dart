@@ -32,6 +32,9 @@ class DsColors extends ThemeExtension<DsColors> {
     required this.done,
     required this.chartFuel,
     required this.chartOther,
+    required this.chartMaintenance,
+    required this.chartInsuranceTax,
+    required this.chartRest,
   });
 
   final Color brand;
@@ -59,6 +62,12 @@ class DsColors extends ThemeExtension<DsColors> {
   final Color chartFuel;
   final Color chartOther;
 
+  /// Spending donut slices. With [chartFuel] they pass the colour-blind
+  /// checks for every pair in both themes; the rest is a neutral grey.
+  final Color chartMaintenance;
+  final Color chartInsuranceTax;
+  final Color chartRest;
+
   static const light = DsColors(
     brand: DsPalette.teal700,
     onBrand: Colors.white,
@@ -76,8 +85,11 @@ class DsColors extends ThemeExtension<DsColors> {
     dueSoon: Color(0xFFB45309),
     overdue: Color(0xFFB91C1C),
     done: Color(0xFF15803D),
-    chartFuel: DsPalette.teal700,
+    chartFuel: Color(0xFF0D9488),
     chartOther: Color(0xFF8FCFC5),
+    chartMaintenance: Color(0xFF257DE0),
+    chartInsuranceTax: Color(0xFFF47230),
+    chartRest: Color(0xFFA3ADAB),
   );
 
   static const dark = DsColors(
@@ -97,8 +109,11 @@ class DsColors extends ThemeExtension<DsColors> {
     dueSoon: Color(0xFFFBBF24),
     overdue: Color(0xFFF87171),
     done: Color(0xFF4ADE80),
-    chartFuel: DsPalette.teal400,
+    chartFuel: Color(0xFF14A394),
     chartOther: Color(0xFF3B6762),
+    chartMaintenance: Color(0xFF338CED),
+    chartInsuranceTax: Color(0xFFE76624),
+    chartRest: Color(0xFF5E6A68),
   );
 
   @override
@@ -121,6 +136,9 @@ class DsColors extends ThemeExtension<DsColors> {
     Color? done,
     Color? chartFuel,
     Color? chartOther,
+    Color? chartMaintenance,
+    Color? chartInsuranceTax,
+    Color? chartRest,
   }) {
     return DsColors(
       brand: brand ?? this.brand,
@@ -141,6 +159,9 @@ class DsColors extends ThemeExtension<DsColors> {
       done: done ?? this.done,
       chartFuel: chartFuel ?? this.chartFuel,
       chartOther: chartOther ?? this.chartOther,
+      chartMaintenance: chartMaintenance ?? this.chartMaintenance,
+      chartInsuranceTax: chartInsuranceTax ?? this.chartInsuranceTax,
+      chartRest: chartRest ?? this.chartRest,
     );
   }
 
@@ -167,6 +188,9 @@ class DsColors extends ThemeExtension<DsColors> {
       done: l(done, other.done),
       chartFuel: l(chartFuel, other.chartFuel),
       chartOther: l(chartOther, other.chartOther),
+      chartMaintenance: l(chartMaintenance, other.chartMaintenance),
+      chartInsuranceTax: l(chartInsuranceTax, other.chartInsuranceTax),
+      chartRest: l(chartRest, other.chartRest),
     );
   }
 }

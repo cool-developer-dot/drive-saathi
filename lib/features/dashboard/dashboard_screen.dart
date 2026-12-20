@@ -276,17 +276,8 @@ class _HeroCard extends ConsumerWidget {
     final change = data.change;
     final distanceUnit = l.distanceShort(f.distanceUnit);
 
-    final String costValue;
-    if (data.costPerKmMinor case final perKm?) {
-      // Per km (or per mile) in major units; small values need decimals.
-      final perUnit = perKm / f.currency.minorPerMajor / f.distanceValue(1000);
-      costValue = f.moneyMajor(
-        perUnit,
-        decimals: f.currency.displayDecimals == 0 ? 1 : 2,
-      );
-    } else {
-      costValue = l.valueUnknown;
-    }
+    final perKm = data.costPerKmMinor;
+    final costValue = perKm == null ? l.valueUnknown : f.costPerDistance(perKm);
     final efficiency = data.efficiency;
     final String? mileageHint = efficiency != null || data.fillUps == 0
         ? null

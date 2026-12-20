@@ -126,19 +126,43 @@ class AppFormatters {
   /// Mileage for any fuel. [kmPerUnit] is km per litre, kg or kWh; litres
   /// follow the chosen unit (km/L, L/100 km or MPG), while CNG and electric
   /// use km or miles per kg or kWh, or kg/kWh per 100 km.
-  String efficiencyFor(double kmPerUnit, EnergyUnit unit) {
-    if (unit == EnergyUnit.litre) return efficiency(kmPerUnit);
-    final per = unit == EnergyUnit.kilogram ? 'kg' : 'kWh';
+  String efficiencyFor(double kmPerUnit, EnergyUnit unit) => ltr(
+    '${number(efficiencyValue(kmPerUnit, unit), decimals: 1)} '
+    '${efficiencyUnitLabel(unit)}',
+  );
+
+  /// [efficiencyFor] as a plain number, for charts.
+  double efficiencyValue(double kmPerUnit, EnergyUnit unit) {
+    if (unit == EnergyUnit.litre) {
+      return UnitConversions.efficiencyToDisplay(kmPerUnit, efficiencyUnit);
+    }
     if (distanceUnit == DistanceUnit.mi) {
-      final value = kmPerUnit / UnitConversions.kmPerMile;
-      return ltr('${number(value, decimals: 1)} mi/$per');
+      return kmPerUnit / UnitConversions.kmPerMile;
     }
     if (efficiencyUnit == EfficiencyUnit.litresPer100Km) {
-      final value = kmPerUnit == 0 ? 0 : 100 / kmPerUnit;
-      return ltr('${number(value, decimals: 1)} $per/100 km');
+      return kmPerUnit == 0 ? 0 : 100 / kmPerUnit;
     }
-    return ltr('${number(kmPerUnit, decimals: 1)} km/$per');
+    return kmPerUnit;
   }
+
+  /// The unit [efficiencyFor] shows, such as "km/L" or "mi/kWh".
+  String efficiencyUnitLabel(EnergyUnit unit) {
+    if (unit == EnergyUnit.litre) return efficiencyLabel(efficiencyUnit);
+    final per = unit == EnergyUnit.kilogram ? 'kg' : 'kWh';
+    if (distanceUnit == DistanceUnit.mi) return 'mi/$per';
+    if (efficiencyUnit == EfficiencyUnit.litresPer100Km) return '$per/100 km';
+    return 'km/$per';
+  }
+
+  /// Cost per km (or per mile) in major units, from minor units per km.
+  double costPerDistanceValue(double minorPerKm) =>
+      minorPerKm / currency.minorPerMajor / distanceValue(1000);
+
+  /// "Rs 34.6": cost per km or mile; small values need decimals.
+  String costPerDistance(double minorPerKm) => moneyMajor(
+    costPerDistanceValue(minorPerKm),
+    decimals: currency.displayDecimals == 0 ? 1 : 2,
+  );
 
   String percentChange(double ratio) {
     final percent = (ratio * 100).round();
