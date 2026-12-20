@@ -283,6 +283,7 @@ class _DonutCard extends ConsumerWidget {
             total: f.money(data.totals.totalMinor),
             money: f.money,
             percent: (p) => f.digits(l.reportPercent('$p')),
+            underOnePercent: f.digits(l.reportPercentUnderOne),
             slices: [
               for (final s in ReportSlice.values)
                 DonutSlice(

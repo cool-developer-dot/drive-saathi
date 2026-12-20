@@ -260,6 +260,7 @@ class _ComponentGalleryScreenState
               total: f.money(4947500),
               money: f.money,
               percent: (p) => f.digits('$p%'),
+              underOnePercent: f.digits('<1%'),
               slices: [
                 DonutSlice(
                   label: 'Fuel',

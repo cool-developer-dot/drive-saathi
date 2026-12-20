@@ -451,5 +451,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reportPercentUnderOne": "<1%"
 }

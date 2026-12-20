@@ -28,6 +28,7 @@ class SpendingDonut extends StatelessWidget {
     required this.total,
     required this.money,
     required this.percent,
+    required this.underOnePercent,
     this.size = 168,
   });
 
@@ -37,7 +38,17 @@ class SpendingDonut extends StatelessWidget {
   final String total;
   final String Function(int minor) money;
   final String Function(int percent) percent;
+
+  /// Shown for a slice that is more than nothing but rounds to 0%.
+  final String underOnePercent;
   final double size;
+
+  String _share(int amountMinor, int sum) {
+    final share = amountMinor * 100 / sum;
+    return amountMinor > 0 && share < 0.5
+        ? underOnePercent
+        : percent(share.round());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +129,7 @@ class SpendingDonut extends StatelessWidget {
                 SizedBox(
                   width: 44,
                   child: Text(
-                    percent((s.amountMinor * 100 / sum).round()),
+                    _share(s.amountMinor, sum),
                     textAlign: TextAlign.end,
                     style: text.bodySmall?.copyWith(
                       color: colors.textSecondary,

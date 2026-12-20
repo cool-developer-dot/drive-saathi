@@ -911,4 +911,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String reportPercent(String percent) {
     return '$percent٪';
   }
+
+  @override
+  String get reportPercentUnderOne => '⁦<1٪⁩';
 }

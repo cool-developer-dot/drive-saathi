@@ -261,5 +261,6 @@
   "reportYearlyTitle": "عامًا بعام",
   "reportNotEnoughData": "لا توجد بيانات كافية بعد.",
   "reportPerDistance": "{value} لكل {unit}",
-  "reportPercent": "{percent}٪"
+  "reportPercent": "{percent}٪",
+  "reportPercentUnderOne": "⁦<1٪⁩"
 }

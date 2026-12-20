@@ -1671,6 +1671,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}%'**
   String reportPercent(String percent);
+
+  /// No description provided for @reportPercentUnderOne.
+  ///
+  /// In en, this message translates to:
+  /// **'<1%'**
+  String get reportPercentUnderOne;
 }
 
 class _AppLocalizationsDelegate

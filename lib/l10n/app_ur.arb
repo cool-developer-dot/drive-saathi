@@ -261,5 +261,6 @@
   "reportYearlyTitle": "سال بہ سال",
   "reportNotEnoughData": "ابھی کافی ڈیٹا نہیں۔",
   "reportPerDistance": "{value} فی {unit}",
-  "reportPercent": "{percent}%"
+  "reportPercent": "{percent}%",
+  "reportPercentUnderOne": "⁦<1%⁩"
 }
