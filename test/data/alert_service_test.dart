@@ -188,6 +188,22 @@ void main() {
     },
   );
 
+  test('a km alert waits while alerts are off, then shows once', () async {
+    await addOil();
+    await setOdometer(42900 * km);
+    alerts.enabled = false;
+    await service.run();
+    expect(alerts.shown, isEmpty);
+    expect((await settings.readAll())[AlertKeys.kmAlerted], isNull);
+
+    // Turned on later: the alert was not lost.
+    alerts.enabled = true;
+    await service.run();
+    expect(alerts.shown.single.title, 'Oil change is due now');
+    await service.run();
+    expect(alerts.shown, hasLength(1));
+  });
+
   test('dev check shows date alerts due within a week at once', () async {
     await addInsurance();
     now = DateTime.utc(2027, 1, 7, 12);

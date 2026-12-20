@@ -91,13 +91,16 @@ class AlertService {
       await platform.schedule(texts.message(alert, vehicles, now, calendar));
     }
 
-    // Km alerts: once per due odometer.
+    // Km alerts: once per due odometer. While alerts are off the phone
+    // would drop them, so they wait (unrecorded) until alerts are back on.
     final alerted = _decodeKm(values[AlertKeys.kmAlerted]);
-    final reached = AlertPlanner.kmReached(
-      reminders,
-      odometers: {for (final v in vehicles.values) v.id: v.odometerM},
-      alerted: alerted,
-    );
+    final reached = await platform.areEnabled()
+        ? AlertPlanner.kmReached(
+            reminders,
+            odometers: {for (final v in vehicles.values) v.id: v.odometerM},
+            alerted: alerted,
+          )
+        : const <PlannedAlert>[];
     for (final alert in reached) {
       await platform.show(texts.message(alert, vehicles, now, calendar));
       alerted[alert.reminder.id] = alert.reminder.dueOdometerM!;
