@@ -123,7 +123,6 @@ class _RestoreSheetState extends ConsumerState<RestoreSheet> {
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
     final held = backup.summary;
-    final comma = f.isRtl ? '، ' : ', ';
 
     return BackupSheetCard(
       children: [
@@ -135,7 +134,7 @@ class _RestoreSheetState extends ConsumerState<RestoreSheet> {
           held.vehicleNames.isEmpty
               ? f.number(0)
               // Isolated, so an English name keeps its place in Urdu.
-              : held.vehicleNames.map((n) => '\u2068$n\u2069').join(comma),
+              : held.vehicleNames.map((n) => '\u2068$n\u2069').join('\n'),
         ),
         _Fact(l.restoreLogs, f.number(held.logCount)),
         _Fact(l.navReminders, f.number(held.reminderCount)),

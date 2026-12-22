@@ -133,7 +133,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 ),
                 gap,
                 Text(
-                  l.backupWhy,
+                  last == null ? l.backupWhy : l.backupAgain,
                   style: text.bodyMedium?.copyWith(color: colors.textSecondary),
                 ),
               ],
