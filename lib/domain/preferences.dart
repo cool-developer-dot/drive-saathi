@@ -54,6 +54,24 @@ class AppPreferences {
     );
   }
 
+  /// Every settings key that is the driver's own choice. A backup holds only
+  /// these; anything else in the settings table belongs to this phone.
+  static const storageKeys = {
+    _Keys.language,
+    _Keys.country,
+    _Keys.currency,
+    _Keys.distanceUnit,
+    _Keys.efficiencyUnit,
+    _Keys.digitStyle,
+    _Keys.themeMode,
+    _Keys.reduceTransparency,
+    _Keys.onboardingDone,
+    _Keys.activeVehicle,
+  };
+
+  static const onboardingDoneKey = _Keys.onboardingDone;
+  static const activeVehicleKey = _Keys.activeVehicle;
+
   Map<String, String> toMap() => {
     _Keys.language: ?languageCode,
     _Keys.country: ?countryCode,

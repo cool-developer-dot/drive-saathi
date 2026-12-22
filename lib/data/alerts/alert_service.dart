@@ -26,6 +26,10 @@ abstract final class AlertKeys {
   /// Reminder id → due odometer already alerted, as JSON.
   static const kmAlerted = 'alerts.km';
 
+  /// Changes when a restore replaces the data, so a check that started
+  /// before it can tell.
+  static const dataVersion = 'data.version';
+
   /// Dev builds only: the alert time of day, "HH:MM".
   static const devAlertTime = 'dev.alertTime';
 }
@@ -62,11 +66,27 @@ class AlertService {
   /// Plans the date alerts again and shows any km alerts that are due.
   /// With [devPreviews], also shows the alert of every date reminder due
   /// within a week at once, for testing on a phone.
+  ///
+  /// The daily check runs beside the app, on its own connection. If a
+  /// restore replaces the data while it runs, it starts again, so no alert
+  /// from the replaced data is left waiting.
   Future<AlertRun> run({bool devPreviews = false}) async {
     // The background check runs without the app's UI, which is what
     // normally loads the month names.
     await initializeDateFormatting();
+    while (true) {
+      final run = await _runOnce(devPreviews: devPreviews);
+      if (run != null) return run;
+    }
+  }
+
+  /// Null when the data was replaced meanwhile.
+  Future<AlertRun?> _runOnce({required bool devPreviews}) async {
     final values = await settings.readAll();
+    final version = values[AlertKeys.dataVersion];
+    Future<bool> replaced() async =>
+        (await settings.readAll())[AlertKeys.dataVersion] != version;
+
     final texts = _Texts.of(values, deviceLocales?.call());
     final now = clock().toUtc();
     final (reminders, vehicles) = await _load();
@@ -101,12 +121,25 @@ class AlertService {
             alerted: alerted,
           )
         : const <PlannedAlert>[];
+    if (await replaced()) return null;
     for (final alert in reached) {
       await platform.show(texts.message(alert, vehicles, now, calendar));
       alerted[alert.reminder.id] = alert.reminder.dueOdometerM!;
     }
     if (reached.isNotEmpty) {
-      await settings.writeAll({AlertKeys.kmAlerted: jsonEncode(alerted)});
+      final saved = await db.transaction(() async {
+        // Takes the write lock first, so a restore is wholly before this
+        // or wholly after it.
+        await db.customStatement(
+          'UPDATE app_settings SET setting_value = setting_value '
+          'WHERE setting_key = ?',
+          [AlertKeys.kmAlerted],
+        );
+        if (await replaced()) return false;
+        await settings.writeAll({AlertKeys.kmAlerted: jsonEncode(alerted)});
+        return true;
+      });
+      if (!saved) return null;
     }
 
     var shown = reached.length;
