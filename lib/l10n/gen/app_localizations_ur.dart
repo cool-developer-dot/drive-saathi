@@ -1194,4 +1194,32 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get holdFileBody =>
       'اس فون پر ہلکا سا ٹیپ صرف فائل کو اندر سے دکھاتا ہے۔ اپنے بیک اپ کو منتخب ہونے تک دبا کر رکھیں، پھر اوپر Open یا \"کھولیں\" پر ٹیپ کریں۔';
+
+  @override
+  String get aboutTitle => 'ایپ کے بارے میں';
+
+  @override
+  String aboutVersion(String version) {
+    return 'ورژن $version';
+  }
+
+  @override
+  String get aboutPrivacy =>
+      'آپ کا ریکارڈ آپ کے فون میں رہتا ہے۔ ایپ ہمیں کچھ نہیں بھیجتی۔';
+
+  @override
+  String get aboutPolicy => 'رازداری کی پالیسی';
+
+  @override
+  String get aboutPolicyBody => 'آپ کے براؤزر میں کھلے گی';
+
+  @override
+  String get aboutSupport => 'ہمیں ای میل کریں';
+
+  @override
+  String get aboutLicences => 'فونٹ اور اوپن سورس لائسنس';
+
+  @override
+  String get aboutLinkCopied =>
+      'کوئی ایپ اسے کھول نہ سکی، اس لیے پتہ کاپی کر دیا گیا۔';
 }

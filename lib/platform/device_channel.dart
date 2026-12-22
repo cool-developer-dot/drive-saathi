@@ -60,6 +60,17 @@ class DeviceChannel {
     }
   }
 
+  /// Opens a web page or a new email in another app. False when no app can.
+  Future<bool> openLink(Uri link) async {
+    try {
+      return await _channel.invokeMethod<bool>('openLink', '$link') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   static RegionHints _localeOnly(Locale locale) => RegionHints(
     localeCountry: locale.countryCode,
     localeLanguage: locale.languageCode,

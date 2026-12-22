@@ -1,8 +1,10 @@
 package com.drivesaathi.app
 
 import android.app.ActivityManager
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.telephony.TelephonyManager
@@ -18,6 +20,8 @@ import java.util.TimeZone
  *   pre-select currency and units during onboarding. No permission needed.
  * - capabilities: total RAM, battery saver and the low-RAM flag, used to
  *   decide whether frosted glass is affordable.
+ * - openLink: hands a web page or an email address to another app; false when
+ *   the phone has none. The app itself stays offline.
  *
  * Backup files are handled by [BackupFiles].
  */
@@ -51,6 +55,7 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "regionHints" -> result.success(regionHints())
                     "capabilities" -> result.success(capabilities())
+                    "openLink" -> result.success(openLink(call.arguments as String))
                     else -> result.notImplemented()
                 }
             }
@@ -60,6 +65,22 @@ class MainActivity : FlutterActivity() {
         backupFiles?.dispose()
         backupFiles = null
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    private fun openLink(link: String): Boolean {
+        val uri = Uri.parse(link)
+        val action =
+            when (uri.scheme) {
+                "https" -> Intent.ACTION_VIEW
+                "mailto" -> Intent.ACTION_SENDTO
+                else -> return false
+            }
+        return try {
+            startActivity(Intent(action, uri))
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
     }
 
     private fun regionHints(): Map<String, Any?> {

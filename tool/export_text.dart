@@ -56,6 +56,7 @@ const _names = {
   'lib/core/': 'Several screens',
   'lib/data/alerts/': 'Alerts (notifications)',
   'lib/background/': 'Alerts (notifications)',
+  'lib/features/about/': 'About',
   'lib/features/backup/': 'Backup and restore',
   'lib/features/dashboard/': 'Home',
   'lib/features/feedback/': 'Send feedback (test app only)',

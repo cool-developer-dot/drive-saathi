@@ -41,6 +41,8 @@ void main() {
         await pump(tester, v);
         await pushRoute(tester, AppRoutes.settings);
         await tester.scrollUntilVisible(find.text(l.feedbackTitle), 200);
+        await tester.ensureVisible(find.text(l.feedbackTitle));
+        await tester.pumpAndSettle();
         await tester.tap(find.text(l.feedbackTitle));
         await tester.pumpAndSettle();
         expect(find.byType(FeedbackScreen), findsOneWidget);

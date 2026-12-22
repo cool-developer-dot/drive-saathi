@@ -27,6 +27,8 @@ const textAllowedInCode = {
   'MPG (UK)': 'Unit symbol',
   'Rs': 'Currency symbol',
   'Inter': 'Name of a font file',
+  'Noto Naskh Arabic': 'Name of a font, on the licence page',
+  'Noto Nastaliq Urdu': 'Name of a font, on the licence page',
   'kg': 'Unit symbol',
   'kWh': 'Unit symbol',
   'mi/\$': 'Unit symbol',

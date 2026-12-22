@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/preferences.dart';
+import '../features/about/about_screen.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/feedback/feedback_screen.dart';
@@ -165,6 +166,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.backup,
         builder: (context, state) => const BackupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.about,
+        builder: (context, state) => const AboutScreen(),
       ),
       if (includesDevTools)
         GoRoute(

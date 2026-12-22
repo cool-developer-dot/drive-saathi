@@ -37,6 +37,12 @@ flutter:
   generate: true
   default-flavor: dev
 
+  # Shown on the licence page (Settings > About).
+  assets:
+    - assets/fonts/OFL-Inter.txt
+    - assets/fonts/OFL-NotoNaskhArabic.txt
+    - assets/fonts/OFL-NotoNastaliqUrdu.txt
+
   fonts:
     - family: Inter
       fonts:

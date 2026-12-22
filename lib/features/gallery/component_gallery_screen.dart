@@ -7,6 +7,7 @@ import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/widgets/action_tile.dart';
+import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/date_tile.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
@@ -91,6 +92,11 @@ class _ComponentGalleryScreenState
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.page),
         children: [
+          const _Title('Brand mark'),
+          const Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: BrandMark(),
+          ),
           const _Title('Colour roles'),
           Wrap(
             spacing: DsSpacing.xs,

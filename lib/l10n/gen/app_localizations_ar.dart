@@ -1220,4 +1220,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get holdFileBody =>
       'في هذا الهاتف، النقرة القصيرة تعرض محتوى الملف فقط. اضغط مطولًا على نسختك الاحتياطية حتى يتم تحديدها، ثم انقر على \"فتح\" في الأعلى.';
+
+  @override
+  String get aboutTitle => 'عن التطبيق';
+
+  @override
+  String aboutVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get aboutPrivacy =>
+      'تبقى سجلاتك على هاتفك. لا يرسل التطبيق إلينا أي شيء.';
+
+  @override
+  String get aboutPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get aboutPolicyBody => 'تُفتح في المتصفح';
+
+  @override
+  String get aboutSupport => 'راسلنا';
+
+  @override
+  String get aboutLicences => 'تراخيص الخطوط والبرامج مفتوحة المصدر';
+
+  @override
+  String get aboutLinkCopied => 'لم يتمكن أي تطبيق من فتحه، فنُسخ العنوان.';
 }

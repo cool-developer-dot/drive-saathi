@@ -599,5 +599,20 @@
   "keypadDelete": "Delete last digit",
   "backupAgain": "Make a new backup now and then, so newer logs are safe too.",
   "holdFileTitle": "Press and hold the file",
-  "holdFileBody": "On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top."
+  "holdFileBody": "On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top.",
+  "aboutTitle": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutPrivacy": "Your records stay on your phone. The app sends nothing to us.",
+  "aboutPolicy": "Privacy policy",
+  "aboutPolicyBody": "Opens in your browser",
+  "aboutSupport": "Email us",
+  "aboutLicences": "Font and open-source licences",
+  "aboutLinkCopied": "No app could open this, so the address was copied."
 }

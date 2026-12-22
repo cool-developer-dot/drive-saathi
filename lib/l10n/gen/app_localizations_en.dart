@@ -1197,4 +1197,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get holdFileBody =>
       'On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutPrivacy =>
+      'Your records stay on your phone. The app sends nothing to us.';
+
+  @override
+  String get aboutPolicy => 'Privacy policy';
+
+  @override
+  String get aboutPolicyBody => 'Opens in your browser';
+
+  @override
+  String get aboutSupport => 'Email us';
+
+  @override
+  String get aboutLicences => 'Font and open-source licences';
+
+  @override
+  String get aboutLinkCopied =>
+      'No app could open this, so the address was copied.';
 }

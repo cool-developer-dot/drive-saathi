@@ -154,6 +154,16 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push(AppRoutes.backup),
             ),
           ),
+          const SizedBox(height: DsSpacing.md),
+          DsCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: const Icon(Icons.info_rounded),
+              title: Text(l.aboutTitle),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(AppRoutes.about),
+            ),
+          ),
           if (includesDevTools && isDev) ...[
             const SizedBox(height: DsSpacing.md),
             DsCard(

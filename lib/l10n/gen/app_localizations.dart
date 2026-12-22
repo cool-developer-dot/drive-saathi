@@ -2169,6 +2169,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top.'**
   String get holdFileBody;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records stay on your phone. The app sends nothing to us.'**
+  String get aboutPrivacy;
+
+  /// No description provided for @aboutPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aboutPolicy;
+
+  /// No description provided for @aboutPolicyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in your browser'**
+  String get aboutPolicyBody;
+
+  /// No description provided for @aboutSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get aboutSupport;
+
+  /// No description provided for @aboutLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Font and open-source licences'**
+  String get aboutLicences;
+
+  /// No description provided for @aboutLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open this, so the address was copied.'**
+  String get aboutLinkCopied;
 }
 
 class _AppLocalizationsDelegate
