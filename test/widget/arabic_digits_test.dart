@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/app_pump.dart';
+import '../helpers/sample_data.dart';
 
 /// With Arabic digits chosen, no sentence on any screen falls back to
 /// Western digits, also not in the calendar.
@@ -21,7 +22,13 @@ void main() {
   void expectArabicDigits(WidgetTester tester, String screen) {
     final texts = tester
         .widgetList<RichText>(find.byType(RichText))
-        .map((t) => t.text.toPlainText());
+        .map((t) => t.text.toPlainText())
+        // What stands in a text box is drawn separately.
+        .followedBy(
+          tester
+              .widgetList<EditableText>(find.byType(EditableText))
+              .map((t) => t.controller.text),
+        );
     expect(texts, isNotEmpty);
     for (final text in texts) {
       expect(
@@ -65,6 +72,7 @@ void main() {
       AppRoutes.addReminder,
       AppRoutes.vehicles,
       AppRoutes.addVehicle,
+      AppRoutes.edit(AppRoutes.editVehicle, cityId),
       AppRoutes.settings,
       AppRoutes.backup,
       AppRoutes.feedback,
@@ -77,6 +85,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DatePickerDialog), findsOneWidget);
     expectArabicDigits(tester, 'calendar');
+  });
+
+  testWidgets('saving a vehicle unchanged keeps its reading', (tester) async {
+    final db = await pumpAppWithData(
+      tester,
+      arabic.preferences,
+      seed: Seed.full,
+      size: const Size(360, 1100),
+    );
+    Future<Object?> readings() => tester.runAsync(
+      () async => [
+        for (final r in await db.select(db.odometerReadings).get())
+          (r.id, r.odometerM),
+      ].toString(),
+    );
+    final before = await readings();
+    await pushRoute(tester, AppRoutes.edit(AppRoutes.editVehicle, cityId));
+    expect(find.text('٤١٢٠٠'), findsOneWidget);
+    await tester.tap(find.text(l.actionSave));
+    await tester.pumpAndSettle();
+    expect(find.text('٤١٢٠٠'), findsNothing);
+    expect(await readings(), before);
   });
 
   testWidgets('first steps', (tester) async {

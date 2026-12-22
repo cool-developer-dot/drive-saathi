@@ -65,7 +65,7 @@ class _VehicleFormScreenState extends ConsumerState<VehicleFormScreen> {
       if (start != null) {
         final f = ref.read(formattersProvider);
         _startingKm = f.distanceValue(start.odometerM).round();
-        _odometer.text = '$_startingKm';
+        _odometer.text = ref.read(formattersProvider).digits('$_startingKm');
       }
     });
   }
