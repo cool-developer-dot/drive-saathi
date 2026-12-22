@@ -86,7 +86,7 @@ enum Seed {
 /// Starts the whole app on a real in-memory database, past onboarding.
 /// [size] is in dp; the default is a 360 × 800 phone. With [savedSettings]
 /// the settings are in the database too, as on a phone, so that a restore
-/// can replace them.
+/// can replace them. [fill] adds data of its own on top of [seed].
 Future<AppDatabase> pumpAppWithData(
   WidgetTester tester,
   AppPreferences preferences, {
@@ -97,6 +97,7 @@ Future<AppDatabase> pumpAppWithData(
   List<Override> extra = const [],
   bool savedSettings = false,
   bool onboardingDone = true,
+  Future<void> Function(AppDatabase db)? fill,
 }) async {
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
@@ -129,6 +130,7 @@ Future<AppDatabase> pumpAppWithData(
         await seedSampleLogs(db, currency: preferences.currencyCode ?? 'PKR');
         await seedReminders(db);
     }
+    await fill?.call(db);
   });
 
   final saved = preferences.copyWith(
