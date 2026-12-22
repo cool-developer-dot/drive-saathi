@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/data/repositories/expense_repository.dart';
@@ -139,6 +140,21 @@ void main() {
       expect(await fuel.findById(kept), isNotNull);
       expect(await fuel.findById(dropped), isNull);
       expect(await odometerOf(id), 42300 * _km);
+    });
+
+    test('Undo tells apart deletes within the same millisecond', () async {
+      final id = await addCity();
+      final dropped = await fuel.add(fill(id, 42600));
+      final deletion = await vehicles.delete(id);
+      final justBefore = deletion.at.subtract(const Duration(microseconds: 1));
+      await (db.update(db.fuelLogs)..where((f) => f.id.equals(dropped))).write(
+        FuelLogsCompanion(deletedAt: Value(justBefore)),
+      );
+
+      await vehicles.restore(deletion);
+
+      expect(await vehicles.findById(id), isNotNull);
+      expect(await fuel.findById(dropped), isNull);
     });
 
     test('deleting a vehicle hides its reminders too', () async {

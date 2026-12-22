@@ -43,9 +43,11 @@ extension SoftDeletes on AppDatabase {
     Expression<bool> Function(T t) filter,
     DateTime at,
   ) {
+    // isIn compares the exact stored time. equals would round it to a
+    // millisecond, and bring back a log deleted in the same one.
     return (update(
       table,
-    )..where((t) => filter(t) & t.deletedAt.equals(at))).write(
+    )..where((t) => filter(t) & t.deletedAt.isIn([at]))).write(
       RawValuesInsertable<D>({
         'deleted_at': const Variable<DateTime>(null),
         'updated_at': Variable<DateTime>(nowUtc()),
