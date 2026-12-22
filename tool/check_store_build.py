@@ -6,7 +6,8 @@
         app-prod-release.aab                                          # before Play
 
 With --upload the files must also be signed with a key that is not Android's
-debug key, and hold the real support address and privacy page.
+debug key, hold the real support address and privacy page, and know the
+Firebase project that feedback and crash reports go to.
 """
 import os
 import pathlib
@@ -20,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Texts and names that only developer tools have.
 DEVELOPER_ONLY = [
     b"Component gallery", b"Developer build only", b"Run reminder check",
-    b"Alert time (dev)", b"ComponentGallery",
+    b"Alert time (dev)", b"ComponentGallery", b"Make a test error",
 ]
 problems = []
 
@@ -61,6 +62,16 @@ def smallest_page(library):
 def check_contents(path, upload):
     with zipfile.ZipFile(path) as files:
         libraries = {n: files.read(n) for n in files.namelist() if n.endswith(".so")}
+        # Android's text table: readable as it is in both kinds of file.
+        texts = b"".join(
+            files.read(n) for n in files.namelist()
+            if n.endswith(("resources.arsc", "resources.pb"))
+        )
+    known = b"google_app_id" in texts and b"demo-drivesaathi" not in texts
+    if upload:
+        check(known, f"{path.name}: knows its Firebase project (store/firebase.md)")
+    elif not known:
+        print("note  no real Firebase project: feedback cannot be sent")
     small = [
         name for name, data in libraries.items()
         if re.search("arm64-v8a|x86_64", name) and smallest_page(data) < 16384

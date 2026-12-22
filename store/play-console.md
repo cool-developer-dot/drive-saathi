@@ -105,6 +105,11 @@ None of it is "processed ephemerally": it is stored. Everything else is **No**:
 location, contacts, photos, files, money details, health, web history.
 Vehicles, plates, costs and notes never leave the phone.
 
+Proof: `test/data/crash`, `test/data/feedback` and `test/platform` check what
+is sent; `firebase/rules.test.js` checks what the server accepts. The app does
+not report every start (`firebase_sessions_enabled` is off) and has no
+Analytics.
+
 The form describes all versions people can get at that time. If build 1 and
 build 2 are both being given out, use the build 2 answers.
 
@@ -148,7 +153,9 @@ what was changed: the form asks for it. New builds during the 14 days are fine.
 1. Raise the number after `+` in `pubspec.yaml` **and** in
    `lib/app/app_version.dart` (a test checks that they match). Play refuses a
    number it has seen before.
-2. `flutter build appbundle --release --flavor prod -t lib/main_prod.dart`
+2. Both `google-services.json` files must be in place (`store/firebase.md`).
+   Then build. The first part lets Crashlytics show real code names:
+   `ORG_GRADLE_PROJECT_sendCodeNames=true flutter build appbundle --release --flavor prod -t lib/main_prod.dart`
 3. `python3 tool/check_store_build.py --upload build/app/outputs/bundle/prodRelease/app-prod-release.aab`
 4. Compare the Data safety answers above with the app.
 

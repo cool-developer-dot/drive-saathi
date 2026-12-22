@@ -3,6 +3,8 @@
 # Changing this list also means checking the Data safety answers.
 android.permission.POST_NOTIFICATIONS       Show reminder alerts (Android 13 and later ask the driver)
 android.permission.RECEIVE_BOOT_COMPLETED   Plan the alerts again after the phone restarts
+android.permission.INTERNET                 Send feedback and crash reports, nothing else (since build 2)
+android.permission.ACCESS_NETWORK_STATE     Firebase notices when a connection is there (since build 2)
 android.permission.VIBRATE                  Alerts may vibrate (added by flutter_local_notifications)
 android.permission.WAKE_LOCK                Finish the daily reminder check before the phone sleeps (added by WorkManager)
 com.drivesaathi.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION   Keeps other apps away from the app's own messages (added by AndroidX; not shown to anyone)

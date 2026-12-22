@@ -45,12 +45,16 @@ Without the key the build stops and says why. CI builds an unsigned one with
 | `store/listing/make_pictures.py` | store screenshots and banners |
 | `store/privacy/make_policy.py` | the privacy policy page |
 
+Feedback and crash reports go to Firebase. The app builds and works without
+it; [store/firebase.md](store/firebase.md) says how to connect it.
+
 ## Tests
 
 ```bash
 flutter test --exclude-tags golden   # unit and widget tests, any OS
 flutter test --tags golden           # screenshots of 3 screens in en / ur / ar
 flutter test --tags golden --update-goldens   # after an intended UI change
+(cd firebase && npm ci && npm test)            # what the feedback server accepts
 ```
 
 Goldens are compared on macOS in CI because font rendering differs by OS.
