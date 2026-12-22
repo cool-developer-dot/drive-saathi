@@ -42,4 +42,19 @@ void main() {
     expect(activity, contains('android:scheme="content"'));
     expect(activity, isNot(contains('android:scheme="file"')));
   });
+
+  test('what the daily check does not need stays out of the app', () {
+    for (final name in [
+      'android.permission.FOREGROUND_SERVICE',
+      'android.permission.FOREGROUND_SERVICE_SHORT_SERVICE',
+      'android.permission.ACCESS_NETWORK_STATE',
+      'androidx.work.impl.foreground.SystemForegroundService',
+    ]) {
+      expect(
+        manifest,
+        matches(RegExp('android:name="$name"\\s+tools:node="remove"')),
+        reason: name,
+      );
+    }
+  });
 }
