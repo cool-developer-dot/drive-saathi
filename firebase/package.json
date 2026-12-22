@@ -1,0 +1,15 @@
+{
+  "name": "drivesaathi-rules-test",
+  "private": true,
+  "description": "Tests of the Firestore rules. Nothing here is part of the app.",
+  "type": "module",
+  "scripts": {
+    "test": "FIREBASE_EMULATORS_PATH=.cache firebase emulators:exec --project demo-drivesaathi --only firestore \"node --test rules.test.js\"",
+    "serve": "FIREBASE_EMULATORS_PATH=.cache firebase emulators:start --project demo-drivesaathi --only firestore"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "15.40.0"
+  }
+}

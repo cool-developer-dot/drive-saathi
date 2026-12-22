@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Drivers can leave a message and do nothing else. Nobody can read, change or
+// delete one through the app or from outside: only the owner of the project
+// can, in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /feedback/{id} {
+      allow create: if id.matches('^[0-9a-f-]{36}$') && isMessage(request.resource.data);
+    }
+
+    // The same fields as FeedbackEntry.toFields() in the app, and the time.
+    function isMessage(data) {
+      return data.keys().hasOnly(['type', 'message', 'contact', 'appVersion', 'language', 'sentAt'])
+        && data.keys().hasAll(['type', 'message', 'appVersion', 'language', 'sentAt'])
+        && data.type in ['idea', 'problem', 'partner']
+        && isText(data.message, 1000)
+        && (!('contact' in data) || isText(data.contact, 100))
+        && isText(data.appVersion, 20)
+        && data.language in ['en', 'ur', 'ar']
+        // The server's own clock, so a time cannot be made up.
+        && data.sentAt == request.time;
+    }
+
+    function isText(value, longest) {
+      return value is string && value.size() > 0 && value.size() <= longest;
+    }
+  }
+}

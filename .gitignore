@@ -49,3 +49,11 @@ app.*.map.json
 
 # Golden test diff images written on failure
 **/failures/
+
+# Which Firebase project the app talks to: see store/firebase.md
+google-services.json
+
+# Firebase's test server and its tools
+/firebase/node_modules/
+/firebase/.cache/
+*-debug.log
