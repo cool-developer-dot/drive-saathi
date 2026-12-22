@@ -22,6 +22,29 @@ Release build for test phones:
 flutter build apk --release --flavor dev -t lib/main_dev.dart
 ```
 
+## Store app
+
+`prod` is the store app (`com.drivesaathi.app`). It has no developer tools and
+can only be signed with the upload key, which is never in git.
+
+```bash
+bash tool/create_upload_key.sh   # once; you type the password yourself
+flutter build appbundle --release --flavor prod -t lib/main_prod.dart
+python3 tool/check_store_build.py --upload build/app/outputs/bundle/prodRelease/app-prod-release.aab
+```
+
+Without the key the build stops and says why. CI builds an unsigned one with
+`ORG_GRADLE_PROJECT_unsignedStoreBuild=true`, which Play refuses.
+
+`store/` holds everything for Google Play. Start with
+[store/play-console.md](store/play-console.md).
+
+| File | Makes |
+| --- | --- |
+| `store/icon/make_icons.py` | app icons and the store icon |
+| `store/listing/make_pictures.py` | store screenshots and banners |
+| `store/privacy/make_policy.py` | the privacy policy page |
+
 ## Tests
 
 ```bash
