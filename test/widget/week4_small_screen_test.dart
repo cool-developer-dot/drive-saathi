@@ -4,6 +4,7 @@ import 'package:drive_saathi/app/flavor.dart';
 import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/data/backup/backup_format.dart';
+import 'package:drive_saathi/data/feedback/feedback_sender.dart';
 import 'package:drive_saathi/features/backup/backup_problem.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:drive_saathi/platform/backup_platform.dart';
@@ -23,9 +24,11 @@ void main() {
 
   late Directory root;
   late FakeBackupPlatform phone;
+  late TestFeedbackSender sender;
   setUp(() {
     root = Directory.systemTemp.createTempSync('week4_small_test');
     phone = FakeBackupPlatform(root);
+    sender = TestFeedbackSender();
   });
   tearDown(() => root.deleteSync(recursive: true));
 
@@ -64,6 +67,7 @@ void main() {
         extra: [
           backupPlatformProvider.overrideWithValue(phone),
           appFlavorProvider.overrideWithValue(AppFlavor.dev),
+          feedbackSenderProvider.overrideWithValue(sender),
         ],
       );
 
@@ -146,12 +150,20 @@ void main() {
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextField).first, 'م' * 900);
         await reach(tester, find.text(l.actionSend));
+        // The longest message there is, over the keyboard.
+        sender.failNext = FeedbackFailure.tooSlow;
+        await tester.tap(find.text(l.actionSend));
+        await tester.pumpAndSettle();
+        expect(find.text(l.feedbackTooSlow), findsOneWidget);
       });
 
       testWidgets('settings, $name', (tester) async {
         await pump(tester);
         await pushRoute(tester, AppRoutes.settings);
         await reach(tester, find.text(l.feedbackTitle));
+        await reach(tester, find.text(l.settingsCrashReports));
+        await reach(tester, find.text(l.settingsCrashReportsBody));
+        await reach(tester, find.text(l.aboutTitle));
       });
     }
   }

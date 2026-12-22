@@ -359,6 +359,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'شیشے جیسی سطح کے بجائے ٹھوس سطحیں استعمال کریں۔';
 
   @override
+  String get settingsCrashReports => 'خرابی کی رپورٹ بھیجیں';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'ہمیں بتاتی ہے کہ ایپ کہاں رکی۔ گاڑیاں، نمبر پلیٹ، رقم یا نوٹ کبھی نہیں بھیجے جاتے۔';
+
+  @override
   String get settingsRegion => 'علاقہ اور اکائیاں';
 
   @override
@@ -836,6 +843,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get devAlertTime => 'الرٹ کا وقت (ڈیولپر)';
 
   @override
+  String get devTestError => 'آزمائشی خرابی بنائیں';
+
+  @override
   String get periodLast6Months => '6 ماہ';
 
   @override
@@ -1111,7 +1121,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get feedbackWhatIsSent =>
-      'صرف وہی بھیجا جاتا ہے جو آپ یہاں لکھتے ہیں، ساتھ میں ایپ کا ورژن اور زبان۔ آپ کی گاڑیاں اور اندراجات کبھی نہیں بھیجے جاتے۔';
+      'صرف وہی بھیجا جاتا ہے جو آپ یہاں لکھتے ہیں، ساتھ میں ایپ کا ورژن، زبان اور وقت۔ آپ کی گاڑیاں اور اندراجات کبھی نہیں بھیجے جاتے۔';
 
   @override
   String get feedbackTestNote =>
@@ -1129,6 +1139,18 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get feedbackNoInternet =>
+      'رابطہ نہیں ہو سکا، اس لیے پیغام نہیں بھیجا گیا۔ آپ کا پیغام یہیں موجود ہے۔';
+
+  @override
+  String get feedbackTooSlow =>
+      'اس میں بہت دیر لگ رہی تھی، اس لیے روک دیا گیا۔ آپ کا پیغام یہیں موجود ہے۔ دوبارہ بھیج سکتے ہیں، یہ دو بار نہیں پہنچے گا۔';
+
+  @override
+  String get feedbackMaybeSent =>
+      'ہو سکتا ہے یہ پیغام ہمیں پہلے ہی مل چکا ہو۔ ہم تصدیق نہیں کر سکے، اس لیے یہ یہیں موجود ہے۔';
 
   @override
   String get countryPk => 'پاکستان';
@@ -1205,7 +1227,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'آپ کا ریکارڈ آپ کے فون میں رہتا ہے۔ ایپ ہمیں کچھ نہیں بھیجتی۔';
+      'آپ کا ریکارڈ آپ کے فون میں رہتا ہے۔ ایپ ہمیں صرف آپ کی لکھی ہوئی رائے بھیجتی ہے، اور خرابی کی رپورٹ اگر وہ آن ہو۔';
 
   @override
   String get aboutPolicy => 'رازداری کی پالیسی';

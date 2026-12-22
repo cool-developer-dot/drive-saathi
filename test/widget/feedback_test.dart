@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:drive_saathi/app/app_version.dart';
 import 'package:drive_saathi/app/flavor.dart';
 import 'package:drive_saathi/app/providers.dart';
@@ -98,39 +96,86 @@ void main() {
         expect(sender.sent.single.contact, hasLength(100));
       });
 
-      testWidgets('a failure keeps the text', (tester) async {
-        await pump(tester, v);
-        await pushRoute(tester, AppRoutes.feedback);
-        await tester.enterText(find.byType(TextField).first, 'Keep me');
-        sender.failNext = true;
-        await tester.tap(find.text(l.actionSend));
-        await tester.pumpAndSettle();
-        expect(find.text(l.feedbackFailed), findsOneWidget);
-        expect(find.text('Keep me'), findsOneWidget);
-        await tester.tap(find.text(l.actionSend));
-        await tester.pumpAndSettle();
-        expect(sender.sent.single.message, 'Keep me');
-      });
+      for (final (why, message) in [
+        (FeedbackFailure.refused, l.feedbackFailed),
+        (FeedbackFailure.noInternet, l.feedbackNoInternet),
+        (FeedbackFailure.tooSlow, l.feedbackTooSlow),
+        (FeedbackFailure.maybeSent, l.feedbackMaybeSent),
+      ]) {
+        testWidgets('not sent (${why.name}): says so and keeps the text', (
+          tester,
+        ) async {
+          await pump(tester, v);
+          await pushRoute(tester, AppRoutes.feedback);
+          await tester.enterText(find.byType(TextField).first, 'Keep me');
+          await tester.enterText(find.byType(TextField).last, '0300');
+          sender.failNext = why;
+          await tester.tap(find.text(l.actionSend));
+          await tester.pumpAndSettle();
+          expect(find.text(message), findsOneWidget);
+          expect(find.text(l.feedbackSent), findsNothing);
+          expect(find.byType(FeedbackScreen), findsOneWidget);
+          expect(find.text('Keep me'), findsOneWidget);
+          expect(find.text('0300'), findsOneWidget);
+          // It waits for the driver: nothing is sent later by itself.
+          await tester.pump(const Duration(minutes: 5));
+          expect(sender.sent, isEmpty);
+          await tester.tap(find.text(l.actionSend));
+          await tester.pumpAndSettle();
+          expect(sender.sent.single.message, 'Keep me');
+        });
+      }
     });
   }
 
-  testWidgets('the store app has no feedback form', (tester) async {
+  testWidgets('in the store app nothing calls the form a test', (tester) async {
+    sender = TestFeedbackSender(isTest: false);
     await pump(tester, goldenVariants[0], flavor: AppFlavor.prod);
     final l = lookupAppLocalizations(const Locale('en'));
     await pushRoute(tester, AppRoutes.settings);
-    expect(find.text(l.feedbackTitle), findsNothing);
-    await goRoute(tester, AppRoutes.feedback);
-    expect(find.byType(FeedbackScreen), findsNothing);
+    await tester.scrollUntilVisible(find.text(l.feedbackTitle), 200);
+    await tester.ensureVisible(find.text(l.feedbackTitle));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.feedbackTitle));
+    await tester.pumpAndSettle();
+    expect(find.byType(FeedbackScreen), findsOneWidget);
+    expect(find.text(l.feedbackTestNote), findsNothing);
   });
 
-  test('nothing in the app can reach the network', () {
-    final source = [
-      for (final file in Directory('lib').listSync(recursive: true))
-        if (file is File && file.path.endsWith('.dart'))
-          file.readAsStringSync(),
-    ].join();
-    for (final word in ['HttpClient', 'package:http', 'Socket', 'firebase']) {
-      expect(source, isNot(contains(word)));
+  testWidgets('the same text keeps its number, a changed one gets a new one', (
+    tester,
+  ) async {
+    final tried = <FeedbackEntry>[];
+    await pumpAppWithData(
+      tester,
+      goldenVariants[0].preferences,
+      size: const Size(360, 1100),
+      extra: [feedbackSenderProvider.overrideWithValue(_NeverSends(tried))],
+    );
+    final l = lookupAppLocalizations(const Locale('en'));
+    await pushRoute(tester, AppRoutes.feedback);
+    for (final text in ['Hello', 'Hello', 'Hello!']) {
+      await tester.enterText(find.byType(TextField).first, text);
+      await tester.tap(find.text(l.actionSend));
+      await tester.pumpAndSettle();
     }
+    expect(tried[0].id, matches(RegExp(r'^[0-9a-f-]{36}$')));
+    expect(tried[1].id, tried[0].id);
+    expect(tried[2].id, isNot(tried[0].id));
   });
+}
+
+class _NeverSends implements FeedbackSender {
+  _NeverSends(this.tried);
+
+  final List<FeedbackEntry> tried;
+
+  @override
+  bool get isTest => false;
+
+  @override
+  Future<void> send(FeedbackEntry entry) async {
+    tried.add(entry);
+    throw const FeedbackNotSent(FeedbackFailure.tooSlow);
+  }
 }

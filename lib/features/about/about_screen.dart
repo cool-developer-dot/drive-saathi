@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_links.dart';
-import '../../app/app_version.dart';
 import '../../app/providers.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
@@ -38,7 +37,7 @@ class AboutScreen extends ConsumerWidget {
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
     // Digits as in the store and in support emails, in every language.
-    final version = l.aboutVersion(f.ltr(shownVersion));
+    final version = l.aboutVersion(f.ltr(ref.watch(shownVersionProvider)));
 
     return Scaffold(
       appBar: AppBar(title: Text(l.aboutTitle)),

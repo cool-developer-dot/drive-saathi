@@ -8,5 +8,5 @@ enum AppFlavor {
 
 /// False in the store app. Flutter sets this name from `--flavor`, so it is
 /// known while compiling: code behind it is left out of the store app's file,
-/// not only hidden. `tool/check_store_build.sh` looks for leftovers.
+/// not only hidden. `tool/check_store_build.py` looks for leftovers.
 const includesDevTools = String.fromEnvironment('FLUTTER_APP_FLAVOR') != 'prod';

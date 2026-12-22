@@ -361,6 +361,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'استخدم أسطحًا صلبة بدل الزجاج المصنفر.';
 
   @override
+  String get settingsCrashReports => 'إرسال تقارير الأعطال';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'تبيّن لنا أين تعطّل التطبيق. لا تتضمن أبدًا مركباتك أو لوحاتها أو المبالغ أو الملاحظات.';
+
+  @override
   String get settingsRegion => 'المنطقة والوحدات';
 
   @override
@@ -855,6 +862,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get devAlertTime => 'وقت التنبيه (للمطوّرين)';
 
   @override
+  String get devTestError => 'إحداث خطأ تجريبي';
+
+  @override
   String get periodLast6Months => '6 أشهر';
 
   @override
@@ -1137,7 +1147,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get feedbackWhatIsSent =>
-      'لا يُرسل إلا ما تكتبه هنا، مع إصدار التطبيق ولغته. لا تُرسل مركباتك وسجلاتك أبدًا.';
+      'لا يُرسل إلا ما تكتبه هنا، مع إصدار التطبيق ولغته والوقت. لا تُرسل مركباتك وسجلاتك أبدًا.';
 
   @override
   String get feedbackTestNote =>
@@ -1155,6 +1165,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'لم تُرسل. رسالتك ما زالت هنا، يُرجى المحاولة من جديد.';
+
+  @override
+  String get feedbackNoInternet =>
+      'تعذّر الاتصال، لذلك لم تُرسل. رسالتك ما زالت هنا.';
+
+  @override
+  String get feedbackTooSlow =>
+      'استغرق الإرسال وقتًا طويلًا فأُوقف. رسالتك ما زالت هنا. يمكنك إرسالها من جديد، ولن تصل مرتين.';
+
+  @override
+  String get feedbackMaybeSent =>
+      'ربما وصلتنا هذه الرسالة من قبل. لم نتمكن من التأكد، لذلك ما زالت هنا.';
 
   @override
   String get countryPk => 'باكستان';
@@ -1231,7 +1253,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'تبقى سجلاتك على هاتفك. لا يرسل التطبيق إلينا أي شيء.';
+      'تبقى سجلاتك على هاتفك. لا يرسل التطبيق إلينا إلا الملاحظات التي تكتبها، وتقارير الأعطال إذا كانت مفعّلة.';
 
   @override
   String get aboutPolicy => 'سياسة الخصوصية';

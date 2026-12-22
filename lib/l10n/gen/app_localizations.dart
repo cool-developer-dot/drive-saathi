@@ -748,6 +748,18 @@ abstract class AppLocalizations {
   /// **'Use solid surfaces instead of frosted glass.'**
   String get settingsReduceTransparencyBody;
 
+  /// No description provided for @settingsCrashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
+
+  /// No description provided for @settingsCrashReportsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows us where the app failed. Never your vehicles, plates, amounts or notes.'**
+  String get settingsCrashReportsBody;
+
   /// No description provided for @settingsRegion.
   ///
   /// In en, this message translates to:
@@ -1558,6 +1570,12 @@ abstract class AppLocalizations {
   /// **'Alert time (dev)'**
   String get devAlertTime;
 
+  /// No description provided for @devTestError.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a test error'**
+  String get devTestError;
+
   /// No description provided for @periodLast6Months.
   ///
   /// In en, this message translates to:
@@ -2011,7 +2029,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackWhatIsSent.
   ///
   /// In en, this message translates to:
-  /// **'Only what you write here is sent, with the app version and language. Your vehicles and logs are never sent.'**
+  /// **'Only what you write here is sent, with the app version, the language and the time. Your vehicles and logs are never sent.'**
   String get feedbackWhatIsSent;
 
   /// No description provided for @feedbackTestNote.
@@ -2043,6 +2061,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It was not sent. Your message is still here, please try again.'**
   String get feedbackFailed;
+
+  /// No description provided for @feedbackNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'There was no connection, so it was not sent. Your message is still here.'**
+  String get feedbackNoInternet;
+
+  /// No description provided for @feedbackTooSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'This took too long, so it was stopped. Your message is still here. You can send it again; it will not arrive twice.'**
+  String get feedbackTooSlow;
+
+  /// No description provided for @feedbackMaybeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'This message may have reached us already. We could not check, so it is still here.'**
+  String get feedbackMaybeSent;
 
   /// No description provided for @countryPk.
   ///
@@ -2185,7 +2221,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Your records stay on your phone. The app sends nothing to us.'**
+  /// **'Your records stay on your phone. The app sends us only the feedback you write, and crash reports if they are on.'**
   String get aboutPrivacy;
 
   /// No description provided for @aboutPolicy.

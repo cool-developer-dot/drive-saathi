@@ -24,6 +24,24 @@ val uploadKey =
 val unsignedStoreBuild =
     providers.gradleProperty("unsignedStoreBuild").orNull == "true"
 
+// Firebase --------------------------------------------------------------------
+//
+// Each app has its own Firebase project file, which is not in git:
+//   src/dev/google-services.json and src/prod/google-services.json
+// Without them the app builds and works, but cannot send feedback or crash
+// reports. tool/check_store_build.py --upload refuses such a store app.
+if (listOf("dev", "prod").all { file("src/$it/google-services.json").exists() }) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+    // A build sends nothing by itself. For a build that goes to Play, set
+    // ORG_GRADLE_PROJECT_sendCodeNames=true: Crashlytics then gets the list
+    // of shortened code names, and can show the real ones in crash reports.
+    val sendCodeNames = providers.gradleProperty("sendCodeNames").isPresent
+    tasks.matching { it.name.startsWith("uploadCrashlyticsMappingFile") }.configureEach {
+        enabled = sendCodeNames
+    }
+}
+
 android {
     namespace = "com.drivesaathi.app"
     // flutter_local_notifications 23 needs API 37 to compile against.
@@ -102,6 +120,9 @@ flutter {
 }
 
 dependencies {
+    // The same versions as the Flutter plugins use.
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-common")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 

@@ -3,11 +3,11 @@ library;
 
 import 'dart:io';
 
-import 'package:drive_saathi/app/flavor.dart';
 import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/core/widgets/option_sheet.dart';
 import 'package:drive_saathi/data/backup/backup_format.dart';
+import 'package:drive_saathi/data/feedback/feedback_sender.dart';
 import 'package:drive_saathi/features/history/history_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:drive_saathi/platform/backup_platform.dart';
@@ -53,7 +53,10 @@ void main() {
       onboardingDone: onboardingDone,
       extra: [
         backupPlatformProvider.overrideWithValue(phone),
-        appFlavorProvider.overrideWithValue(AppFlavor.dev),
+        // The form as the store app shows it.
+        feedbackSenderProvider.overrideWithValue(
+          TestFeedbackSender(isTest: false),
+        ),
       ],
     );
 
@@ -120,7 +123,7 @@ void main() {
     });
 
     testWidgets('settings, ${v.name}', (tester) async {
-      await pump(tester, size: const Size(360, 1040));
+      await pump(tester, size: const Size(360, 1300));
       await pushRoute(tester, AppRoutes.settings);
       await _matchGolden('settings_${v.name}');
     });

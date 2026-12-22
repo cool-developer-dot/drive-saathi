@@ -171,11 +171,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.about,
         builder: (context, state) => const AboutScreen(),
       ),
-      if (includesDevTools)
-        GoRoute(
-          path: AppRoutes.feedback,
-          builder: (context, state) => const FeedbackScreen(),
-        ),
+      GoRoute(
+        path: AppRoutes.feedback,
+        builder: (context, state) => const FeedbackScreen(),
+      ),
       if (includesDevTools)
         GoRoute(
           path: AppRoutes.gallery,

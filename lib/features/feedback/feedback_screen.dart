@@ -9,6 +9,8 @@ import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/pill_button.dart';
 import '../../core/widgets/undo_snack_bar.dart';
+import '../../data/db/tables.dart' show rowIdGenerator;
+import '../../data/feedback/feedback_sender.dart';
 import '../../domain/feedback.dart';
 import '../../l10n/gen/app_localizations.dart';
 
@@ -20,7 +22,7 @@ extension FeedbackLabels on AppLocalizations {
   };
 }
 
-/// Dev builds only for now: an idea, a problem or partner interest.
+/// An idea, a problem or partner interest, sent only by pressing Send.
 class FeedbackScreen extends ConsumerStatefulWidget {
   const FeedbackScreen({super.key});
 
@@ -34,6 +36,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final _contact = TextEditingController();
   bool _showError = false;
   bool _sending = false;
+
+  /// The last message that was tried, to send the same one again.
+  FeedbackEntry? _tried;
 
   @override
   void initState() {
@@ -51,6 +56,21 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
 
   bool get _isEmpty => _message.text.trim().isEmpty;
 
+  FeedbackEntry _entry() {
+    final entry = FeedbackEntry(
+      id: rowIdGenerator.v4(),
+      type: _type,
+      message: _message.text,
+      contact: _contact.text,
+      appVersion: appVersion,
+      language: ref.read(effectiveLanguageProvider),
+    );
+    final tried = _tried;
+    // Unchanged text keeps its number, so it cannot arrive twice.
+    if (tried != null && tried.saysTheSameAs(entry)) return tried;
+    return _tried = entry;
+  }
+
   Future<void> _send() async {
     if (_sending) return;
     if (_isEmpty) {
@@ -61,21 +81,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await ref
-          .read(feedbackSenderProvider)
-          .send(
-            FeedbackEntry(
-              type: _type,
-              message: _message.text,
-              contact: _contact.text,
-              appVersion: appVersion,
-              language: ref.read(effectiveLanguageProvider),
-            ),
-          );
+      await ref.read(feedbackSenderProvider).send(_entry());
       showMessage(messenger, l.feedbackSent);
       if (mounted) context.pop();
-    } on Object {
-      showMessage(messenger, l.feedbackFailed);
+    } on FeedbackNotSent catch (error) {
+      showMessage(messenger, switch (error.why) {
+        FeedbackFailure.noInternet => l.feedbackNoInternet,
+        FeedbackFailure.tooSlow => l.feedbackTooSlow,
+        FeedbackFailure.refused => l.feedbackFailed,
+        FeedbackFailure.maybeSent => l.feedbackMaybeSent,
+      });
     } finally {
       if (mounted) setState(() => _sending = false);
     }

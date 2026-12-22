@@ -14,6 +14,7 @@ const sameInEveryLanguage = {
 const filesWithoutUserText = {
   'lib/features/gallery/component_gallery_screen.dart':
       'Component gallery, dev builds only',
+  'lib/domain/clean_error.dart': 'Crash reports, read only by us',
 };
 
 /// Text allowed in code: the exact text to the reason.

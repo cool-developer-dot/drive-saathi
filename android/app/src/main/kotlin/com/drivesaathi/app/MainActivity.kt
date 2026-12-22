@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.telephony.TelephonyManager
+import com.google.firebase.FirebaseOptions
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -19,9 +20,11 @@ import java.util.TimeZone
  * - regionHints: SIM and network country, IANA time zone and locale, used to
  *   pre-select currency and units during onboarding. No permission needed.
  * - capabilities: total RAM, battery saver and the low-RAM flag, used to
- *   decide whether frosted glass is affordable.
+ *   decide whether frosted glass is affordable; and whether this build knows
+ *   a Firebase project.
  * - openLink: hands a web page or an email address to another app; false when
- *   the phone has none. The app itself stays offline.
+ *   the phone has none.
+ * - cleanCrashes, deleteCrashReports: see [CrashCleaner].
  *
  * Backup files are handled by [BackupFiles].
  */
@@ -56,6 +59,14 @@ class MainActivity : FlutterActivity() {
                     "regionHints" -> result.success(regionHints())
                     "capabilities" -> result.success(capabilities())
                     "openLink" -> result.success(openLink(call.arguments as String))
+                    "cleanCrashes" -> {
+                        CrashCleaner.install()
+                        result.success(null)
+                    }
+                    "deleteCrashReports" -> {
+                        CrashCleaner.deleteReports(filesDir)
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -125,6 +136,7 @@ class MainActivity : FlutterActivity() {
             "totalRamBytes" to memory.totalMem,
             "powerSaveMode" to (power?.isPowerSaveMode ?: false),
             "lowRamDevice" to activityManager.isLowRamDevice,
+            "hasFirebase" to (FirebaseOptions.fromResource(this) != null),
         )
     }
 

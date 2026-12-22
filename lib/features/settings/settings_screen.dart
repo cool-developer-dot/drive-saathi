@@ -157,6 +157,35 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: DsSpacing.md),
           DsCard(
             padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                // Without this, screen readers see the whole card as this row.
+                MergeSemantics(
+                  child: ListTile(
+                    leading: const Icon(Icons.feedback_rounded),
+                    title: Text(l.feedbackTitle),
+                    subtitle: Text(l.feedbackBody),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(AppRoutes.feedback),
+                  ),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.bug_report_rounded),
+                  // Off until the stored choice is known.
+                  value: ref.watch(crashReportsOnProvider).value ?? false,
+                  onChanged: ref.read(crashReportsOnProvider.notifier).change,
+                  title: Text(l.settingsCrashReports),
+                  subtitle: Text(l.settingsCrashReportsBody),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(DsRadii.card),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: DsSpacing.md),
+          DsCard(
+            padding: EdgeInsets.zero,
             child: ListTile(
               leading: const Icon(Icons.info_rounded),
               title: Text(l.aboutTitle),
@@ -178,11 +207,16 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () => context.push(AppRoutes.gallery),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.feedback_rounded),
-                    title: Text(l.feedbackTitle),
+                    leading: const Icon(Icons.running_with_errors_rounded),
+                    title: Text(l.devTestError),
                     subtitle: Text(l.settingsGalleryBody),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push(AppRoutes.feedback),
+                    // A real database error that repeats a number plate, to
+                    // see on a phone that the report leaves it out.
+                    onTap: () => ref
+                        .read(appDatabaseProvider)
+                        .customStatement(
+                          "INSERT INTO vehicles (id) VALUES ('LEA-1234')",
+                        ),
                   ),
                   const _DevAlertTools(),
                 ],

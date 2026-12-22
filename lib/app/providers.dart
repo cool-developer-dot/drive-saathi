@@ -7,6 +7,7 @@ import '../background/reminder_check.dart';
 import '../core/format/app_formatters.dart';
 import '../data/alerts/alert_service.dart';
 import '../data/backup/backup_service.dart';
+import '../data/crash/crash_reports.dart';
 import '../data/db/app_database.dart';
 import '../data/feedback/feedback_sender.dart';
 import '../data/repositories/expense_repository.dart';
@@ -32,9 +33,14 @@ import '../domain/reminders.dart';
 import '../platform/alerts_platform.dart';
 import '../platform/backup_platform.dart';
 import '../platform/device_channel.dart';
+import 'app_version.dart';
 import 'flavor.dart';
 
 const supportedLanguageCodes = ['en', 'ur', 'ar'];
+
+/// The version as people see it. Fixed in screenshot tests, so that a new
+/// build number does not change them.
+final shownVersionProvider = Provider<String>((ref) => shownVersion);
 
 final appFlavorProvider = Provider<AppFlavor>((ref) => AppFlavor.prod);
 
@@ -388,7 +394,32 @@ final backupStatusProvider = FutureProvider<BackupStatus>((ref) async {
 
 // Feedback -------------------------------------------------------------------
 
-/// Nothing is sent yet: the form is in dev builds only, with this sender.
+/// Start-up swaps in the real one; tests keep this in-memory one.
 final feedbackSenderProvider = Provider<FeedbackSender>(
   (ref) => TestFeedbackSender(),
 );
+
+// Crash reports --------------------------------------------------------------
+
+/// Start-up swaps in the real one, which already listens for errors.
+final crashReportsProvider = Provider<CrashReports>(
+  (ref) => CrashReports(
+    platform: const NoCrashPlatform(),
+    settings: ref.watch(settingsStoreProvider),
+  ),
+);
+
+/// The switch in Settings.
+final crashReportsOnProvider = AsyncNotifierProvider<CrashReportsOn, bool>(
+  CrashReportsOn.new,
+);
+
+class CrashReportsOn extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => ref.watch(crashReportsProvider).isOn();
+
+  Future<void> change(bool value) async {
+    state = AsyncData(value);
+    await ref.read(crashReportsProvider).setOn(value);
+  }
+}

@@ -360,6 +360,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use solid surfaces instead of frosted glass.';
 
   @override
+  String get settingsCrashReports => 'Send crash reports';
+
+  @override
+  String get settingsCrashReportsBody =>
+      'Shows us where the app failed. Never your vehicles, plates, amounts or notes.';
+
+  @override
   String get settingsRegion => 'Region and units';
 
   @override
@@ -839,6 +846,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devAlertTime => 'Alert time (dev)';
 
   @override
+  String get devTestError => 'Make a test error';
+
+  @override
   String get periodLast6Months => '6 months';
 
   @override
@@ -1114,7 +1124,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackWhatIsSent =>
-      'Only what you write here is sent, with the app version and language. Your vehicles and logs are never sent.';
+      'Only what you write here is sent, with the app version, the language and the time. Your vehicles and logs are never sent.';
 
   @override
   String get feedbackTestNote =>
@@ -1132,6 +1142,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'It was not sent. Your message is still here, please try again.';
+
+  @override
+  String get feedbackNoInternet =>
+      'There was no connection, so it was not sent. Your message is still here.';
+
+  @override
+  String get feedbackTooSlow =>
+      'This took too long, so it was stopped. Your message is still here. You can send it again; it will not arrive twice.';
+
+  @override
+  String get feedbackMaybeSent =>
+      'This message may have reached us already. We could not check, so it is still here.';
 
   @override
   String get countryPk => 'Pakistan';
@@ -1208,7 +1230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Your records stay on your phone. The app sends nothing to us.';
+      'Your records stay on your phone. The app sends us only the feedback you write, and crash reports if they are on.';
 
   @override
   String get aboutPolicy => 'Privacy policy';

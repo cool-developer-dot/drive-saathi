@@ -4,12 +4,14 @@ import 'package:flutter/services.dart';
 
 import '../domain/country/country_detector.dart';
 
-/// Phone facts that decide whether frosted glass is affordable.
+/// Phone facts that decide whether frosted glass is affordable, and whether
+/// this build knows a Firebase project.
 class DeviceCapabilities {
   const DeviceCapabilities({
     required this.totalRamBytes,
     required this.powerSaveMode,
     required this.lowRamDevice,
+    this.hasFirebase = false,
   });
 
   /// Assumes a capable phone when the platform cannot tell us.
@@ -22,6 +24,7 @@ class DeviceCapabilities {
   final int totalRamBytes;
   final bool powerSaveMode;
   final bool lowRamDevice;
+  final bool hasFirebase;
 
   /// Phones sold as "3 GB" report about 2.8 GB; "4 GB" phones report 3.6 GB+.
   static const int _lowRamThresholdBytes = 3584 * 1024 * 1024;
@@ -71,6 +74,14 @@ class DeviceChannel {
     }
   }
 
+  /// From now on a crash on Android's side is reported without its wording.
+  /// Throws if that cannot be done, so that reports then stay off.
+  Future<void> cleanCrashes() => _channel.invokeMethod<void>('cleanCrashes');
+
+  /// Deletes crash reports that were not sent yet.
+  Future<void> deleteCrashReports() =>
+      _channel.invokeMethod<void>('deleteCrashReports');
+
   static RegionHints _localeOnly(Locale locale) => RegionHints(
     localeCountry: locale.countryCode,
     localeLanguage: locale.languageCode,
@@ -86,6 +97,7 @@ class DeviceChannel {
         totalRamBytes: (map['totalRamBytes'] as num?)?.toInt() ?? 0,
         powerSaveMode: map['powerSaveMode'] as bool? ?? false,
         lowRamDevice: map['lowRamDevice'] as bool? ?? false,
+        hasFirebase: map['hasFirebase'] as bool? ?? false,
       );
     } on MissingPluginException {
       return DeviceCapabilities.unknown;

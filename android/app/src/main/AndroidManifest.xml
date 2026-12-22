@@ -5,17 +5,21 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Plans alerts again after a restart or an app update. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- Left out on purpose: workmanager brings these along for long jobs and
-         for jobs that wait for a network. The daily reminder check is
-         neither, and the app never goes online. -->
+    <!-- Feedback and crash reports, and nothing else, go online. Firebase
+         uses the second one to notice when a connection is back. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Belongs to reCAPTCHA, which comes with App Check and is not used. -->
+    <uses-permission
+        android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"
+        tools:node="remove"/>
+    <!-- Left out on purpose: workmanager brings these along for long jobs.
+         The daily reminder check is a short one. -->
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE"
         tools:node="remove"/>
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE"
-        tools:node="remove"/>
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"
         tools:node="remove"/>
     <application
         android:label="@string/app_name"
@@ -79,6 +83,19 @@
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             tools:node="remove" />
+        <!-- Firebase never starts by itself, only from firebase_platform.dart,
+             and collects nothing until the driver's choice was read. -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false" />
+        <!-- Crashes are reported, not every start of the app. -->
+        <meta-data
+            android:name="firebase_sessions_enabled"
+            android:value="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
