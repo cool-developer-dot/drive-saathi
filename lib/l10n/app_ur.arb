@@ -323,5 +323,22 @@
   "actionSend": "بھیجیں",
   "feedbackSent": "آپ کی رائے کا شکریہ",
   "feedbackMessageRequired": "پہلے اپنا پیغام لکھیں",
-  "feedbackFailed": "نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔"
+  "feedbackFailed": "نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔",
+  "countryPk": "پاکستان",
+  "countryAe": "متحدہ عرب امارات",
+  "countrySa": "سعودی عرب",
+  "countryQa": "قطر",
+  "countryKw": "کویت",
+  "countryOm": "عمان",
+  "countryBh": "بحرین",
+  "countryGb": "برطانیہ",
+  "countryUs": "امریکہ",
+  "countryCa": "کینیڈا",
+  "countryAu": "آسٹریلیا",
+  "countryDe": "جرمنی",
+  "countryFr": "فرانس",
+  "countryIt": "اٹلی",
+  "countryEs": "اسپین",
+  "countryNl": "نیدرلینڈز",
+  "countryIe": "آئرلینڈ"
 }

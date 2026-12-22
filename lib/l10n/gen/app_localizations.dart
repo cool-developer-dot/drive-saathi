@@ -2043,6 +2043,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It was not sent. Your message is still here, please try again.'**
   String get feedbackFailed;
+
+  /// No description provided for @countryPk.
+  ///
+  /// In en, this message translates to:
+  /// **'Pakistan'**
+  String get countryPk;
+
+  /// No description provided for @countryAe.
+  ///
+  /// In en, this message translates to:
+  /// **'United Arab Emirates'**
+  String get countryAe;
+
+  /// No description provided for @countrySa.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Arabia'**
+  String get countrySa;
+
+  /// No description provided for @countryQa.
+  ///
+  /// In en, this message translates to:
+  /// **'Qatar'**
+  String get countryQa;
+
+  /// No description provided for @countryKw.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuwait'**
+  String get countryKw;
+
+  /// No description provided for @countryOm.
+  ///
+  /// In en, this message translates to:
+  /// **'Oman'**
+  String get countryOm;
+
+  /// No description provided for @countryBh.
+  ///
+  /// In en, this message translates to:
+  /// **'Bahrain'**
+  String get countryBh;
+
+  /// No description provided for @countryGb.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get countryGb;
+
+  /// No description provided for @countryUs.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get countryUs;
+
+  /// No description provided for @countryCa.
+  ///
+  /// In en, this message translates to:
+  /// **'Canada'**
+  String get countryCa;
+
+  /// No description provided for @countryAu.
+  ///
+  /// In en, this message translates to:
+  /// **'Australia'**
+  String get countryAu;
+
+  /// No description provided for @countryDe.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get countryDe;
+
+  /// No description provided for @countryFr.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get countryFr;
+
+  /// No description provided for @countryIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Italy'**
+  String get countryIt;
+
+  /// No description provided for @countryEs.
+  ///
+  /// In en, this message translates to:
+  /// **'Spain'**
+  String get countryEs;
+
+  /// No description provided for @countryNl.
+  ///
+  /// In en, this message translates to:
+  /// **'Netherlands'**
+  String get countryNl;
+
+  /// No description provided for @countryIe.
+  ///
+  /// In en, this message translates to:
+  /// **'Ireland'**
+  String get countryIe;
 }
 
 class _AppLocalizationsDelegate

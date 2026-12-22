@@ -228,7 +228,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'بعد $days يومًا',
+      other: 'بعد $days يوم',
+      many: 'بعد $days يومًا',
       few: 'بعد $days أيام',
       two: 'بعد يومين',
       one: 'غدًا',
@@ -601,7 +602,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'لم يُحتسب $count سجلًا بعملات أخرى',
+      other: 'لم يُحتسب $count سجل بعملات أخرى',
+      many: 'لم يُحتسب $count سجلًا بعملات أخرى',
       few: 'لم تُحتسب $count سجلات بعملات أخرى',
       two: 'لم يُحتسب سجلان بعملة أخرى',
       one: 'لم يُحتسب سجل واحد بعملة أخرى',
@@ -669,7 +671,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'كل $count شهرًا',
+      other: 'كل $count شهر',
+      many: 'كل $count شهرًا',
       few: 'كل $count أشهر',
       two: 'كل شهرين',
       one: 'كل شهر',
@@ -685,7 +688,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'كل $count يومًا',
+      other: 'كل $count يوم',
+      many: 'كل $count يومًا',
       few: 'كل $count أيام',
       two: 'كل يومين',
       one: 'كل يوم',
@@ -804,7 +808,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'موعد $title بعد $days يومًا',
+      other: 'موعد $title بعد $days يوم',
+      many: 'موعد $title بعد $days يومًا',
       few: 'موعد $title بعد $days أيام',
       two: 'موعد $title بعد يومين',
       one: 'موعد $title غدًا',
@@ -836,7 +841,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'اكتمل الفحص: $count تنبيهًا',
+      other: 'اكتمل الفحص: $count تنبيه',
+      many: 'اكتمل الفحص: $count تنبيهًا',
       few: 'اكتمل الفحص: $count تنبيهات',
       two: 'اكتمل الفحص: تنبيهان',
       one: 'اكتمل الفحص: تنبيه واحد',
@@ -988,6 +994,7 @@ class AppLocalizationsAr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count مركبة',
+      many: '$count مركبة',
       few: '$count مركبات',
       two: 'مركبتان',
       one: 'مركبة واحدة',
@@ -1148,4 +1155,55 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'لم تُرسل. رسالتك ما زالت هنا، يُرجى المحاولة من جديد.';
+
+  @override
+  String get countryPk => 'باكستان';
+
+  @override
+  String get countryAe => 'الإمارات العربية المتحدة';
+
+  @override
+  String get countrySa => 'المملكة العربية السعودية';
+
+  @override
+  String get countryQa => 'قطر';
+
+  @override
+  String get countryKw => 'الكويت';
+
+  @override
+  String get countryOm => 'عُمان';
+
+  @override
+  String get countryBh => 'البحرين';
+
+  @override
+  String get countryGb => 'المملكة المتحدة';
+
+  @override
+  String get countryUs => 'الولايات المتحدة';
+
+  @override
+  String get countryCa => 'كندا';
+
+  @override
+  String get countryAu => 'أستراليا';
+
+  @override
+  String get countryDe => 'ألمانيا';
+
+  @override
+  String get countryFr => 'فرنسا';
+
+  @override
+  String get countryIt => 'إيطاليا';
+
+  @override
+  String get countryEs => 'إسبانيا';
+
+  @override
+  String get countryNl => 'هولندا';
+
+  @override
+  String get countryIe => 'أيرلندا';
 }

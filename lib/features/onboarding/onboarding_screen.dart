@@ -231,7 +231,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l = context.l10n;
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
-    final language = ref.watch(effectiveLanguageProvider);
     final f = ref.watch(formattersProvider);
     final detected = _detected;
     final source = detected?.source ?? RegionSource.unknown;
@@ -276,7 +275,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         selected: country?.code,
         options: [
           for (final c in {...quickPicks, ...CountryProfile.all})
-            SheetOption(c.code, c.nameFor(language)),
+            SheetOption(c.code, l.country(c)),
         ],
       );
       if (code != null) choose(CountryProfile.byCode(code)!);
@@ -313,7 +312,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             children: [
               for (final c in quickPicks)
                 ChoiceChip(
-                  label: Text(c.nameFor(language)),
+                  label: Text(l.country(c)),
                   selected: c == country,
                   onSelected: (_) => choose(c),
                 ),
@@ -327,7 +326,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             children: [
               _PickerRow(
                 label: l.fieldCountry,
-                value: country?.nameFor(language) ?? l.countryPlaceholder,
+                value: country == null
+                    ? l.countryPlaceholder
+                    : l.country(country),
                 emphasize: country == null,
                 onTap: pickCountry,
               ),

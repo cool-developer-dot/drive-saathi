@@ -1129,4 +1129,55 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get countryPk => 'پاکستان';
+
+  @override
+  String get countryAe => 'متحدہ عرب امارات';
+
+  @override
+  String get countrySa => 'سعودی عرب';
+
+  @override
+  String get countryQa => 'قطر';
+
+  @override
+  String get countryKw => 'کویت';
+
+  @override
+  String get countryOm => 'عمان';
+
+  @override
+  String get countryBh => 'بحرین';
+
+  @override
+  String get countryGb => 'برطانیہ';
+
+  @override
+  String get countryUs => 'امریکہ';
+
+  @override
+  String get countryCa => 'کینیڈا';
+
+  @override
+  String get countryAu => 'آسٹریلیا';
+
+  @override
+  String get countryDe => 'جرمنی';
+
+  @override
+  String get countryFr => 'فرانس';
+
+  @override
+  String get countryIt => 'اٹلی';
+
+  @override
+  String get countryEs => 'اسپین';
+
+  @override
+  String get countryNl => 'نیدرلینڈز';
+
+  @override
+  String get countryIe => 'آئرلینڈ';
 }

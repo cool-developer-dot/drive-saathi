@@ -21,6 +21,27 @@ extension EnumLabels on AppLocalizations {
     FuelType.electric => fuelElectric,
   };
 
+  String country(CountryProfile country) => switch (country.code) {
+    'PK' => countryPk,
+    'AE' => countryAe,
+    'SA' => countrySa,
+    'QA' => countryQa,
+    'KW' => countryKw,
+    'OM' => countryOm,
+    'BH' => countryBh,
+    'GB' => countryGb,
+    'US' => countryUs,
+    'CA' => countryCa,
+    'AU' => countryAu,
+    'DE' => countryDe,
+    'FR' => countryFr,
+    'IT' => countryIt,
+    'ES' => countryEs,
+    'NL' => countryNl,
+    'IE' => countryIe,
+    _ => throw ArgumentError.value(country.code, 'country'),
+  };
+
   String vehicleType(VehicleType type) => switch (type) {
     VehicleType.car => vehicleTypeCar,
     VehicleType.bike => vehicleTypeBike,

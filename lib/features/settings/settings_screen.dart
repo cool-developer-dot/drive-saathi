@@ -120,7 +120,7 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.public_rounded),
                   title: Text(l.fieldCountry),
-                  subtitle: Text(country.nameFor(language)),
+                  subtitle: Text(l.country(country)),
                 ),
                 ListTile(
                   leading: const Icon(Icons.payments_rounded),

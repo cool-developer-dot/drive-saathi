@@ -6,7 +6,6 @@ import '../units.dart';
 class CountryProfile {
   const CountryProfile({
     required this.code,
-    required this.names,
     required this.currencyCode,
     required this.distanceUnit,
     required this.efficiencyUnit,
@@ -16,9 +15,6 @@ class CountryProfile {
 
   /// ISO 3166-1 alpha-2 code, upper case.
   final String code;
-
-  /// Country name keyed by app language code (en, ur, ar).
-  final Map<String, String> names;
   final String currencyCode;
   final DistanceUnit distanceUnit;
   final EfficiencyUnit efficiencyUnit;
@@ -26,8 +22,6 @@ class CountryProfile {
 
   /// The yearly vehicle tax reminder that fits this country.
   final ReminderKind annualTax;
-
-  String nameFor(String languageCode) => names[languageCode] ?? names['en']!;
 
   static CountryProfile? byCode(String? code) {
     if (code == null || code.isEmpty) return null;
@@ -53,7 +47,6 @@ class CountryProfile {
   static const List<CountryProfile> all = [
     CountryProfile(
       code: 'PK',
-      names: {'en': 'Pakistan', 'ur': 'پاکستان', 'ar': 'باكستان'},
       currencyCode: 'PKR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -62,11 +55,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'AE',
-      names: {
-        'en': 'United Arab Emirates',
-        'ur': 'متحدہ عرب امارات',
-        'ar': 'الإمارات العربية المتحدة',
-      },
       currencyCode: 'AED',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -75,11 +63,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'SA',
-      names: {
-        'en': 'Saudi Arabia',
-        'ur': 'سعودی عرب',
-        'ar': 'المملكة العربية السعودية',
-      },
       currencyCode: 'SAR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -88,7 +71,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'QA',
-      names: {'en': 'Qatar', 'ur': 'قطر', 'ar': 'قطر'},
       currencyCode: 'QAR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -97,7 +79,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'KW',
-      names: {'en': 'Kuwait', 'ur': 'کویت', 'ar': 'الكويت'},
       currencyCode: 'KWD',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -106,7 +87,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'OM',
-      names: {'en': 'Oman', 'ur': 'عمان', 'ar': 'عُمان'},
       currencyCode: 'OMR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -115,7 +95,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'BH',
-      names: {'en': 'Bahrain', 'ur': 'بحرین', 'ar': 'البحرين'},
       currencyCode: 'BHD',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.kmPerLitre,
@@ -124,7 +103,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'GB',
-      names: {'en': 'United Kingdom', 'ur': 'برطانیہ', 'ar': 'المملكة المتحدة'},
       currencyCode: 'GBP',
       distanceUnit: DistanceUnit.mi,
       efficiencyUnit: EfficiencyUnit.mpgUk,
@@ -133,7 +111,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'US',
-      names: {'en': 'United States', 'ur': 'امریکہ', 'ar': 'الولايات المتحدة'},
       currencyCode: 'USD',
       distanceUnit: DistanceUnit.mi,
       efficiencyUnit: EfficiencyUnit.mpgUs,
@@ -142,7 +119,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'CA',
-      names: {'en': 'Canada', 'ur': 'کینیڈا', 'ar': 'كندا'},
       currencyCode: 'CAD',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -151,7 +127,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'AU',
-      names: {'en': 'Australia', 'ur': 'آسٹریلیا', 'ar': 'أستراليا'},
       currencyCode: 'AUD',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -160,7 +135,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'DE',
-      names: {'en': 'Germany', 'ur': 'جرمنی', 'ar': 'ألمانيا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -169,7 +143,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'FR',
-      names: {'en': 'France', 'ur': 'فرانس', 'ar': 'فرنسا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -178,7 +151,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'IT',
-      names: {'en': 'Italy', 'ur': 'اٹلی', 'ar': 'إيطاليا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -187,7 +159,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'ES',
-      names: {'en': 'Spain', 'ur': 'اسپین', 'ar': 'إسبانيا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -196,7 +167,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'NL',
-      names: {'en': 'Netherlands', 'ur': 'نیدرلینڈز', 'ar': 'هولندا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,
@@ -205,7 +175,6 @@ class CountryProfile {
     ),
     CountryProfile(
       code: 'IE',
-      names: {'en': 'Ireland', 'ur': 'آئرلینڈ', 'ar': 'أيرلندا'},
       currencyCode: 'EUR',
       distanceUnit: DistanceUnit.km,
       efficiencyUnit: EfficiencyUnit.litresPer100Km,

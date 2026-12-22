@@ -578,5 +578,22 @@
   "actionSend": "Send",
   "feedbackSent": "Thank you for your feedback",
   "feedbackMessageRequired": "Write your message first",
-  "feedbackFailed": "It was not sent. Your message is still here, please try again."
+  "feedbackFailed": "It was not sent. Your message is still here, please try again.",
+  "countryPk": "Pakistan",
+  "countryAe": "United Arab Emirates",
+  "countrySa": "Saudi Arabia",
+  "countryQa": "Qatar",
+  "countryKw": "Kuwait",
+  "countryOm": "Oman",
+  "countryBh": "Bahrain",
+  "countryGb": "United Kingdom",
+  "countryUs": "United States",
+  "countryCa": "Canada",
+  "countryAu": "Australia",
+  "countryDe": "Germany",
+  "countryFr": "France",
+  "countryIt": "Italy",
+  "countryEs": "Spain",
+  "countryNl": "Netherlands",
+  "countryIe": "Ireland"
 }

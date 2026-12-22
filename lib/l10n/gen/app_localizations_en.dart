@@ -1132,4 +1132,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get feedbackFailed =>
       'It was not sent. Your message is still here, please try again.';
+
+  @override
+  String get countryPk => 'Pakistan';
+
+  @override
+  String get countryAe => 'United Arab Emirates';
+
+  @override
+  String get countrySa => 'Saudi Arabia';
+
+  @override
+  String get countryQa => 'Qatar';
+
+  @override
+  String get countryKw => 'Kuwait';
+
+  @override
+  String get countryOm => 'Oman';
+
+  @override
+  String get countryBh => 'Bahrain';
+
+  @override
+  String get countryGb => 'United Kingdom';
+
+  @override
+  String get countryUs => 'United States';
+
+  @override
+  String get countryCa => 'Canada';
+
+  @override
+  String get countryAu => 'Australia';
+
+  @override
+  String get countryDe => 'Germany';
+
+  @override
+  String get countryFr => 'France';
+
+  @override
+  String get countryIt => 'Italy';
+
+  @override
+  String get countryEs => 'Spain';
+
+  @override
+  String get countryNl => 'Netherlands';
+
+  @override
+  String get countryIe => 'Ireland';
 }

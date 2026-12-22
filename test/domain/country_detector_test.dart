@@ -1,6 +1,10 @@
+import 'dart:ui';
+
+import 'package:drive_saathi/core/l10n/labels.dart';
 import 'package:drive_saathi/domain/country/country_detector.dart';
 import 'package:drive_saathi/domain/country/country_profile.dart';
 import 'package:drive_saathi/domain/units.dart';
+import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -117,13 +121,16 @@ void main() {
 
     test('every country names itself in all three languages', () {
       for (final country in CountryProfile.all) {
-        for (final lang in ['en', 'ur', 'ar']) {
-          expect(
-            country.names[lang],
-            isNotEmpty,
-            reason: '${country.code}/$lang',
-          );
-        }
+        final names = {
+          for (final lang in ['en', 'ur', 'ar'])
+            lookupAppLocalizations(Locale(lang)).country(country),
+        };
+        // Qatar is written the same in Urdu and Arabic.
+        expect(
+          names,
+          hasLength(country.code == 'QA' ? 2 : 3),
+          reason: country.code,
+        );
       }
     });
   });

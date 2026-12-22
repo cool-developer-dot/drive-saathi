@@ -75,10 +75,14 @@ class LocalNotificationsAlerts implements AlertsPlatform {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
-  static const _details = NotificationDetails(
+  /// What the phone's settings call these alerts. [ensureChannel] sets it, in
+  /// the user's language, before any alert is planned or shown.
+  String _channelName = _channelId;
+
+  NotificationDetails get _details => NotificationDetails(
     android: AndroidNotificationDetails(
       _channelId,
-      'Reminders',
+      _channelName,
       icon: 'ic_stat_reminder',
       importance: Importance.high,
       priority: Priority.high,
@@ -123,6 +127,7 @@ class LocalNotificationsAlerts implements AlertsPlatform {
     required String name,
     required String description,
   }) async {
+    _channelName = name;
     await _android?.createNotificationChannel(
       AndroidNotificationChannel(
         _channelId,

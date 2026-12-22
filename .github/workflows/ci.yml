@@ -23,7 +23,9 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - name: Every text in English, Urdu and Arabic, none in the code
+        run: dart run tool/check_text.dart
       - run: flutter analyze
       - run: flutter test --exclude-tags golden
 
