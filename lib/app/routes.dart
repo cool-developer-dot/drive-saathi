@@ -22,6 +22,9 @@ abstract final class AppRoutes {
   static const gallery = '/gallery';
   static const feedback = '/feedback';
 
+  /// Pages the store app does not have.
+  static const devOnly = {gallery, feedback};
+
   static const addReminder = '/reminders/new';
   static const editReminder = '/reminders/edit';
   static const reminderDone = '/reminders/done';

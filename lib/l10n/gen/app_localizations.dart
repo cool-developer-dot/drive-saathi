@@ -1959,6 +1959,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose another file'**
   String get actionChooseAnother;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what to add or fix.'**
+  String get feedbackBody;
+
+  /// No description provided for @feedbackIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get feedbackIdea;
+
+  /// No description provided for @feedbackProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedbackProblem;
+
+  /// No description provided for @feedbackPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner with us'**
+  String get feedbackPartner;
+
+  /// No description provided for @fieldFeedbackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get fieldFeedbackMessage;
+
+  /// No description provided for @fieldFeedbackContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or email, for a reply (optional)'**
+  String get fieldFeedbackContact;
+
+  /// No description provided for @feedbackLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max}'**
+  String feedbackLength(String used, String max);
+
+  /// No description provided for @feedbackWhatIsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you write here is sent, with the app version and language. Your vehicles and logs are never sent.'**
+  String get feedbackWhatIsSent;
+
+  /// No description provided for @feedbackTestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: this stays on your phone and is not sent to anyone.'**
+  String get feedbackTestNote;
+
+  /// No description provided for @actionSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get actionSend;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your feedback'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackMessageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message first'**
+  String get feedbackMessageRequired;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Your message is still here, please try again.'**
+  String get feedbackFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -309,5 +309,19 @@
   "problemDamagedRecords": "السجلات في هذا الملف تالفة. استخدم نسخة احتياطية أقدم.",
   "problemNoSpace": "مساحة هاتفك ممتلئة. أفرغ بعض المساحة وحاول من جديد.",
   "problemFailed": "حدث خطأ ما. يُرجى المحاولة من جديد.",
-  "actionChooseAnother": "اختيار ملف آخر"
+  "actionChooseAnother": "اختيار ملف آخر",
+  "feedbackTitle": "إرسال ملاحظات",
+  "feedbackBody": "أخبرنا بما نضيفه أو نصلحه.",
+  "feedbackIdea": "فكرة",
+  "feedbackProblem": "مشكلة",
+  "feedbackPartner": "الشراكة معنا",
+  "fieldFeedbackMessage": "رسالتك",
+  "fieldFeedbackContact": "هاتف أو بريد إلكتروني للرد (اختياري)",
+  "feedbackLength": "{used} من {max}",
+  "feedbackWhatIsSent": "لا يُرسل إلا ما تكتبه هنا، مع إصدار التطبيق ولغته. لا تُرسل مركباتك وسجلاتك أبدًا.",
+  "feedbackTestNote": "نسخة تجريبية: يبقى هذا على هاتفك ولا يُرسل إلى أحد.",
+  "actionSend": "إرسال",
+  "feedbackSent": "شكرًا على ملاحظاتك",
+  "feedbackMessageRequired": "اكتب رسالتك أولًا",
+  "feedbackFailed": "لم تُرسل. رسالتك ما زالت هنا، يُرجى المحاولة من جديد."
 }

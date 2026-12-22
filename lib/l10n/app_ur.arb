@@ -309,5 +309,19 @@
   "problemDamagedRecords": "اس فائل کا ریکارڈ خراب ہے۔ کوئی پرانا بیک اپ استعمال کریں۔",
   "problemNoSpace": "آپ کے فون میں جگہ نہیں بچی۔ کچھ جگہ خالی کر کے دوبارہ کوشش کریں۔",
   "problemFailed": "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
-  "actionChooseAnother": "کوئی اور فائل چنیں"
+  "actionChooseAnother": "کوئی اور فائل چنیں",
+  "feedbackTitle": "رائے بھیجیں",
+  "feedbackBody": "ہمیں بتائیں کیا شامل کریں یا کیا ٹھیک کریں۔",
+  "feedbackIdea": "تجویز",
+  "feedbackProblem": "مسئلہ",
+  "feedbackPartner": "ہمارے ساتھ کام",
+  "fieldFeedbackMessage": "آپ کا پیغام",
+  "fieldFeedbackContact": "جواب کے لیے فون یا ای میل (اختیاری)",
+  "feedbackLength": "{max} میں سے {used}",
+  "feedbackWhatIsSent": "صرف وہی بھیجا جاتا ہے جو آپ یہاں لکھتے ہیں، ساتھ میں ایپ کا ورژن اور زبان۔ آپ کی گاڑیاں اور اندراجات کبھی نہیں بھیجے جاتے۔",
+  "feedbackTestNote": "آزمائشی ورژن: یہ آپ کے فون میں ہی رہے گا اور کسی کو نہیں بھیجا جائے گا۔",
+  "actionSend": "بھیجیں",
+  "feedbackSent": "آپ کی رائے کا شکریہ",
+  "feedbackMessageRequired": "پہلے اپنا پیغام لکھیں",
+  "feedbackFailed": "نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔"
 }

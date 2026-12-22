@@ -166,6 +166,13 @@ class SettingsScreen extends ConsumerWidget {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push(AppRoutes.gallery),
                   ),
+                  ListTile(
+                    leading: const Icon(Icons.feedback_rounded),
+                    title: Text(l.feedbackTitle),
+                    subtitle: Text(l.settingsGalleryBody),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(AppRoutes.feedback),
+                  ),
                   const _DevAlertTools(),
                 ],
               ),

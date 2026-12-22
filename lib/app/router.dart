@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/preferences.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/dashboard/dashboard_screen.dart';
+import '../features/feedback/feedback_screen.dart';
 import '../features/fuel/add_fuel_screen.dart';
 import '../features/gallery/component_gallery_screen.dart';
 import '../features/history/history_screen.dart';
@@ -51,7 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           if (path == AppRoutes.loading || path == AppRoutes.onboarding) {
             return AppRoutes.home;
           }
-          if (path == AppRoutes.gallery && !isDev) return AppRoutes.home;
+          if (AppRoutes.devOnly.contains(path) && !isDev) return AppRoutes.home;
           return null;
       }
     },
@@ -163,6 +164,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.backup,
         builder: (context, state) => const BackupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.feedback,
+        builder: (context, state) => const FeedbackScreen(),
       ),
       GoRoute(
         path: AppRoutes.gallery,

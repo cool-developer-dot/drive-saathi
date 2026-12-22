@@ -1085,4 +1085,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionChooseAnother => 'Choose another file';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackBody => 'Tell us what to add or fix.';
+
+  @override
+  String get feedbackIdea => 'Idea';
+
+  @override
+  String get feedbackProblem => 'Problem';
+
+  @override
+  String get feedbackPartner => 'Partner with us';
+
+  @override
+  String get fieldFeedbackMessage => 'Your message';
+
+  @override
+  String get fieldFeedbackContact => 'Phone or email, for a reply (optional)';
+
+  @override
+  String feedbackLength(String used, String max) {
+    return '$used of $max';
+  }
+
+  @override
+  String get feedbackWhatIsSent =>
+      'Only what you write here is sent, with the app version and language. Your vehicles and logs are never sent.';
+
+  @override
+  String get feedbackTestNote =>
+      'Test version: this stays on your phone and is not sent to anyone.';
+
+  @override
+  String get actionSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Thank you for your feedback';
+
+  @override
+  String get feedbackMessageRequired => 'Write your message first';
+
+  @override
+  String get feedbackFailed =>
+      'It was not sent. Your message is still here, please try again.';
 }

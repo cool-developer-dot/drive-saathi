@@ -1101,4 +1101,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionChooseAnother => 'اختيار ملف آخر';
+
+  @override
+  String get feedbackTitle => 'إرسال ملاحظات';
+
+  @override
+  String get feedbackBody => 'أخبرنا بما نضيفه أو نصلحه.';
+
+  @override
+  String get feedbackIdea => 'فكرة';
+
+  @override
+  String get feedbackProblem => 'مشكلة';
+
+  @override
+  String get feedbackPartner => 'الشراكة معنا';
+
+  @override
+  String get fieldFeedbackMessage => 'رسالتك';
+
+  @override
+  String get fieldFeedbackContact => 'هاتف أو بريد إلكتروني للرد (اختياري)';
+
+  @override
+  String feedbackLength(String used, String max) {
+    return '$used من $max';
+  }
+
+  @override
+  String get feedbackWhatIsSent =>
+      'لا يُرسل إلا ما تكتبه هنا، مع إصدار التطبيق ولغته. لا تُرسل مركباتك وسجلاتك أبدًا.';
+
+  @override
+  String get feedbackTestNote =>
+      'نسخة تجريبية: يبقى هذا على هاتفك ولا يُرسل إلى أحد.';
+
+  @override
+  String get actionSend => 'إرسال';
+
+  @override
+  String get feedbackSent => 'شكرًا على ملاحظاتك';
+
+  @override
+  String get feedbackMessageRequired => 'اكتب رسالتك أولًا';
+
+  @override
+  String get feedbackFailed =>
+      'لم تُرسل. رسالتك ما زالت هنا، يُرجى المحاولة من جديد.';
 }

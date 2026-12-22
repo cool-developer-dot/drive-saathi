@@ -1082,4 +1082,51 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get actionChooseAnother => 'کوئی اور فائل چنیں';
+
+  @override
+  String get feedbackTitle => 'رائے بھیجیں';
+
+  @override
+  String get feedbackBody => 'ہمیں بتائیں کیا شامل کریں یا کیا ٹھیک کریں۔';
+
+  @override
+  String get feedbackIdea => 'تجویز';
+
+  @override
+  String get feedbackProblem => 'مسئلہ';
+
+  @override
+  String get feedbackPartner => 'ہمارے ساتھ کام';
+
+  @override
+  String get fieldFeedbackMessage => 'آپ کا پیغام';
+
+  @override
+  String get fieldFeedbackContact => 'جواب کے لیے فون یا ای میل (اختیاری)';
+
+  @override
+  String feedbackLength(String used, String max) {
+    return '$max میں سے $used';
+  }
+
+  @override
+  String get feedbackWhatIsSent =>
+      'صرف وہی بھیجا جاتا ہے جو آپ یہاں لکھتے ہیں، ساتھ میں ایپ کا ورژن اور زبان۔ آپ کی گاڑیاں اور اندراجات کبھی نہیں بھیجے جاتے۔';
+
+  @override
+  String get feedbackTestNote =>
+      'آزمائشی ورژن: یہ آپ کے فون میں ہی رہے گا اور کسی کو نہیں بھیجا جائے گا۔';
+
+  @override
+  String get actionSend => 'بھیجیں';
+
+  @override
+  String get feedbackSent => 'آپ کی رائے کا شکریہ';
+
+  @override
+  String get feedbackMessageRequired => 'پہلے اپنا پیغام لکھیں';
+
+  @override
+  String get feedbackFailed =>
+      'نہیں بھیجا جا سکا۔ آپ کا پیغام یہیں موجود ہے، براہِ کرم دوبارہ کوشش کریں۔';
 }

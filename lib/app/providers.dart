@@ -8,6 +8,7 @@ import '../core/format/app_formatters.dart';
 import '../data/alerts/alert_service.dart';
 import '../data/backup/backup_service.dart';
 import '../data/db/app_database.dart';
+import '../data/feedback/feedback_sender.dart';
 import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
 import '../data/repositories/history_repository.dart';
@@ -384,3 +385,10 @@ final backupStatusProvider = FutureProvider<BackupStatus>((ref) async {
     undoable: await service.undoable(),
   );
 });
+
+// Feedback -------------------------------------------------------------------
+
+/// Nothing is sent yet: the form is in dev builds only, with this sender.
+final feedbackSenderProvider = Provider<FeedbackSender>(
+  (ref) => TestFeedbackSender(),
+);
