@@ -4,6 +4,7 @@ import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/data/alerts/alert_service.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/domain/enums.dart';
+import 'package:drive_saathi/domain/units.dart';
 import 'package:drive_saathi/features/reminders/reminder_form_screen.dart';
 import 'package:drive_saathi/features/reminders/reminders_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
@@ -95,7 +96,14 @@ void main() {
           extra: [alertsPlatformProvider.overrideWithValue(alerts)],
         );
         expect(find.text(l.notifAskTitle), findsOneWidget);
-        expect(find.text(l.notifAskBody), findsOneWidget);
+        // The days are in the user's own digits.
+        final seven = v.preferences.digitStyle == DigitStyle.arabicIndic
+            ? '٧'
+            : '7';
+        expect(
+          find.text(l.notifAskBody.replaceAll('7', seven)),
+          findsOneWidget,
+        );
 
         await _tapText(tester, l.actionAllow);
         expect(alerts.permissionRequests, 1);

@@ -595,5 +595,7 @@
   "countryIt": "Italy",
   "countryEs": "Spain",
   "countryNl": "Netherlands",
-  "countryIe": "Ireland"
+  "countryIe": "Ireland",
+  "keypadDelete": "Delete last digit",
+  "backupAgain": "Make a new backup now and then, so newer logs are safe too."
 }

@@ -169,7 +169,7 @@ void main() {
       expect(alerts.shown.single.title, 'Oil change is due now');
       expect(
         alerts.shown.single.body,
-        '\u2068City car\u2069 has reached 42,800 km.',
+        '\u2068City car\u2069 has reached 42,800\u00A0km.',
       );
       expect(alerts.shown.single.reminderId, id);
 

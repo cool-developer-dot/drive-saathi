@@ -1183,4 +1183,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryIe => 'Ireland';
+
+  @override
+  String get keypadDelete => 'Delete last digit';
+
+  @override
+  String get backupAgain =>
+      'Make a new backup now and then, so newer logs are safe too.';
 }

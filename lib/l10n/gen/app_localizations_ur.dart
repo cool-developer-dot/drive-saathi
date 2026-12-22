@@ -1180,4 +1180,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get countryIe => 'آئرلینڈ';
+
+  @override
+  String get keypadDelete => 'آخری ہندسہ مٹائیں';
+
+  @override
+  String get backupAgain =>
+      'وقتاً فوقتاً نیا بیک اپ بناتے رہیں، تاکہ نئے اندراجات بھی محفوظ رہیں۔';
 }

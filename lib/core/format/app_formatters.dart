@@ -116,7 +116,7 @@ class AppFormatters {
       UnitConversions.kmToDisplay(metres / 1000, distanceUnit);
 
   String distance(int metres, {required String unitLabel}) =>
-      '${number(distanceValue(metres).round())} $unitLabel';
+      '${number(distanceValue(metres).round())}\u00A0$unitLabel';
 
   String efficiency(double kmPerLitre) {
     final value = UnitConversions.efficiencyToDisplay(
@@ -124,7 +124,7 @@ class AppFormatters {
       efficiencyUnit,
     );
     return ltr(
-      '${number(value, decimals: 1)} ${efficiencyLabel(efficiencyUnit)}',
+      '${number(value, decimals: 1)}\u00A0${efficiencyLabel(efficiencyUnit)}',
     );
   }
 
@@ -132,7 +132,8 @@ class AppFormatters {
   /// follow the chosen unit (km/L, L/100 km or MPG), while CNG and electric
   /// use km or miles per kg or kWh, or kg/kWh per 100 km.
   String efficiencyFor(double kmPerUnit, EnergyUnit unit) => ltr(
-    '${number(efficiencyValue(kmPerUnit, unit), decimals: 1)} '
+    // A number and its unit stay on one line.
+    '${number(efficiencyValue(kmPerUnit, unit), decimals: 1)}\u00A0'
     '${efficiencyUnitLabel(unit)}',
   );
 
@@ -193,7 +194,9 @@ class AppFormatters {
 
   /// "Dec 21, 2026, 10:05 AM", with the time in one piece.
   String dateTime(DateTime date) {
-    final time = _date(DateFormat.jm(languageCode)).format(date);
+    // Urdu data in intl has "a" and "p" for AM and PM.
+    final language = languageCode == 'ur' ? 'en' : languageCode;
+    final time = _date(DateFormat.jm(language)).format(date);
     return '${fullDate(date)}${isRtl ? '،' : ','} \u2068${digits(time)}\u2069';
   }
 

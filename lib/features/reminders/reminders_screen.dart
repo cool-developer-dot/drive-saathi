@@ -295,7 +295,7 @@ class ReminderRow extends ConsumerWidget {
                   ),
                   Text(
                     _details(l, f, info, status, ref.watch(clockProvider)()),
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: text.bodySmall?.copyWith(
                       color: colors.textSecondary,

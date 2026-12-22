@@ -130,11 +130,11 @@ Future<void> _ask(BuildContext context, WidgetRef ref) async {
   await ref.read(alertsEnabledProvider.notifier).refresh();
 }
 
-class _PermissionSheet extends StatelessWidget {
+class _PermissionSheet extends ConsumerWidget {
   const _PermissionSheet();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
@@ -168,7 +168,7 @@ class _PermissionSheet extends StatelessWidget {
                 Text(l.notifAskTitle, style: text.titleLarge),
                 const SizedBox(height: DsSpacing.xs),
                 Text(
-                  l.notifAskBody,
+                  ref.watch(formattersProvider).digits(l.notifAskBody),
                   style: text.bodyMedium?.copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: DsSpacing.lg),

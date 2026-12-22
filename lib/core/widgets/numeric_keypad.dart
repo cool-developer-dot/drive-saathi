@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/units.dart';
+import '../l10n/labels.dart';
 import '../theme/ds_colors.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -81,7 +82,11 @@ class NumericKeypad extends StatelessWidget {
                         },
                         onLongPress: key == backspace ? onClear : null,
                         child: key == backspace
-                            ? const Icon(Icons.backspace_outlined, size: 22)
+                            ? Icon(
+                                Icons.backspace_outlined,
+                                size: 22,
+                                semanticLabel: context.l10n.keypadDelete,
+                              )
                             : Text(
                                 _label(key),
                                 style: figureStyle(

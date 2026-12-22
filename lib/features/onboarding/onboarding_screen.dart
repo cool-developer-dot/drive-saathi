@@ -519,14 +519,14 @@ class _StepScaffold extends StatelessWidget {
   }
 }
 
-class _StepIndicator extends StatelessWidget {
+class _StepIndicator extends ConsumerWidget {
   const _StepIndicator({required this.step, required this.total});
 
   final int step;
   final int total;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.ds;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -550,7 +550,9 @@ class _StepIndicator extends StatelessWidget {
         ),
         const SizedBox(height: DsSpacing.xs),
         Text(
-          context.l10n.stepOf(step + 1, total),
+          ref
+              .watch(formattersProvider)
+              .digits(context.l10n.stepOf(step + 1, total)),
           style: Theme.of(context).textTheme.labelMedium
               ?.copyWith(color: colors.textSecondary),
         ),

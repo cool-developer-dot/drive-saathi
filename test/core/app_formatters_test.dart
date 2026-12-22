@@ -49,25 +49,25 @@ void main() {
   });
 
   test('efficiency converts into the chosen unit', () {
-    expect(_formatters().efficiency(13.8), '13.8 km/L');
+    expect(_formatters().efficiency(13.8), '13.8\u00A0km/L');
     expect(
       _formatters(efficiency: EfficiencyUnit.litresPer100Km).efficiency(13.8),
-      '7.2 L/100 km',
+      '7.2\u00A0L/100 km',
     );
     expect(
       _formatters(
         distance: DistanceUnit.mi,
         efficiency: EfficiencyUnit.mpgUk,
       ).efficiency(13.8),
-      '39.0 MPG (UK)',
+      '39.0\u00A0MPG (UK)',
     );
   });
 
   test('distances follow the distance unit', () {
-    expect(_formatters().distance(320000, unitLabel: 'km'), '320 km');
+    expect(_formatters().distance(320000, unitLabel: 'km'), '320\u00A0km');
     expect(
       _formatters(distance: DistanceUnit.mi).distance(320000, unitLabel: 'mi'),
-      '199 mi',
+      '199\u00A0mi',
     );
   });
 
@@ -81,7 +81,7 @@ void main() {
     const lri = '\u2066';
     const pdi = '\u2069';
     final ur = _formatters(language: 'ur');
-    expect(ur.efficiency(13.8), '${lri}13.8 km/L$pdi');
+    expect(ur.efficiency(13.8), '${lri}13.8\u00A0km/L$pdi');
     expect(ur.percentChange(0.08), '$lri+8%$pdi');
     expect(ur.money(1845000), '${lri}Rs\u00A018,450$pdi');
     expect(ur.unitPrice(272890, 'L'), '${lri}Rs\u00A0272.89/L$pdi');

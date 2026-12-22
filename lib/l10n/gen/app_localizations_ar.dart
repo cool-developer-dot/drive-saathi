@@ -1206,4 +1206,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get countryIe => 'أيرلندا';
+
+  @override
+  String get keypadDelete => 'حذف آخر رقم';
+
+  @override
+  String get backupAgain =>
+      'أنشئ نسخة جديدة من حين لآخر، لتبقى السجلات الأحدث بأمان أيضًا.';
 }

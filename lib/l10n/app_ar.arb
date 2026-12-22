@@ -340,5 +340,7 @@
   "countryIt": "إيطاليا",
   "countryEs": "إسبانيا",
   "countryNl": "هولندا",
-  "countryIe": "أيرلندا"
+  "countryIe": "أيرلندا",
+  "keypadDelete": "حذف آخر رقم",
+  "backupAgain": "أنشئ نسخة جديدة من حين لآخر، لتبقى السجلات الأحدث بأمان أيضًا."
 }

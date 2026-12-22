@@ -345,7 +345,7 @@ void main() {
       final db = await pumpAppWithData(tester, pk);
       final fill = await newestFill(tester, db);
       await goRoute(tester, AppRoutes.history);
-      expect(find.textContaining('12.5 km/L'), findsNWidgets(2));
+      expect(find.textContaining('12.5\u00A0km/L'), findsNWidgets(2));
 
       await tester.tap(rowFor(fill.id));
       await tester.pumpAndSettle();
@@ -357,7 +357,7 @@ void main() {
       await tapText(tester, en.missedFillTitle);
       await save(tester);
 
-      expect(find.textContaining('12.5 km/L'), findsOneWidget);
+      expect(find.textContaining('12.5\u00A0km/L'), findsOneWidget);
     });
 
     testWidgets('a lower odometer asks; Fix keeps the form, Replaced saves', (
@@ -652,7 +652,7 @@ void main() {
       final first = tester.widget<HistoryRow>(rows.first);
       expect(first.entry.at, DateTime.utc(2026, 12, 20, 12));
       // The starting readings belong to the vehicles, not the log.
-      expect(find.text('41,200 km'), findsNothing);
+      expect(find.text('41,200\u00A0km'), findsNothing);
     });
 
     testWidgets('filters by type and by vehicle', (tester) async {

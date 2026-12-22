@@ -87,6 +87,8 @@ class _NavButton extends StatelessWidget {
       selected: selected,
       button: true,
       label: item.label,
+      // The child's own tap is left out with the rest of its semantics.
+      onTap: onTap,
       excludeSemantics: true,
       child: InkResponse(
         onTap: () {

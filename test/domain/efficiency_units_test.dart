@@ -19,24 +19,27 @@ void main() {
     final l100 = formatters(DistanceUnit.km, EfficiencyUnit.litresPer100Km);
     final us = formatters(DistanceUnit.mi, EfficiencyUnit.mpgUs);
     final uk = formatters(DistanceUnit.mi, EfficiencyUnit.mpgUk);
-    expect(kmL.efficiencyFor(12.5, EnergyUnit.litre), '12.5 km/L');
-    expect(l100.efficiencyFor(12.5, EnergyUnit.litre), '8.0 L/100 km');
-    expect(us.efficiencyFor(12.5, EnergyUnit.litre), '29.4 MPG (US)');
-    expect(uk.efficiencyFor(12.5, EnergyUnit.litre), '35.3 MPG (UK)');
+    expect(kmL.efficiencyFor(12.5, EnergyUnit.litre), '12.5\u00A0km/L');
+    expect(l100.efficiencyFor(12.5, EnergyUnit.litre), '8.0\u00A0L/100 km');
+    expect(us.efficiencyFor(12.5, EnergyUnit.litre), '29.4\u00A0MPG (US)');
+    expect(uk.efficiencyFor(12.5, EnergyUnit.litre), '35.3\u00A0MPG (UK)');
   });
 
   test('CNG is per kg and electric per kWh, never MPG', () {
     final kmL = formatters(DistanceUnit.km, EfficiencyUnit.kmPerLitre);
     final l100 = formatters(DistanceUnit.km, EfficiencyUnit.litresPer100Km);
     final us = formatters(DistanceUnit.mi, EfficiencyUnit.mpgUs);
-    expect(kmL.efficiencyFor(20, EnergyUnit.kilogram), '20.0 km/kg');
-    expect(kmL.efficiencyFor(6, EnergyUnit.kilowattHour), '6.0 km/kWh');
-    expect(l100.efficiencyFor(20, EnergyUnit.kilogram), '5.0 kg/100 km');
+    expect(kmL.efficiencyFor(20, EnergyUnit.kilogram), '20.0\u00A0km/kg');
+    expect(kmL.efficiencyFor(6, EnergyUnit.kilowattHour), '6.0\u00A0km/kWh');
+    expect(l100.efficiencyFor(20, EnergyUnit.kilogram), '5.0\u00A0kg/100 km');
     expect(
       l100.efficiencyFor(6.25, EnergyUnit.kilowattHour),
-      '16.0 kWh/100 km',
+      '16.0\u00A0kWh/100 km',
     );
-    expect(us.efficiencyFor(6.4373, EnergyUnit.kilowattHour), '4.0 mi/kWh');
+    expect(
+      us.efficiencyFor(6.4373, EnergyUnit.kilowattHour),
+      '4.0\u00A0mi/kWh',
+    );
     expect(us.efficiencyFor(6, EnergyUnit.kilogram), contains('mi/kg'));
   });
 

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/l10n/calendar_words.dart';
 import '../core/theme/app_theme.dart';
 import '../domain/preferences.dart';
 import '../features/backup/restore_flow.dart';
@@ -28,6 +29,10 @@ class DriveSaathiApp extends ConsumerWidget {
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: [
           AppLocalizations.delegate,
+          // Before Flutter's own, so that it wins.
+          CalendarWordsDelegate(
+            ref.watch(formattersProvider.select((f) => f.digitStyle)),
+          ),
           ...GlobalMaterialLocalizations.delegates,
         ],
         theme: buildAppTheme(

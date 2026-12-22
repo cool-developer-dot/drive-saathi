@@ -120,8 +120,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           TextField(
             controller: _message,
             maxLength: FeedbackEntry.maxMessage,
-            minLines: 5,
-            maxLines: 10,
+            minLines: 4,
+            // Short enough to leave room to scroll above the keyboard.
+            maxLines: 6,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
               labelText: l.fieldFeedbackMessage,

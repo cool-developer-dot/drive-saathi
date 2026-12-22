@@ -46,6 +46,13 @@ ThemeData buildAppTheme({
     scaffoldBackgroundColor: colors.background,
     textTheme: textTheme,
     extensions: [colors],
+    datePickerTheme: DatePickerThemeData(
+      // The picker's header has a fixed height, too low for Nastaliq.
+      headerHeadlineStyle: textTheme.headlineSmall?.copyWith(
+        fontFamilyFallback: textTheme.bodyLarge?.fontFamilyFallback,
+        height: 1.3,
+      ),
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: colors.background,
       foregroundColor: colors.textPrimary,

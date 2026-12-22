@@ -2145,6 +2145,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ireland'**
   String get countryIe;
+
+  /// No description provided for @keypadDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last digit'**
+  String get keypadDelete;
+
+  /// No description provided for @backupAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new backup now and then, so newer logs are safe too.'**
+  String get backupAgain;
 }
 
 class _AppLocalizationsDelegate
