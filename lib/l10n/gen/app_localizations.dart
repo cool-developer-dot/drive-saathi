@@ -2157,6 +2157,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make a new backup now and then, so newer logs are safe too.'**
   String get backupAgain;
+
+  /// No description provided for @holdFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold the file'**
+  String get holdFileTitle;
+
+  /// No description provided for @holdFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top.'**
+  String get holdFileBody;
 }
 
 class _AppLocalizationsDelegate

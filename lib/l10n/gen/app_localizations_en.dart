@@ -1190,4 +1190,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupAgain =>
       'Make a new backup now and then, so newer logs are safe too.';
+
+  @override
+  String get holdFileTitle => 'Press and hold the file';
+
+  @override
+  String get holdFileBody =>
+      'On this phone, a short tap only looks inside the file. Press and hold your backup until it is selected, then tap Open at the top.';
 }

@@ -1187,4 +1187,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get backupAgain =>
       'وقتاً فوقتاً نیا بیک اپ بناتے رہیں، تاکہ نئے اندراجات بھی محفوظ رہیں۔';
+
+  @override
+  String get holdFileTitle => 'فائل کو دبا کر رکھیں';
+
+  @override
+  String get holdFileBody =>
+      'اس فون پر ہلکا سا ٹیپ صرف فائل کو اندر سے دکھاتا ہے۔ اپنے بیک اپ کو منتخب ہونے تک دبا کر رکھیں، پھر اوپر Open یا \"کھولیں\" پر ٹیپ کریں۔';
 }

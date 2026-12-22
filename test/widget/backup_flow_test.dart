@@ -215,6 +215,26 @@ void main() {
         expect(visible(after), visible(before));
       });
 
+      testWidgets('Android 7: explains holding before the picker', (
+        tester,
+      ) async {
+        await pump(tester, v);
+        phone
+          ..holdToPick = true
+          ..pickAnswer = await urduBackup(tester);
+        await pushRoute(tester, AppRoutes.backup);
+        await tester.tap(find.text(l.actionRestoreFile));
+        await pumpUntilFound(tester, find.text(l.holdFileBody));
+        await tester.tap(find.text(l.actionCancel));
+        await tester.pumpAndSettle();
+        expect(find.text(l.restoreAskTitle), findsNothing);
+
+        await tester.tap(find.text(l.actionRestoreFile));
+        await pumpUntilFound(tester, find.text(l.holdFileTitle));
+        await tester.tap(find.text(l.actionContinue));
+        await pumpUntilFound(tester, find.text(l.restoreAskTitle));
+      });
+
       testWidgets('undo later, from the Backup screen, asks first', (
         tester,
       ) async {

@@ -33,11 +33,39 @@ class RestoreFlow {
       lookupAppLocalizations(Locale(_ref.read(effectiveLanguageProvider)));
 
   /// "Restore from a file".
-  Future<void> chooseFile() => _show(
-    () => _ref
-        .read(backupPlatformProvider)
-        .pick(maxBytes: _ref.read(backupServiceProvider).limits.zipBytes),
-  );
+  Future<void> chooseFile() async {
+    final platform = _ref.read(backupPlatformProvider);
+    if (await platform.picksByHolding() && !await _explainHolding()) return;
+    await _show(
+      () => platform.pick(
+        maxBytes: _ref.read(backupServiceProvider).limits.zipBytes,
+      ),
+    );
+  }
+
+  /// Android 7: how to choose a zip there. False when the driver closed it.
+  Future<bool> _explainHolding() async {
+    final context = _navigator?.context;
+    if (context == null || !context.mounted) return false;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_l.holdFileTitle),
+        content: Text(_l.holdFileBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(_l.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(_l.actionContinue),
+          ),
+        ],
+      ),
+    );
+    return go ?? false;
+  }
 
   /// Shows the file another app opened with this one, if there is one.
   Future<void> showOpened() => _show(

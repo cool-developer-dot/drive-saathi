@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
@@ -24,6 +25,8 @@ import java.util.concurrent.Executors
  * needed:
  * - directories: the cache folder, and the folder Android never backs up.
  * - pick: the picker; copies the chosen file into the cache.
+ * - picksByHolding: true on Android 7, where a tap opens a zip like a folder
+ *   and only pressing and holding selects it.
  * - save: the "save as" picker; writes a finished backup there.
  * - takeOpened: the file another app asked to open here, copied the same way.
  *   "opened" is sent to Dart when one arrives while the app is running.
@@ -35,6 +38,9 @@ class BackupFiles(private val activity: Activity, messenger: BinaryMessenger) {
     private val channel = MethodChannel(messenger, CHANNEL)
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
+
+    // Google changed this in Android 8.
+    private val picksByHolding = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
 
     private var picking: Pending? = null
     private var saving: Pending? = null
@@ -51,6 +57,7 @@ class BackupFiles(private val activity: Activity, messenger: BinaryMessenger) {
                         "noBackup" to activity.noBackupFilesDir.path,
                     ),
                 )
+                "picksByHolding" -> result.success(picksByHolding)
                 "pick" -> pick(Pending(result, call))
                 "save" -> save(Pending(result, call))
                 "takeOpened" -> {
@@ -90,6 +97,8 @@ class BackupFiles(private val activity: Activity, messenger: BinaryMessenger) {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("*/*")
+            // Android 7 allows holding only when several files may be chosen.
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, picksByHolding)
         if (!start(intent, PICK)) {
             picking = null
             pending.result.error("failed", "no file picker", null)
@@ -119,7 +128,11 @@ class BackupFiles(private val activity: Activity, messenger: BinaryMessenger) {
     /** True when the result was for one of the pickers above. */
     fun onActivityResult(request: Int, resultCode: Int, data: Intent?): Boolean {
         if (request != PICK && request != SAVE) return false
-        val uri = if (resultCode == Activity.RESULT_OK) data?.data else null
+        val uri = if (resultCode == Activity.RESULT_OK) {
+            data?.data ?: data?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+        } else {
+            null
+        }
         if (request == PICK) {
             val pending = picking
             picking = null

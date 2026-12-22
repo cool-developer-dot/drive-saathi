@@ -1213,4 +1213,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupAgain =>
       'أنشئ نسخة جديدة من حين لآخر، لتبقى السجلات الأحدث بأمان أيضًا.';
+
+  @override
+  String get holdFileTitle => 'اضغط مطولًا على الملف';
+
+  @override
+  String get holdFileBody =>
+      'في هذا الهاتف، النقرة القصيرة تعرض محتوى الملف فقط. اضغط مطولًا على نسختك الاحتياطية حتى يتم تحديدها، ثم انقر على \"فتح\" في الأعلى.';
 }

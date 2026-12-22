@@ -21,6 +21,10 @@ abstract interface class BackupPlatform {
   /// Asks where to save the file at [path]. False when cancelled.
   Future<bool> save(String path, {required String name});
 
+  /// Whether this phone's picker selects a zip only by pressing and holding
+  /// it. The driver has to be told; nobody would guess.
+  Future<bool> picksByHolding();
+
   /// Asks for a file. Null when cancelled.
   Future<String?> pick({required int maxBytes});
 
@@ -65,6 +69,10 @@ class AndroidBackupPlatform implements BackupPlatform {
   );
 
   @override
+  Future<bool> picksByHolding() async =>
+      await _channel.invokeMethod<bool>('picksByHolding') ?? false;
+
+  @override
   Future<String?> pick({required int maxBytes}) =>
       _call(() => _channel.invokeMethod('pick', {'maxBytes': maxBytes}));
 
@@ -101,6 +109,7 @@ class FakeBackupPlatform implements BackupPlatform {
   bool shareAnswer = true;
   bool saveAnswer = true;
   String? pickAnswer;
+  bool holdToPick = false;
 
   /// Thrown by the next picker instead.
   BackupException? problem;
@@ -136,6 +145,9 @@ class FakeBackupPlatform implements BackupPlatform {
     if (saveAnswer) saved.add(_keep(path));
     return saveAnswer;
   }
+
+  @override
+  Future<bool> picksByHolding() async => holdToPick;
 
   @override
   Future<String?> pick({required int maxBytes}) async {
