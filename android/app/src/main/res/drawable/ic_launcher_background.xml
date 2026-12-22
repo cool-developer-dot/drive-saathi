@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by store/icon/make_icons.py; change it there. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="315" android:startColor="#0F766E" android:endColor="#134E4A"/>
+</shape>

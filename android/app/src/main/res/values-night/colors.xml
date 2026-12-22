@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same colours as DsColors in lib/core/theme/ds_colors.dart. -->
+<resources>
+    <color name="splash_background">#0A1113</color>
+    <color name="splash_dial">#E7F0EF</color>
+    <color name="splash_needle">#2DD4BF</color>
+</resources>
