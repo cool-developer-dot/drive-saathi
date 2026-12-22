@@ -35,7 +35,7 @@ void main() {
   setUp(() {
     root = Directory.systemTemp.createTempSync('backup_flow_test');
     phone = FakeBackupPlatform(root);
-    alerts = FakeAlerts();
+    alerts = _SlowAlerts();
   });
   tearDown(() => root.deleteSync(recursive: true));
 
@@ -178,6 +178,10 @@ void main() {
         expect(await read(tester, () => dumpAll(db)), before);
         expect(Directory('${root.path}/cache/picked').listSync(), isEmpty);
 
+        // An alert about the old data is still on the phone.
+        expect(alerts.scheduled, isNotEmpty);
+        alerts.shown.add(alerts.scheduled.values.first);
+
         // Restored: Home, in the backup's language, with its vehicles.
         await tester.tap(find.text(l.actionRestoreFile));
         await pumpUntilFound(tester, find.text(l.restoreAskTitle));
@@ -198,7 +202,10 @@ void main() {
         expect(alerts.scheduled, isNotEmpty);
         expect(
           live,
-          containsAll({for (final a in alerts.scheduled.values) a.reminderId}),
+          containsAll({
+            for (final a in [...alerts.scheduled.values, ...alerts.shown])
+              a.reminderId,
+          }),
         );
 
         await tester.tap(find.text(urdu.actionUndo));
@@ -252,7 +259,9 @@ void main() {
 
         // Undo on a new phone goes back to the first step.
         await tester.tap(find.text(urdu.actionUndo));
-        await pumpUntilFound(tester, find.byType(OnboardingScreen));
+        await pumpUntilFound(tester, find.text(l.undoRestoreDone));
+        expect(find.byType(OnboardingScreen), findsOneWidget);
+        expect(alerts.scheduled, isEmpty);
       });
 
       testWidgets('open with, app closed: preview first, then restore', (
@@ -426,5 +435,15 @@ class _SlowPhone extends FakeBackupPlatform {
   Future<BackupFolders> folders() async {
     await gate?.future;
     return super.folders();
+  }
+}
+
+/// Clears slowly, as a busy phone does: whatever the app planned by itself
+/// in the meantime is wiped too, and has to be planned again.
+class _SlowAlerts extends FakeAlerts {
+  @override
+  Future<void> cancelAll() async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await super.cancelAll();
   }
 }
