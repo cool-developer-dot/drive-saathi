@@ -3,6 +3,7 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../app/flavor.dart';
 import '../../core/format/app_formatters.dart';
 import '../../core/l10n/labels.dart';
 import '../../domain/alert_planner.dart';
@@ -91,7 +92,9 @@ class AlertService {
     final now = clock().toUtc();
     final (reminders, vehicles) = await _load();
     final time =
-        AlertTime.tryParse(values[AlertKeys.devAlertTime]) ??
+        (includesDevTools
+            ? AlertTime.tryParse(values[AlertKeys.devAlertTime])
+            : null) ??
         AlertTime.standard;
 
     await platform.ensureChannel(

@@ -20,6 +20,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/vehicles/vehicle_form_screen.dart';
 import '../features/vehicles/vehicles_screen.dart';
+import 'flavor.dart';
 import 'providers.dart';
 import 'routes.dart';
 
@@ -165,14 +166,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.backup,
         builder: (context, state) => const BackupScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.feedback,
-        builder: (context, state) => const FeedbackScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.gallery,
-        builder: (context, state) => const ComponentGalleryScreen(),
-      ),
+      if (includesDevTools)
+        GoRoute(
+          path: AppRoutes.feedback,
+          builder: (context, state) => const FeedbackScreen(),
+        ),
+      if (includesDevTools)
+        GoRoute(
+          path: AppRoutes.gallery,
+          builder: (context, state) => const ComponentGalleryScreen(),
+        ),
     ],
   );
 

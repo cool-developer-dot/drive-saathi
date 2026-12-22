@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/flavor.dart';
 import '../../app/providers.dart';
 import '../../app/routes.dart';
 import '../../core/format/app_formatters.dart';
@@ -153,7 +154,7 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push(AppRoutes.backup),
             ),
           ),
-          if (isDev) ...[
+          if (includesDevTools && isDev) ...[
             const SizedBox(height: DsSpacing.md),
             DsCard(
               padding: EdgeInsets.zero,
