@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
 import 'package:drive_saathi/data/crash/crash_reports.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/data/repositories/settings_store.dart';
@@ -136,6 +139,30 @@ void main() {
       expect('$sent ${sent.stack}', isNot(contains(secret)));
     }
     expect('${sent.stack}', isNotEmpty);
+  });
+
+  test('the same on a phone, where the database has its own thread', () async {
+    final folder = Directory.systemTemp.createTempSync('crash_reports_test');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final db = AppDatabase(
+      NativeDatabase.createInBackground(File('${folder.path}/test.sqlite')),
+    );
+    addTearDown(db.close);
+    await reports.start();
+    try {
+      await db.customStatement(
+        'INSERT INTO vehicles (id, name) VALUES (?, ?)',
+        ['LEA-1234', null],
+      );
+    } on Object catch (error, stack) {
+      expect('$error', contains('LEA-1234'));
+      expect(error, isNot(isA<SqliteException>()));
+      reports.record(error, stack);
+    }
+    await pumpEventQueue();
+    final sent = platform.sent.single;
+    expect(sent.kind, 'SqliteException code 1299');
+    expect('${sent.stack}', isNot(contains('LEA')));
   });
 
   test('errors nobody caught are reported, and shown as before', () async {
