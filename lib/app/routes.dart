@@ -18,7 +18,9 @@ abstract final class AppRoutes {
   static const addVehicle = '/vehicles/new';
   static const editVehicle = '/vehicles/edit';
   static const settings = '/settings';
+  static const backup = '/backup';
   static const gallery = '/gallery';
+  static const feedback = '/feedback';
 
   static const addReminder = '/reminders/new';
   static const editReminder = '/reminders/edit';

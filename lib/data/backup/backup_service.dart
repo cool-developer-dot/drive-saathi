@@ -164,7 +164,8 @@ class BackupService {
   /// all of it happens or, whatever goes wrong, none of it.
   Future<void> restore(PreparedRestore backup) async {
     try {
-      final undoFolder = await _undoFolder();
+      final undoFolder = await _undoFolder()
+        ..createSync(recursive: true);
       final safety = '${undoFolder.path}/${rowIdGenerator.v4()}.sqlite';
       await BackupDatabase.snapshot(db, safety);
       try {
@@ -307,21 +308,34 @@ class BackupService {
       );
 
   /// Deletes temporary files, and safety copies that can no longer be used:
-  /// too old, or left by a restore that never finished.
+  /// too old, or left by a restore that never finished. Never throws.
   Future<void> clean() async {
-    await _deleteFolder('backup');
-    await _deleteFolder('restore');
     try {
+      for (final name in const ['backup', 'restore', 'picked']) {
+        await _deleteFolder(name);
+      }
+      await _deleteOldShared();
       final last = await undoable();
-      _deleteUndoCopies(await _undoFolder(), except: last?.path);
+      final copies = await _undoFolder();
+      if (copies.existsSync()) _deleteUndoCopies(copies, except: last?.path);
     } on Object {
       // Tidying up must never stop the app; it runs again next time.
     }
   }
 
+  /// The share sheet keeps its own copy of each file, which the chosen app
+  /// may still be reading. A day later it is done.
+  Future<void> _deleteOldShared() async {
+    final folder = Directory('${(await folders()).temporary}/share_plus');
+    if (!folder.existsSync()) return;
+    final old = clock().subtract(const Duration(days: 1));
+    for (final file in folder.listSync()) {
+      if (file.statSync().modified.isBefore(old)) _deleteQuietly(file);
+    }
+  }
+
   Future<Directory> _undoFolder() async =>
-      Directory('${(await folders()).private}/restore_undo')
-        ..createSync(recursive: true);
+      Directory('${(await folders()).private}/restore_undo');
 
   static void _deleteUndoCopies(Directory folder, {String? except}) {
     for (final file in folder.listSync()) {

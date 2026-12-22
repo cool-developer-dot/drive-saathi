@@ -49,18 +49,23 @@ class AppFormatters {
   String currencyLabel(CurrencyInfo c) =>
       ltr(c.symbol == c.code ? c.code : '${c.code} · ${c.symbol}');
 
+  /// A dot or comma inside a number, not at the end of a sentence. A lone
+  /// "12." is a number still being typed.
+  static final _separator = RegExp(r'(?<=\d)[.,](?=\d)|(?<=^\d+)\.$');
+
+  /// [text] with its numbers in the user's digits.
   String digits(String text) {
     if (digitStyle == DigitStyle.western) return text;
+    final separated = text.replaceAllMapped(
+      _separator,
+      (m) => m[0] == '.' ? '٫' : '٬',
+    );
     final buffer = StringBuffer();
-    for (final rune in text.runes) {
+    for (final rune in separated.runes) {
       final char = String.fromCharCode(rune);
       final digit = int.tryParse(char);
       if (digit != null) {
         buffer.write(_arabicIndic[digit]);
-      } else if (char == '.') {
-        buffer.write('٫');
-      } else if (char == ',') {
-        buffer.write('٬');
       } else {
         buffer.write(char);
       }
@@ -185,6 +190,12 @@ class AppFormatters {
 
   String dayMonth(DateTime date) =>
       digits(_date(DateFormat.MMMd(languageCode)).format(date));
+
+  /// "Dec 21, 2026, 10:05 AM", with the time in one piece.
+  String dateTime(DateTime date) {
+    final time = _date(DateFormat.jm(languageCode)).format(date);
+    return '${fullDate(date)}${isRtl ? '،' : ','} \u2068${digits(time)}\u2069';
+  }
 
   /// Turns typed Arabic-Indic (٠–٩) and Urdu/Persian (۰–۹) digits into ASCII
   /// and drops grouping, so `double.tryParse` can read any keyboard's input.

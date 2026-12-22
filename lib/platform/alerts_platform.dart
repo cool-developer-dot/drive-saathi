@@ -51,6 +51,10 @@ abstract interface class AlertsPlatform {
   /// Removes every alert waiting to fire. Alerts already shown stay.
   Future<void> cancelScheduled();
 
+  /// Removes every alert, waiting or shown, after a restore: they were for
+  /// the replaced data.
+  Future<void> cancelAll();
+
   /// Schedules [message] for its time, inexactly: never an exact alarm.
   Future<void> schedule(AlertMessage message);
 
@@ -133,6 +137,9 @@ class LocalNotificationsAlerts implements AlertsPlatform {
   Future<void> cancelScheduled() => _plugin.cancelAllPendingNotifications();
 
   @override
+  Future<void> cancelAll() => _plugin.cancelAll();
+
+  @override
   Future<void> schedule(AlertMessage message) => _plugin.zonedSchedule(
     id: message.id,
     title: message.title,
@@ -200,6 +207,12 @@ class FakeAlerts implements AlertsPlatform {
 
   @override
   Future<void> cancelScheduled() async => scheduled.clear();
+
+  @override
+  Future<void> cancelAll() async {
+    scheduled.clear();
+    shown.clear();
+  }
 
   @override
   Future<void> schedule(AlertMessage message) async =>

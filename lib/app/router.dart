@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/preferences.dart';
+import '../features/backup/backup_screen.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/fuel/add_fuel_screen.dart';
 import '../features/gallery/component_gallery_screen.dart';
@@ -36,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final isDev = ref.read(appFlavorProvider).isDev;
 
   final router = GoRouter(
+    navigatorKey: ref.read(rootNavigatorKeyProvider),
     initialLocation: AppRoutes.loading,
     refreshListenable: gate,
     redirect: (context, state) {
@@ -157,6 +159,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.backup,
+        builder: (context, state) => const BackupScreen(),
       ),
       GoRoute(
         path: AppRoutes.gallery,

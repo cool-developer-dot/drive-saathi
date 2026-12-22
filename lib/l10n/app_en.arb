@@ -452,5 +452,107 @@
       }
     }
   },
-  "reportPercentUnderOne": "<1%"
+  "reportPercentUnderOne": "<1%",
+  "backupTitle": "Backup and restore",
+  "backupNever": "No backup yet",
+  "backupLast": "Last backup: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupWhy": "Your records are only on this phone. Keep a copy somewhere else, so you can bring them back if you change or lose this phone.",
+  "backupContents": "The file holds your vehicles, number plates, every log with its costs and notes, your reminders and settings. Anyone who has the file can read it.",
+  "actionShareBackup": "Share backup",
+  "actionSaveBackup": "Save to phone",
+  "backupMaking": "Making the backup…",
+  "backupShared": "Backup shared",
+  "backupSaved": "Backup saved",
+  "backupFailedTitle": "The backup was not made",
+  "backupUnchanged": "Your records are safe.",
+  "restoreHeading": "Restore",
+  "actionRestoreFile": "Restore from a file",
+  "restoreFileBody": "Choose a DriveSaathi backup file. You will see what is in it before anything changes.",
+  "restoreChecking": "Checking the file…",
+  "restoreAskTitle": "Restore this backup?",
+  "restoreMadeOn": "Made on",
+  "restoreLogs": "Logs",
+  "restoreReplaces": "This replaces everything now on this phone: {vehicles} and {logs}. Nothing is merged.",
+  "@restoreReplaces": {
+    "placeholders": {
+      "vehicles": {
+        "type": "String"
+      },
+      "logs": {
+        "type": "String"
+      }
+    }
+  },
+  "countVehicles": "{count, plural, =1{1 vehicle} other{{count} vehicles}}",
+  "@countVehicles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countLogs": "{count, plural, =1{1 log} other{{count} logs}}",
+  "@countLogs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreCanUndo": "A safety copy is kept for 7 days, so you can undo this.",
+  "restoreNothingHere": "There are no records on this phone yet, so nothing will be lost.",
+  "actionRestore": "Restore",
+  "restoreWorking": "Restoring…",
+  "restoreDone": "Backup restored",
+  "restoreFailedTitle": "This file can't be restored",
+  "restoreUnchanged": "Nothing on your phone was changed.",
+  "actionUndoRestore": "Undo restore",
+  "undoRestoreBody": "Restored on {date}. You can bring back what was here before until {until}.",
+  "@undoRestoreBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "undoRestoreAskTitle": "Undo the restore?",
+  "undoRestoreAskBody": "Your earlier records come back. Anything you added since the restore is lost.",
+  "undoRestoreDone": "Your earlier records are back",
+  "undoRestoreFailedTitle": "The restore could not be undone",
+  "problemUnreadable": "The file could not be opened. Save it to your phone first, then choose it again.",
+  "problemNotZip": "This is not a DriveSaathi backup. Choose a file with a name like {name}.",
+  "@problemNotZip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "problemNotBackup": "This zip file was not made by DriveSaathi. Choose a file with a name like {name}.",
+  "@problemNotBackup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "problemCutOff": "Part of the file is missing. Download or copy it again.",
+  "problemNewerVersion": "This backup was made by a newer version of DriveSaathi. Update the app first.",
+  "problemTooLarge": "The file is too large to be a DriveSaathi backup.",
+  "problemUnexpectedFiles": "The file holds things a backup never has, so it was not opened.",
+  "problemChecksum": "The file was changed or damaged after it was made. Use another copy of the backup.",
+  "problemDamagedRecords": "The records in this file are damaged. Use an older backup.",
+  "problemNoSpace": "Your phone's storage is full. Free some space and try again.",
+  "problemFailed": "Something went wrong. Please try again.",
+  "actionChooseAnother": "Choose another file"
 }

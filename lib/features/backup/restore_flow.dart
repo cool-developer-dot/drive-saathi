@@ -1,0 +1,198 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../app/routes.dart';
+import '../../core/widgets/undo_snack_bar.dart';
+import '../../data/backup/backup_format.dart';
+import '../../l10n/gen/app_localizations.dart';
+import 'backup_problem.dart';
+import 'restore_sheet.dart';
+
+final restoreFlowProvider = Provider<RestoreFlow>(RestoreFlow.new);
+
+/// Every way to restore ends here: from the Backup screen, from onboarding,
+/// and for a file opened from another app. It always shows what is in the
+/// file and asks first.
+class RestoreFlow {
+  RestoreFlow(this._ref);
+
+  final Ref _ref;
+
+  /// The sheet on screen, if any.
+  Route<Object?>? _sheet;
+  bool _restoring = false;
+
+  NavigatorState? get _navigator =>
+      _ref.read(rootNavigatorKeyProvider).currentState;
+
+  AppLocalizations get _l =>
+      lookupAppLocalizations(Locale(_ref.read(effectiveLanguageProvider)));
+
+  /// "Restore from a file".
+  Future<void> chooseFile() => _show(
+    () => _ref
+        .read(backupPlatformProvider)
+        .pick(maxBytes: _ref.read(backupServiceProvider).limits.zipBytes),
+  );
+
+  /// Shows the file another app opened with this one, if there is one.
+  Future<void> showOpened() => _show(
+    () => _ref
+        .read(backupPlatformProvider)
+        .takeOpened(maxBytes: _ref.read(backupServiceProvider).limits.zipBytes),
+  );
+
+  Future<void> _show(Future<String?> Function() file) async {
+    String? path;
+    BackupProblem? problem;
+    try {
+      path = await file();
+      if (path == null) return;
+    } on Object catch (error) {
+      final failure = BackupException.from(error);
+      debugPrint('DriveSaathi restore: $failure');
+      problem = failure.problem;
+    }
+    final navigator = _navigator;
+    if (navigator == null || _restoring) {
+      _delete(path);
+      return;
+    }
+    // The newest file wins over one still waiting for an answer.
+    if (_sheet case final old? when old.isActive) navigator.removeRoute(old);
+
+    final context = navigator.context;
+    if (!context.mounted) return;
+    final result = await showModalBottomSheet<RestoreAnswer>(
+      context: context,
+      isScrollControlled: true,
+      // Closing by dragging would skip the check that a restore is running.
+      enableDrag: false,
+      builder: (_) => RestoreSheet(
+        path: path,
+        problem: problem,
+        onShown: (route) => _sheet = route,
+        onRestoring: (value) => _restoring = value,
+      ),
+    );
+    _delete(path);
+    switch (result) {
+      case RestoreAnswer.restored:
+        await _refresh();
+        if (!context.mounted) return;
+        showUndoSnackBar(
+          ScaffoldMessenger.of(context),
+          message: _l.restoreDone,
+          undoLabel: _l.actionUndo,
+          onUndo: undo,
+        );
+      case RestoreAnswer.chooseAnother:
+        await chooseFile();
+      case null:
+        break;
+    }
+  }
+
+  /// Puts back what was on the phone before the last restore.
+  Future<void> undo() async {
+    if (_restoring) return;
+    _restoring = true;
+    try {
+      await _ref.read(backupServiceProvider).undo();
+    } on Object catch (error) {
+      final failure = BackupException.from(error);
+      debugPrint('DriveSaathi undo: $failure');
+      final context = _navigator?.context;
+      if (context == null || !context.mounted) return;
+      await showBackupProblem(
+        context,
+        title: _l.undoRestoreFailedTitle,
+        message: _l.backupProblem(
+          failure.problem,
+          _ref.read(formattersProvider),
+        ),
+        reassurance: _l.restoreUnchanged,
+      );
+      return;
+    } finally {
+      _restoring = false;
+    }
+    await _refresh();
+    final context = _navigator?.context;
+    if (context == null || !context.mounted) return;
+    showMessage(ScaffoldMessenger.of(context), _l.undoRestoreDone);
+  }
+
+  /// Everything on screen follows the new data: language, currency, units,
+  /// theme, every list and total, and the alerts.
+  Future<void> _refresh() async {
+    await _ref.read(preferencesProvider.notifier).reload();
+    _ref
+      ..invalidate(lastFuelPriceProvider)
+      ..invalidate(devAlertTimeProvider)
+      ..invalidate(backupStatusProvider);
+    // Any form left open was about the replaced data.
+    final context = _navigator?.context;
+    if (context != null && context.mounted) {
+      GoRouter.of(context).go(AppRoutes.home);
+    }
+    try {
+      await _ref.read(alertsPlatformProvider).cancelAll();
+      await _ref.read(alertServiceProvider).run();
+    } on Object catch (error) {
+      // The records are back; alerts are planned again at the next launch.
+      debugPrint('DriveSaathi alerts after restore: $error');
+    }
+  }
+
+  static void _delete(String? path) {
+    if (path == null) return;
+    try {
+      File(path).deleteSync();
+    } on FileSystemException {
+      // Cleaned up at the next launch.
+    }
+  }
+}
+
+/// Tidies up old backup files at launch, then watches for files opened from
+/// other apps. Wraps the whole app, so it also works during onboarding.
+class BackupHost extends ConsumerStatefulWidget {
+  const BackupHost({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<BackupHost> createState() => _BackupHostState();
+}
+
+class _BackupHostState extends ConsumerState<BackupHost> {
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      // The first real screen must be up before a sheet can open over it.
+      await ref.read(preferencesProvider.future);
+    } on Object {
+      // Without settings the app starts at onboarding.
+    }
+    if (!mounted) return;
+    await ref.read(backupServiceProvider).clean();
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    final flow = ref.read(restoreFlowProvider);
+    ref.read(backupPlatformProvider).listen(flow.showOpened);
+    await flow.showOpened();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

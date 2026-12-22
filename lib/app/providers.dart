@@ -1,10 +1,12 @@
 import 'dart:ui' show Locale, PlatformDispatcher;
 
+import 'package:flutter/widgets.dart' show GlobalKey, NavigatorState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../background/reminder_check.dart';
 import '../core/format/app_formatters.dart';
 import '../data/alerts/alert_service.dart';
+import '../data/backup/backup_service.dart';
 import '../data/db/app_database.dart';
 import '../data/repositories/expense_repository.dart';
 import '../data/repositories/fuel_log_repository.dart';
@@ -27,6 +29,7 @@ import '../domain/plan_limits.dart';
 import '../domain/preferences.dart';
 import '../domain/reminders.dart';
 import '../platform/alerts_platform.dart';
+import '../platform/backup_platform.dart';
 import '../platform/device_channel.dart';
 import 'flavor.dart';
 
@@ -36,6 +39,12 @@ final appFlavorProvider = Provider<AppFlavor>((ref) => AppFlavor.prod);
 
 final appDatabaseProvider = Provider<AppDatabase>(
   (ref) => throw UnimplementedError('Override appDatabaseProvider at startup'),
+);
+
+/// The app's outermost navigator, for sheets that belong to no screen, such
+/// as a backup opened from another app.
+final rootNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
+  (ref) => GlobalKey<NavigatorState>(),
 );
 
 /// Injectable clock so tests and golden images are stable.
@@ -121,6 +130,12 @@ class PreferencesController extends AsyncNotifier<AppPreferences> {
     final next = update(await future);
     state = AsyncData(next);
     await ref.read(settingsStoreProvider).writeAll(next.toMap());
+  }
+
+  /// Reads everything again, after a restore changed what is stored.
+  Future<void> reload() async {
+    final values = await ref.read(settingsStoreProvider).readAll();
+    state = AsyncData(AppPreferences.fromMap(values));
   }
 
   Future<void> completeOnboarding(OnboardingResult result) async {
@@ -342,4 +357,30 @@ final devAlertTimeProvider = FutureProvider<AlertTime>((ref) async {
   final values = await ref.watch(settingsStoreProvider).readAll();
   return AlertTime.tryParse(values[AlertKeys.devAlertTime]) ??
       AlertTime.standard;
+});
+
+// Backup ---------------------------------------------------------------------
+
+/// The share sheet and file picker. Start-up swaps in Android's.
+final backupPlatformProvider = Provider<BackupPlatform>(
+  (ref) => FakeBackupPlatform(),
+);
+
+final backupServiceProvider = Provider<BackupService>(
+  (ref) => BackupService(
+    db: ref.watch(appDatabaseProvider),
+    folders: ref.watch(backupPlatformProvider).folders,
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// When a backup last left the app, and the restore that can be undone.
+typedef BackupStatus = ({DateTime? lastBackup, UndoableRestore? undoable});
+
+final backupStatusProvider = FutureProvider<BackupStatus>((ref) async {
+  final service = ref.watch(backupServiceProvider);
+  return (
+    lastBackup: await service.lastBackup(),
+    undoable: await service.undoable(),
+  );
 });

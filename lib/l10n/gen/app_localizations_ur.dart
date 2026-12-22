@@ -901,4 +901,185 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reportPercentUnderOne => '⁦<1%⁩';
+
+  @override
+  String get backupTitle => 'بیک اپ اور بحالی';
+
+  @override
+  String get backupNever => 'ابھی تک کوئی بیک اپ نہیں';
+
+  @override
+  String backupLast(String date) {
+    return 'آخری بیک اپ: $date';
+  }
+
+  @override
+  String get backupWhy =>
+      'آپ کا ریکارڈ صرف اسی فون پر ہے۔ اس کی ایک کاپی کہیں اور رکھیں، تاکہ فون بدلنے یا گم ہونے پر سب کچھ واپس لا سکیں۔';
+
+  @override
+  String get backupContents =>
+      'فائل میں آپ کی گاڑیاں، نمبر پلیٹ، تمام اندراجات بمع خرچ اور نوٹ، یاد دہانیاں اور ترتیبات ہوتی ہیں۔ یہ فائل جس کے پاس ہو، وہ اسے پڑھ سکتا ہے۔';
+
+  @override
+  String get actionShareBackup => 'بیک اپ شیئر کریں';
+
+  @override
+  String get actionSaveBackup => 'فون میں محفوظ کریں';
+
+  @override
+  String get backupMaking => 'بیک اپ بن رہا ہے…';
+
+  @override
+  String get backupShared => 'بیک اپ شیئر ہو گیا';
+
+  @override
+  String get backupSaved => 'بیک اپ محفوظ ہو گیا';
+
+  @override
+  String get backupFailedTitle => 'بیک اپ نہیں بن سکا';
+
+  @override
+  String get backupUnchanged => 'آپ کا ریکارڈ محفوظ ہے۔';
+
+  @override
+  String get restoreHeading => 'بحالی';
+
+  @override
+  String get actionRestoreFile => 'فائل سے بحال کریں';
+
+  @override
+  String get restoreFileBody =>
+      'ڈرائیو ساتھی کی بیک اپ فائل چنیں۔ کچھ بھی بدلنے سے پہلے آپ کو دکھایا جائے گا کہ اس میں کیا ہے۔';
+
+  @override
+  String get restoreChecking => 'فائل کی جانچ ہو رہی ہے…';
+
+  @override
+  String get restoreAskTitle => 'یہ بیک اپ بحال کریں؟';
+
+  @override
+  String get restoreMadeOn => 'بنانے کی تاریخ';
+
+  @override
+  String get restoreLogs => 'اندراجات';
+
+  @override
+  String restoreReplaces(String vehicles, String logs) {
+    return 'اس فون پر ابھی جو کچھ ہے سب بدل جائے گا: $vehicles اور $logs۔ پرانا اور نیا ریکارڈ ملایا نہیں جائے گا۔';
+  }
+
+  @override
+  String countVehicles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گاڑیاں',
+      one: '1 گاڑی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countLogs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اندراجات',
+      one: '1 اندراج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreCanUndo =>
+      'ایک حفاظتی کاپی 7 دن تک رکھی جائے گی، تاکہ آپ اسے واپس لے سکیں۔';
+
+  @override
+  String get restoreNothingHere =>
+      'اس فون پر ابھی کوئی ریکارڈ نہیں، اس لیے کچھ ضائع نہیں ہو گا۔';
+
+  @override
+  String get actionRestore => 'بحال کریں';
+
+  @override
+  String get restoreWorking => 'بحال ہو رہا ہے…';
+
+  @override
+  String get restoreDone => 'بیک اپ بحال ہو گیا';
+
+  @override
+  String get restoreFailedTitle => 'یہ فائل بحال نہیں ہو سکتی';
+
+  @override
+  String get restoreUnchanged => 'آپ کے فون پر کچھ نہیں بدلا۔';
+
+  @override
+  String get actionUndoRestore => 'بحالی واپس لیں';
+
+  @override
+  String undoRestoreBody(String date, String until) {
+    return '$date کو بحال کیا گیا۔ اس سے پہلے کا ریکارڈ آپ $until تک واپس لا سکتے ہیں۔';
+  }
+
+  @override
+  String get undoRestoreAskTitle => 'بحالی واپس لیں؟';
+
+  @override
+  String get undoRestoreAskBody =>
+      'آپ کا پہلے والا ریکارڈ واپس آ جائے گا۔ بحالی کے بعد جو کچھ آپ نے شامل کیا وہ ختم ہو جائے گا۔';
+
+  @override
+  String get undoRestoreDone => 'آپ کا پہلے والا ریکارڈ واپس آ گیا';
+
+  @override
+  String get undoRestoreFailedTitle => 'بحالی واپس نہیں ہو سکی';
+
+  @override
+  String get problemUnreadable =>
+      'فائل نہیں کھل سکی۔ پہلے اسے فون میں محفوظ کریں، پھر دوبارہ چنیں۔';
+
+  @override
+  String problemNotZip(String name) {
+    return 'یہ ڈرائیو ساتھی کا بیک اپ نہیں ہے۔ ایسی فائل چنیں جس کا نام $name جیسا ہو۔';
+  }
+
+  @override
+  String problemNotBackup(String name) {
+    return 'یہ زپ فائل ڈرائیو ساتھی کی بنائی ہوئی نہیں ہے۔ ایسی فائل چنیں جس کا نام $name جیسا ہو۔';
+  }
+
+  @override
+  String get problemCutOff =>
+      'فائل کا کچھ حصہ غائب ہے۔ اسے دوبارہ ڈاؤن لوڈ یا کاپی کریں۔';
+
+  @override
+  String get problemNewerVersion =>
+      'یہ بیک اپ ڈرائیو ساتھی کے نئے ورژن کا ہے۔ پہلے ایپ اپ ڈیٹ کریں۔';
+
+  @override
+  String get problemTooLarge =>
+      'یہ فائل ڈرائیو ساتھی کے بیک اپ کے لیے بہت بڑی ہے۔';
+
+  @override
+  String get problemUnexpectedFiles =>
+      'فائل میں ایسی چیزیں ہیں جو بیک اپ میں نہیں ہوتیں، اس لیے اسے نہیں کھولا گیا۔';
+
+  @override
+  String get problemChecksum =>
+      'بننے کے بعد یہ فائل بدل گئی ہے یا خراب ہو گئی ہے۔ بیک اپ کی کوئی اور کاپی استعمال کریں۔';
+
+  @override
+  String get problemDamagedRecords =>
+      'اس فائل کا ریکارڈ خراب ہے۔ کوئی پرانا بیک اپ استعمال کریں۔';
+
+  @override
+  String get problemNoSpace =>
+      'آپ کے فون میں جگہ نہیں بچی۔ کچھ جگہ خالی کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get problemFailed => 'کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get actionChooseAnother => 'کوئی اور فائل چنیں';
 }

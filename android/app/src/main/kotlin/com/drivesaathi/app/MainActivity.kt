@@ -2,6 +2,8 @@ package com.drivesaathi.app
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
+import android.os.Bundle
 import android.os.PowerManager
 import android.telephony.TelephonyManager
 import io.flutter.embedding.android.FlutterActivity
@@ -16,10 +18,34 @@ import java.util.TimeZone
  *   pre-select currency and units during onboarding. No permission needed.
  * - capabilities: total RAM, battery saver and the low-RAM flag, used to
  *   decide whether frosted glass is affordable.
+ *
+ * Backup files are handled by [BackupFiles].
  */
 class MainActivity : FlutterActivity() {
+    private var backupFiles: BackupFiles? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // When Android rebuilds the screen, the file was already handled.
+        if (savedInstanceState == null) backupFiles?.offer(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        backupFiles?.offer(intent)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (backupFiles?.onActivityResult(requestCode, resultCode, data) != true) {
+            @Suppress("DEPRECATION")
+            super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        backupFiles = BackupFiles(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -28,6 +54,12 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        backupFiles?.dispose()
+        backupFiles = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     private fun regionHints(): Map<String, Any?> {

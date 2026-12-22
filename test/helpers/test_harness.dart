@@ -45,7 +45,7 @@ AppDatabase testDatabase() {
 /// with it, vehicles and logs come from that database.
 List<Override> testOverrides({
   required AppPreferences preferences,
-  MemorySettingsStore? store,
+  SettingsStore? store,
   String simCountry = 'PK',
   RegionHints? regionHints,
   AppDatabase? database,

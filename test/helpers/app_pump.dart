@@ -1,5 +1,6 @@
 import 'package:drive_saathi/app/app.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
+import 'package:drive_saathi/data/repositories/settings_store.dart';
 import 'package:drive_saathi/domain/country/country_detector.dart';
 import 'package:drive_saathi/domain/enums.dart';
 import 'package:drive_saathi/domain/preferences.dart';
@@ -83,7 +84,9 @@ enum Seed {
 }
 
 /// Starts the whole app on a real in-memory database, past onboarding.
-/// [size] is in dp; the default is a 360 × 800 phone.
+/// [size] is in dp; the default is a 360 × 800 phone. With [savedSettings]
+/// the settings are in the database too, as on a phone, so that a restore
+/// can replace them.
 Future<AppDatabase> pumpAppWithData(
   WidgetTester tester,
   AppPreferences preferences, {
@@ -92,6 +95,8 @@ Future<AppDatabase> pumpAppWithData(
   double textScale = 1,
   RegionHints? regionHints,
   List<Override> extra = const [],
+  bool savedSettings = false,
+  bool onboardingDone = true,
 }) async {
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
@@ -126,14 +131,22 @@ Future<AppDatabase> pumpAppWithData(
     }
   });
 
+  final saved = preferences.copyWith(
+    onboardingDone: onboardingDone,
+    activeVehicleId: seed == Seed.none ? null : cityId,
+  );
+  DriftSettingsStore? store;
+  if (savedSettings) {
+    store = DriftSettingsStore(db);
+    await tester.runAsync(() => store!.writeAll(saved.toMap()));
+  }
+
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         ...testOverrides(
-          preferences: preferences.copyWith(
-            onboardingDone: true,
-            activeVehicleId: seed == Seed.none ? null : cityId,
-          ),
+          preferences: saved,
+          store: store,
           regionHints: regionHints,
           database: db,
         ),
@@ -157,3 +170,19 @@ Future<void> goRoute(WidgetTester tester, String location) async {
   GoRouter.of(tester.element(find.byType(Navigator).first)).go(location);
   await tester.pumpAndSettle();
 }
+
+/// Waits for real work, such as files and other threads, that a widget
+/// test's own clock does not drive.
+Future<void> pumpUntil(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 400 && !done(); i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump(const Duration(milliseconds: 10));
+  }
+  expect(done(), isTrue, reason: 'waited 4 seconds');
+  await tester.pumpAndSettle();
+}
+
+Future<void> pumpUntilFound(WidgetTester tester, Finder finder) =>
+    pumpUntil(tester, () => finder.evaluate().isNotEmpty);

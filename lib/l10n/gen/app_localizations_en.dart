@@ -904,4 +904,185 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportPercentUnderOne => '<1%';
+
+  @override
+  String get backupTitle => 'Backup and restore';
+
+  @override
+  String get backupNever => 'No backup yet';
+
+  @override
+  String backupLast(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupWhy =>
+      'Your records are only on this phone. Keep a copy somewhere else, so you can bring them back if you change or lose this phone.';
+
+  @override
+  String get backupContents =>
+      'The file holds your vehicles, number plates, every log with its costs and notes, your reminders and settings. Anyone who has the file can read it.';
+
+  @override
+  String get actionShareBackup => 'Share backup';
+
+  @override
+  String get actionSaveBackup => 'Save to phone';
+
+  @override
+  String get backupMaking => 'Making the backup…';
+
+  @override
+  String get backupShared => 'Backup shared';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupFailedTitle => 'The backup was not made';
+
+  @override
+  String get backupUnchanged => 'Your records are safe.';
+
+  @override
+  String get restoreHeading => 'Restore';
+
+  @override
+  String get actionRestoreFile => 'Restore from a file';
+
+  @override
+  String get restoreFileBody =>
+      'Choose a DriveSaathi backup file. You will see what is in it before anything changes.';
+
+  @override
+  String get restoreChecking => 'Checking the file…';
+
+  @override
+  String get restoreAskTitle => 'Restore this backup?';
+
+  @override
+  String get restoreMadeOn => 'Made on';
+
+  @override
+  String get restoreLogs => 'Logs';
+
+  @override
+  String restoreReplaces(String vehicles, String logs) {
+    return 'This replaces everything now on this phone: $vehicles and $logs. Nothing is merged.';
+  }
+
+  @override
+  String countVehicles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vehicles',
+      one: '1 vehicle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countLogs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count logs',
+      one: '1 log',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreCanUndo =>
+      'A safety copy is kept for 7 days, so you can undo this.';
+
+  @override
+  String get restoreNothingHere =>
+      'There are no records on this phone yet, so nothing will be lost.';
+
+  @override
+  String get actionRestore => 'Restore';
+
+  @override
+  String get restoreWorking => 'Restoring…';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreFailedTitle => 'This file can\'t be restored';
+
+  @override
+  String get restoreUnchanged => 'Nothing on your phone was changed.';
+
+  @override
+  String get actionUndoRestore => 'Undo restore';
+
+  @override
+  String undoRestoreBody(String date, String until) {
+    return 'Restored on $date. You can bring back what was here before until $until.';
+  }
+
+  @override
+  String get undoRestoreAskTitle => 'Undo the restore?';
+
+  @override
+  String get undoRestoreAskBody =>
+      'Your earlier records come back. Anything you added since the restore is lost.';
+
+  @override
+  String get undoRestoreDone => 'Your earlier records are back';
+
+  @override
+  String get undoRestoreFailedTitle => 'The restore could not be undone';
+
+  @override
+  String get problemUnreadable =>
+      'The file could not be opened. Save it to your phone first, then choose it again.';
+
+  @override
+  String problemNotZip(String name) {
+    return 'This is not a DriveSaathi backup. Choose a file with a name like $name.';
+  }
+
+  @override
+  String problemNotBackup(String name) {
+    return 'This zip file was not made by DriveSaathi. Choose a file with a name like $name.';
+  }
+
+  @override
+  String get problemCutOff =>
+      'Part of the file is missing. Download or copy it again.';
+
+  @override
+  String get problemNewerVersion =>
+      'This backup was made by a newer version of DriveSaathi. Update the app first.';
+
+  @override
+  String get problemTooLarge =>
+      'The file is too large to be a DriveSaathi backup.';
+
+  @override
+  String get problemUnexpectedFiles =>
+      'The file holds things a backup never has, so it was not opened.';
+
+  @override
+  String get problemChecksum =>
+      'The file was changed or damaged after it was made. Use another copy of the backup.';
+
+  @override
+  String get problemDamagedRecords =>
+      'The records in this file are damaged. Use an older backup.';
+
+  @override
+  String get problemNoSpace =>
+      'Your phone\'s storage is full. Free some space and try again.';
+
+  @override
+  String get problemFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get actionChooseAnother => 'Choose another file';
 }

@@ -17,4 +17,29 @@ void main() {
     expect(manifest, contains('ScheduledNotificationBootReceiver'));
     expect(manifest, contains('android.intent.action.MY_PACKAGE_REPLACED'));
   });
+
+  test('backups need no storage or network permission', () {
+    for (final permission in [
+      'READ_EXTERNAL_STORAGE',
+      'WRITE_EXTERNAL_STORAGE',
+      'MANAGE_EXTERNAL_STORAGE',
+      'READ_MEDIA',
+      'android.permission.INTERNET',
+    ]) {
+      expect(manifest, isNot(contains(permission)));
+    }
+  });
+
+  test('a zip from another app opens in the one running copy of this app', () {
+    final activity = manifest.substring(
+      manifest.indexOf('android:name=".MainActivity"'),
+      manifest.indexOf('</activity>'),
+    );
+    expect(activity, contains('android:launchMode="singleTask"'));
+    expect(activity, contains('android.intent.action.VIEW'));
+    expect(activity, contains('android:mimeType="application/zip"'));
+    // Only files another app hands over, never a path on the phone.
+    expect(activity, contains('android:scheme="content"'));
+    expect(activity, isNot(contains('android:scheme="file"')));
+  });
 }

@@ -20,6 +20,14 @@ AppFormatters _formatters({
 }
 
 void main() {
+  test('Arabic digits change numbers, never the end of a sentence', () {
+    final f = _formatters(language: 'ar', digits: DigitStyle.arabicIndic);
+    expect(f.digits('قبل 7 أيام.'), 'قبل ٧ أيام.');
+    expect(f.digits('1,234.5'), '١٬٢٣٤٫٥');
+    expect(f.digits('12.'), '١٢٫');
+    expect(f.digits('a, b.'), 'a, b.');
+  });
+
   test('rupees show without decimals', () {
     expect(_formatters().money(1845000), 'Rs\u00A018,450');
   });

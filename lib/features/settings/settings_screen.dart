@@ -33,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
         CountryProfile.byCode(prefs.countryCode) ?? CountryProfile.fallback;
     final currency = CurrencyInfo.of(prefs.currencyCode);
     final f = ref.watch(formattersProvider);
+    final lastBackup = ref.watch(backupStatusProvider).value?.lastBackup;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
@@ -135,6 +136,21 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: DsSpacing.md),
+          DsCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: const Icon(Icons.settings_backup_restore_rounded),
+              title: Text(l.backupTitle),
+              subtitle: Text(
+                lastBackup == null
+                    ? l.backupNever
+                    : l.backupLast(f.fullDate(lastBackup.toLocal())),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(AppRoutes.backup),
             ),
           ),
           if (isDev) ...[

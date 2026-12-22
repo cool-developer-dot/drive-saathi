@@ -17,6 +17,7 @@ import '../../domain/country/country_profile.dart';
 import '../../domain/country/currency.dart';
 import '../../domain/enums.dart';
 import '../../domain/units.dart';
+import '../backup/restore_flow.dart';
 
 /// Three steps, under a minute: language, region, first vehicle.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -459,6 +460,13 @@ class _LanguageStep extends ConsumerWidget {
           ),
           const SizedBox(height: DsSpacing.sm),
         ],
+        const SizedBox(height: DsSpacing.xs),
+        // For a new phone, or after installing the app again.
+        TextButton.icon(
+          onPressed: ref.read(restoreFlowProvider).chooseFile,
+          icon: const Icon(Icons.settings_backup_restore_rounded),
+          label: Text(l.actionRestoreFile),
+        ),
       ],
     );
   }

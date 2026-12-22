@@ -914,4 +914,191 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportPercentUnderOne => '⁦<1٪⁩';
+
+  @override
+  String get backupTitle => 'النسخ الاحتياطي والاستعادة';
+
+  @override
+  String get backupNever => 'لا توجد نسخة احتياطية بعد';
+
+  @override
+  String backupLast(String date) {
+    return 'آخر نسخة احتياطية: $date';
+  }
+
+  @override
+  String get backupWhy =>
+      'سجلاتك موجودة على هذا الهاتف فقط. احتفظ بنسخة في مكان آخر لتستعيدها إذا غيّرت هاتفك أو فقدته.';
+
+  @override
+  String get backupContents =>
+      'يحتوي الملف على مركباتك وأرقام اللوحات وكل السجلات بتكاليفها وملاحظاتها، وتذكيراتك وإعداداتك. كل من لديه الملف يمكنه قراءته.';
+
+  @override
+  String get actionShareBackup => 'مشاركة النسخة الاحتياطية';
+
+  @override
+  String get actionSaveBackup => 'حفظ على الهاتف';
+
+  @override
+  String get backupMaking => 'جارٍ إنشاء النسخة…';
+
+  @override
+  String get backupShared => 'تمت مشاركة النسخة الاحتياطية';
+
+  @override
+  String get backupSaved => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupFailedTitle => 'لم يتم إنشاء النسخة الاحتياطية';
+
+  @override
+  String get backupUnchanged => 'سجلاتك بأمان.';
+
+  @override
+  String get restoreHeading => 'الاستعادة';
+
+  @override
+  String get actionRestoreFile => 'الاستعادة من ملف';
+
+  @override
+  String get restoreFileBody =>
+      'اختر ملف نسخة احتياطية من DriveSaathi. سترى محتواه قبل أن يتغيّر أي شيء.';
+
+  @override
+  String get restoreChecking => 'جارٍ فحص الملف…';
+
+  @override
+  String get restoreAskTitle => 'هل تريد استعادة هذه النسخة؟';
+
+  @override
+  String get restoreMadeOn => 'تاريخ الإنشاء';
+
+  @override
+  String get restoreLogs => 'السجلات';
+
+  @override
+  String restoreReplaces(String vehicles, String logs) {
+    return 'سيُستبدل كل ما على هذا الهاتف الآن: $vehicles و$logs. لن يُدمج شيء.';
+  }
+
+  @override
+  String countVehicles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مركبة',
+      few: '$count مركبات',
+      two: 'مركبتان',
+      one: 'مركبة واحدة',
+      zero: 'لا مركبات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countLogs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل',
+      many: '$count سجلًا',
+      few: '$count سجلات',
+      two: 'سجلان',
+      one: 'سجل واحد',
+      zero: 'لا سجلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreCanUndo =>
+      'نحتفظ بنسخة أمان لمدة 7 أيام لتتمكن من التراجع.';
+
+  @override
+  String get restoreNothingHere =>
+      'لا توجد سجلات على هذا الهاتف بعد، لذا لن يضيع شيء.';
+
+  @override
+  String get actionRestore => 'استعادة';
+
+  @override
+  String get restoreWorking => 'جارٍ الاستعادة…';
+
+  @override
+  String get restoreDone => 'تمت استعادة النسخة الاحتياطية';
+
+  @override
+  String get restoreFailedTitle => 'لا يمكن استعادة هذا الملف';
+
+  @override
+  String get restoreUnchanged => 'لم يتغيّر شيء على هاتفك.';
+
+  @override
+  String get actionUndoRestore => 'التراجع عن الاستعادة';
+
+  @override
+  String undoRestoreBody(String date, String until) {
+    return 'تمت الاستعادة في $date. يمكنك إرجاع ما كان هنا قبلها حتى $until.';
+  }
+
+  @override
+  String get undoRestoreAskTitle => 'هل تريد التراجع عن الاستعادة؟';
+
+  @override
+  String get undoRestoreAskBody =>
+      'ستعود سجلاتك السابقة، وسيُحذف كل ما أضفته بعد الاستعادة.';
+
+  @override
+  String get undoRestoreDone => 'عادت سجلاتك السابقة';
+
+  @override
+  String get undoRestoreFailedTitle => 'تعذّر التراجع عن الاستعادة';
+
+  @override
+  String get problemUnreadable =>
+      'تعذّر فتح الملف. احفظه على هاتفك أولًا ثم اختره من جديد.';
+
+  @override
+  String problemNotZip(String name) {
+    return 'هذا الملف ليس نسخة احتياطية من DriveSaathi. اختر ملفًا اسمه مثل $name.';
+  }
+
+  @override
+  String problemNotBackup(String name) {
+    return 'ملف zip هذا لم يُنشئه DriveSaathi. اختر ملفًا اسمه مثل $name.';
+  }
+
+  @override
+  String get problemCutOff => 'جزء من الملف مفقود. نزّله أو انسخه من جديد.';
+
+  @override
+  String get problemNewerVersion =>
+      'أُنشئت هذه النسخة بإصدار أحدث من DriveSaathi. حدّث التطبيق أولًا.';
+
+  @override
+  String get problemTooLarge =>
+      'الملف أكبر من أن يكون نسخة احتياطية من DriveSaathi.';
+
+  @override
+  String get problemUnexpectedFiles =>
+      'يحتوي الملف على أشياء لا توجد في النسخ الاحتياطية، لذلك لم يُفتح.';
+
+  @override
+  String get problemChecksum =>
+      'تغيّر الملف أو تلف بعد إنشائه. استخدم نسخة أخرى منه.';
+
+  @override
+  String get problemDamagedRecords =>
+      'السجلات في هذا الملف تالفة. استخدم نسخة احتياطية أقدم.';
+
+  @override
+  String get problemNoSpace =>
+      'مساحة هاتفك ممتلئة. أفرغ بعض المساحة وحاول من جديد.';
+
+  @override
+  String get problemFailed => 'حدث خطأ ما. يُرجى المحاولة من جديد.';
+
+  @override
+  String get actionChooseAnother => 'اختيار ملف آخر';
 }

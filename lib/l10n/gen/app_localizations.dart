@@ -1677,6 +1677,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'<1%'**
   String get reportPercentUnderOne;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNever;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLast(String date);
+
+  /// No description provided for @backupWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are only on this phone. Keep a copy somewhere else, so you can bring them back if you change or lose this phone.'**
+  String get backupWhy;
+
+  /// No description provided for @backupContents.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds your vehicles, number plates, every log with its costs and notes, your reminders and settings. Anyone who has the file can read it.'**
+  String get backupContents;
+
+  /// No description provided for @actionShareBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup'**
+  String get actionShareBackup;
+
+  /// No description provided for @actionSaveBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to phone'**
+  String get actionSaveBackup;
+
+  /// No description provided for @backupMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the backup…'**
+  String get backupMaking;
+
+  /// No description provided for @backupShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup shared'**
+  String get backupShared;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not made'**
+  String get backupFailedTitle;
+
+  /// No description provided for @backupUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are safe.'**
+  String get backupUnchanged;
+
+  /// No description provided for @restoreHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreHeading;
+
+  /// No description provided for @actionRestoreFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a file'**
+  String get actionRestoreFile;
+
+  /// No description provided for @restoreFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a DriveSaathi backup file. You will see what is in it before anything changes.'**
+  String get restoreFileBody;
+
+  /// No description provided for @restoreChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the file…'**
+  String get restoreChecking;
+
+  /// No description provided for @restoreAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreAskTitle;
+
+  /// No description provided for @restoreMadeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on'**
+  String get restoreMadeOn;
+
+  /// No description provided for @restoreLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs'**
+  String get restoreLogs;
+
+  /// No description provided for @restoreReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'This replaces everything now on this phone: {vehicles} and {logs}. Nothing is merged.'**
+  String restoreReplaces(String vehicles, String logs);
+
+  /// No description provided for @countVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vehicle} other{{count} vehicles}}'**
+  String countVehicles(int count);
+
+  /// No description provided for @countLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 log} other{{count} logs}}'**
+  String countLogs(int count);
+
+  /// No description provided for @restoreCanUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'A safety copy is kept for 7 days, so you can undo this.'**
+  String get restoreCanUndo;
+
+  /// No description provided for @restoreNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no records on this phone yet, so nothing will be lost.'**
+  String get restoreNothingHere;
+
+  /// No description provided for @actionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get actionRestore;
+
+  /// No description provided for @restoreWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get restoreWorking;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can\'t be restored'**
+  String get restoreFailedTitle;
+
+  /// No description provided for @restoreUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your phone was changed.'**
+  String get restoreUnchanged;
+
+  /// No description provided for @actionUndoRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo restore'**
+  String get actionUndoRestore;
+
+  /// No description provided for @undoRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored on {date}. You can bring back what was here before until {until}.'**
+  String undoRestoreBody(String date, String until);
+
+  /// No description provided for @undoRestoreAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the restore?'**
+  String get undoRestoreAskTitle;
+
+  /// No description provided for @undoRestoreAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier records come back. Anything you added since the restore is lost.'**
+  String get undoRestoreAskBody;
+
+  /// No description provided for @undoRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier records are back'**
+  String get undoRestoreDone;
+
+  /// No description provided for @undoRestoreFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The restore could not be undone'**
+  String get undoRestoreFailedTitle;
+
+  /// No description provided for @problemUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened. Save it to your phone first, then choose it again.'**
+  String get problemUnreadable;
+
+  /// No description provided for @problemNotZip.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a DriveSaathi backup. Choose a file with a name like {name}.'**
+  String problemNotZip(String name);
+
+  /// No description provided for @problemNotBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This zip file was not made by DriveSaathi. Choose a file with a name like {name}.'**
+  String problemNotBackup(String name);
+
+  /// No description provided for @problemCutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the file is missing. Download or copy it again.'**
+  String get problemCutOff;
+
+  /// No description provided for @problemNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of DriveSaathi. Update the app first.'**
+  String get problemNewerVersion;
+
+  /// No description provided for @problemTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large to be a DriveSaathi backup.'**
+  String get problemTooLarge;
+
+  /// No description provided for @problemUnexpectedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds things a backup never has, so it was not opened.'**
+  String get problemUnexpectedFiles;
+
+  /// No description provided for @problemChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was changed or damaged after it was made. Use another copy of the backup.'**
+  String get problemChecksum;
+
+  /// No description provided for @problemDamagedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'The records in this file are damaged. Use an older backup.'**
+  String get problemDamagedRecords;
+
+  /// No description provided for @problemNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s storage is full. Free some space and try again.'**
+  String get problemNoSpace;
+
+  /// No description provided for @problemFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get problemFailed;
+
+  /// No description provided for @actionChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get actionChooseAnother;
 }
 
 class _AppLocalizationsDelegate
