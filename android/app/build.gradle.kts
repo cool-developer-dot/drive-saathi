@@ -1,8 +1,28 @@
+import java.security.KeyStore
+import java.security.cert.X509Certificate
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Signing the store app -------------------------------------------------------
+//
+// android/key.properties says where the upload key is and is never in git.
+// Make both with tool/create_upload_key.sh. Without them only the dev app can
+// be built: the store app never falls back to the debug key.
+val uploadKeyFile = rootProject.file("key.properties")
+val uploadKey =
+    Properties().apply {
+        if (uploadKeyFile.exists()) uploadKeyFile.inputStream().use { load(it) }
+    }
+
+// CI has no upload key. This builds the store app without any signature, so
+// the result can be checked but never installed or uploaded.
+val unsignedStoreBuild =
+    providers.gradleProperty("unsignedStoreBuild").orNull == "true"
 
 android {
     namespace = "com.drivesaathi.app"
@@ -36,6 +56,15 @@ android {
         resValues = true
     }
 
+    signingConfigs {
+        create("upload") {
+            uploadKey.getProperty("storeFile")?.let { storeFile = file(it) }
+            storePassword = uploadKey.getProperty("storePassword")
+            keyAlias = uploadKey.getProperty("keyAlias")
+            keyPassword = uploadKey.getProperty("keyPassword")
+        }
+    }
+
     // dev installs beside the store app and shows the component gallery.
     flavorDimensions += "env"
     productFlavors {
@@ -44,17 +73,20 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "DriveSaathi Dev")
+            signingConfig = signingConfigs.getByName("debug")
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "DriveSaathi")
+            signingConfig =
+                if (unsignedStoreBuild) null else signingConfigs.getByName("upload")
         }
     }
 
     buildTypes {
         release {
-            // Debug keys until the release week sets up Play App Signing.
-            signingConfig = signingConfigs.getByName("debug")
+            // Each flavour brings its own key: see productFlavors.
+            signingConfig = null
         }
     }
 }
@@ -71,4 +103,59 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+/** Stops a store build that has no upload key, before anything is compiled. */
+abstract class CheckUploadKey : DefaultTask() {
+    // The password stays out of the build's inputs, reports and messages.
+    @get:Internal
+    val key = Properties()
+
+    @get:Internal
+    abstract val keyStoreFile: RegularFileProperty
+
+    @TaskAction
+    fun check() {
+        val missing =
+            listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+                .filter { key.getProperty(it).isNullOrBlank() }
+        if (missing.isNotEmpty()) {
+            refuse("android/key.properties is missing, or has no ${missing.joinToString()}")
+        }
+        val file = keyStoreFile.get().asFile
+        if (!file.isFile) refuse("the key file named in android/key.properties was not found")
+        val alias = key.getProperty("keyAlias")
+        val certificate =
+            try {
+                KeyStore
+                    .getInstance(file, key.getProperty("storePassword").toCharArray())
+                    .getCertificate(alias) as? X509Certificate
+            } catch (_: Exception) {
+                refuse("the key file could not be opened; check the password")
+            }
+        if (certificate == null) refuse("the key file has no key with the name in keyAlias")
+        // By what the key says, not by its file name: a copy is refused too.
+        if (certificate.subjectX500Principal.name.contains("CN=Android Debug", true)) {
+            refuse("this is Android's debug key")
+        }
+    }
+
+    private fun refuse(why: String): Nothing =
+        throw GradleException(
+            "The store app was not built: $why.\n" +
+                "Create the upload key with tool/create_upload_key.sh. " +
+                "The dev app needs no key: --flavor dev -t lib/main_dev.dart",
+        )
+}
+
+val checkUploadKey =
+    tasks.register<CheckUploadKey>("checkUploadKey") {
+        key.putAll(uploadKey)
+        uploadKey.getProperty("storeFile")?.let { keyStoreFile.set(file(it)) }
+    }
+
+if (!unsignedStoreBuild) {
+    tasks
+        .matching { it.name == "preProdReleaseBuild" }
+        .configureEach { dependsOn(checkUploadKey) }
 }
