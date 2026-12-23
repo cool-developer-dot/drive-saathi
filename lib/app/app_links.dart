@@ -1,5 +1,5 @@
 /// The app's public addresses. The store build is refused while either is
-/// still an example (see `tool/check_store_build.sh`).
+/// still an example (see `tool/check_store_build.py`).
 abstract final class AppLinks {
   static const supportEmail = 'support@example.com';
 
