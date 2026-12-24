@@ -71,7 +71,7 @@ class RemoteValues {
         for (final place in AdPlace.values)
           if (ads[place.name] == false) place,
       },
-      freeVehicles: free is int && free > minFreeVehicles
+      freeVehicles: free is int
           ? free.clamp(minFreeVehicles, _maxFreeVehicles)
           : minFreeVehicles,
     );
