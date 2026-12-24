@@ -5,13 +5,32 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Plans alerts again after a restart or an app update. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- Feedback and crash reports, and nothing else, go online. Firebase
-         uses the second one to notice when a connection is back. -->
+    <!-- Feedback, crash reports, usage counts, fuel prices, ads, Pro and the
+         driver's own Google Drive. Logging works without any of it. The
+         second one is for noticing when a connection is back. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <!-- Belongs to reCAPTCHA, which comes with App Check and is not used. -->
     <uses-permission
         android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"
+        tools:node="remove"/>
+    <!-- Ads: lets Google limit how often the same ad is shown. The driver can
+         delete this number in the phone's settings. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <!-- Left out on purpose: Android's newer ways to follow someone's
+         interests across apps. They come along with the ads library. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_TOPICS"
+        tools:node="remove"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+        tools:node="remove"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE"
+        tools:node="remove"/>
+    <!-- Left out on purpose: which advert led to installing the app. -->
+    <uses-permission
+        android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
         tools:node="remove"/>
     <!-- Left out on purpose: workmanager brings these along for long jobs.
          The daily reminder check is a short one. -->
@@ -96,6 +115,31 @@
         <meta-data
             android:name="firebase_sessions_enabled"
             android:value="false" />
+        <!-- Usage counts: off until the driver's choice was read, never linked
+             to the phone's advertising ID, and never used for ads. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_ssaid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
+        <!-- The AdMob app, from lib/app/ad_ids.dart. The ads library refuses
+             to start without it, and may measure nothing before consent. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${adMobApp}" />
+        <meta-data
+            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+            android:value="true" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

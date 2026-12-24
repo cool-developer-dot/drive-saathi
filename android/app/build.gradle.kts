@@ -42,6 +42,18 @@ if (listOf("dev", "prod").all { file("src/$it/google-services.json").exists() })
     }
 }
 
+// Ads -------------------------------------------------------------------------
+//
+// The AdMob app's number is needed here and in Dart, so it is written down
+// once, in Dart. The dev app always uses Google's test number.
+val testAdMobApp = "ca-app-pub-3940256099942544~3347511713"
+val storeAdMobApp =
+    Regex("storeApp = '(ca-app-pub-[0-9]+~[0-9]+)'")
+        .find(rootProject.file("../lib/app/ad_ids.dart").readText())
+        ?.groupValues
+        ?.get(1)
+        ?: throw GradleException("lib/app/ad_ids.dart has no AdMob app id")
+
 android {
     namespace = "com.drivesaathi.app"
     // flutter_local_notifications 23 needs API 37 to compile against.
@@ -92,10 +104,12 @@ android {
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "DriveSaathi Dev")
             signingConfig = signingConfigs.getByName("debug")
+            manifestPlaceholders["adMobApp"] = testAdMobApp
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "DriveSaathi")
+            manifestPlaceholders["adMobApp"] = storeAdMobApp
             signingConfig =
                 if (unsignedStoreBuild) null else signingConfigs.getByName("upload")
         }

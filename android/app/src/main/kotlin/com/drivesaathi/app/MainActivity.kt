@@ -5,8 +5,10 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.provider.Settings
 import android.telephony.TelephonyManager
 import com.google.firebase.FirebaseOptions
 import io.flutter.embedding.android.FlutterActivity
@@ -22,6 +24,8 @@ import java.util.TimeZone
  * - capabilities: total RAM, battery saver and the low-RAM flag, used to
  *   decide whether frosted glass is affordable; and whether this build knows
  *   a Firebase project.
+ *   Also the phone's maker, because some brands stop apps to save battery.
+ * - openAppSettings: the phone's own page about this app.
  * - openLink: hands a web page or an email address to another app; false when
  *   the phone has none.
  * - cleanCrashes, deleteCrashReports: see [CrashCleaner].
@@ -59,6 +63,10 @@ class MainActivity : FlutterActivity() {
                     "regionHints" -> result.success(regionHints())
                     "capabilities" -> result.success(capabilities())
                     "openLink" -> result.success(openLink(call.arguments as String))
+                    "openAppSettings" -> {
+                        openAppSettings()
+                        result.success(null)
+                    }
                     "cleanCrashes" -> {
                         CrashCleaner.install()
                         result.success(null)
@@ -77,6 +85,14 @@ class MainActivity : FlutterActivity() {
         backupFiles = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
+
+    private fun openAppSettings() =
+        startActivity(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", packageName, null),
+            ),
+        )
 
     private fun openLink(link: String): Boolean {
         val uri = Uri.parse(link)
@@ -136,6 +152,7 @@ class MainActivity : FlutterActivity() {
             "totalRamBytes" to memory.totalMem,
             "powerSaveMode" to (power?.isPowerSaveMode ?: false),
             "lowRamDevice" to activityManager.isLowRamDevice,
+            "maker" to Build.MANUFACTURER,
             "hasFirebase" to (FirebaseOptions.fromResource(this) != null),
         )
     }
