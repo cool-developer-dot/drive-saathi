@@ -1,23 +1,29 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 
 import '../app/flavor.dart';
 import '../data/crash/crash_reports.dart';
 import '../data/feedback/feedback_sender.dart';
+import '../data/remote/remote_store.dart';
+import '../data/statistics/usage_statistics.dart';
 import '../domain/clean_error.dart';
+import '../domain/remote_values.dart';
 import 'device_channel.dart';
 
-// The only file that touches Firebase, and so the only way out of the phone.
+// The only file that touches Firebase.
 //
 // Firebase does not start with the app: the manifest leaves out its automatic
-// start. It starts here, for the first crash report or the first feedback, so
-// the app opens and works the same when Google cannot be reached.
+// start. It starts here, after the first screen and only for something that
+// needs it, so the app opens and works the same when Google cannot be reached.
 //
 // Which project it talks to comes from google-services.json, one for the dev
-// app and one for the store app. Without that file starting fails, crash
-// reports stay silent and feedback says it was not sent.
+// app and one for the store app. Without that file starting fails: crash
+// reports and statistics stay silent, there are no fuel prices, and feedback
+// says it was not sent.
 
 Future<void>? _started;
 
@@ -132,4 +138,60 @@ class FirestoreFeedbackStore implements FeedbackStore {
     await FirebaseAppCheck.instance.setTokenAutoRefreshEnabled(false);
     _proved = true;
   }
+}
+
+/// Fuel prices and where ads show, from Firebase Remote Config.
+class FirebaseRemoteSource implements RemoteSource {
+  const FirebaseRemoteSource();
+
+  @override
+  Future<Map<String, String>> fetch() async {
+    await _start();
+    final config = FirebaseRemoteConfig.instance;
+    await config.setConfigSettings(
+      RemoteConfigSettings(
+        fetchTimeout: const Duration(seconds: 20),
+        // The app itself decides how often to ask.
+        minimumFetchInterval: Duration.zero,
+      ),
+    );
+    await config.fetchAndActivate();
+    return {
+      for (final key in const [RemoteValues.fuelPricesKey, RemoteValues.adsKey])
+        if (config.getString(key) case final text when text.isNotEmpty)
+          key: text,
+    };
+  }
+}
+
+/// Counts in Firebase Analytics. The manifest keeps it off until [turnOn],
+/// and keeps the phone's advertising ID out of it for good.
+class FirebaseStatisticsPlatform implements StatisticsPlatform {
+  const FirebaseStatisticsPlatform();
+
+  @override
+  Future<void> turnOn() async {
+    await _start();
+    final analytics = FirebaseAnalytics.instance;
+    // Only to count: never for ads, whatever the ads consent says.
+    await analytics.setConsent(
+      analyticsStorageConsentGranted: true,
+      adStorageConsentGranted: false,
+      adUserDataConsentGranted: false,
+      adPersonalizationSignalsConsentGranted: false,
+    );
+    await analytics.setAnalyticsCollectionEnabled(true);
+  }
+
+  @override
+  Future<void> turnOff() async {
+    await _start();
+    final analytics = FirebaseAnalytics.instance;
+    await analytics.setAnalyticsCollectionEnabled(false);
+    await analytics.resetAnalyticsData();
+  }
+
+  @override
+  Future<void> count(UsageEvent event) =>
+      FirebaseAnalytics.instance.logEvent(name: event.id);
 }

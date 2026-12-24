@@ -1,5 +1,6 @@
 import 'dart:ui' show Locale, PlatformDispatcher;
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 
 import '../domain/country/country_detector.dart';
@@ -12,6 +13,7 @@ class DeviceCapabilities {
     required this.powerSaveMode,
     required this.lowRamDevice,
     this.hasFirebase = false,
+    this.maker,
   });
 
   /// Assumes a capable phone when the platform cannot tell us.
@@ -25,6 +27,9 @@ class DeviceCapabilities {
   final bool powerSaveMode;
   final bool lowRamDevice;
   final bool hasFirebase;
+
+  /// The phone's manufacturer as Android names it.
+  final String? maker;
 
   /// Phones sold as "3 GB" report about 2.8 GB; "4 GB" phones report 3.6 GB+.
   static const int _lowRamThresholdBytes = 3584 * 1024 * 1024;
@@ -74,6 +79,17 @@ class DeviceChannel {
     }
   }
 
+  /// Opens the phone's own page about this app, with its battery setting.
+  Future<void> openAppSettings() async {
+    try {
+      await _channel.invokeMethod<void>('openAppSettings');
+    } on MissingPluginException {
+      // Not on a phone.
+    } on PlatformException catch (error) {
+      debugPrint('DriveSaathi app settings: ${error.code}');
+    }
+  }
+
   /// From now on a crash on Android's side is reported without its wording.
   /// Throws if that cannot be done, so that reports then stay off.
   Future<void> cleanCrashes() => _channel.invokeMethod<void>('cleanCrashes');
@@ -98,6 +114,7 @@ class DeviceChannel {
         powerSaveMode: map['powerSaveMode'] as bool? ?? false,
         lowRamDevice: map['lowRamDevice'] as bool? ?? false,
         hasFirebase: map['hasFirebase'] as bool? ?? false,
+        maker: map['maker'] as String?,
       );
     } on MissingPluginException {
       return DeviceCapabilities.unknown;

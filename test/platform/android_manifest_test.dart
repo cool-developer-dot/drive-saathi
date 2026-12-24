@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drive_saathi/app/ad_ids.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -18,12 +19,12 @@ void main() {
     expect(manifest, contains('android.intent.action.MY_PACKAGE_REPLACED'));
   });
 
-  test('the app goes online, and only Firebase does', () {
-    // Since build 2, for feedback and crash reports. Anything new here also
-    // changes store/permissions.txt, the privacy policy and Data safety.
+  test('only these files can go online', () {
+    // Anything new here also changes store/permissions.txt, the privacy
+    // policy and Data safety.
     expect(manifest, contains('android.permission.INTERNET'));
     expect(manifest, contains('android.permission.ACCESS_NETWORK_STATE'));
-    final online = <String>[];
+    final online = <String>{};
     for (final file in Directory('lib').listSync(recursive: true)) {
       if (file is! File || !file.path.endsWith('.dart')) continue;
       final source = file.readAsStringSync();
@@ -33,13 +34,21 @@ void main() {
         'Socket',
         'package:firebase',
         'package:cloud_firestore',
+        'package:google_mobile_ads',
+        'package:google_sign_in',
+        'package:in_app_purchase',
         'Image.network',
         'NetworkImage',
       ].any(source.contains)) {
         online.add(file.path);
       }
     }
-    expect(online, ['lib/platform/firebase_platform.dart']);
+    expect(online, {
+      'lib/platform/firebase_platform.dart',
+      'lib/platform/ads_platform.dart',
+      'lib/platform/drive_platform.dart',
+      'lib/platform/pro_platform.dart',
+    });
   });
 
   test('Firebase never starts by itself and collects nothing by itself', () {
@@ -64,11 +73,76 @@ void main() {
     }
   });
 
-  test('no Analytics and no ads', () {
-    final packages = File('pubspec.lock').readAsStringSync();
-    expect(packages, isNot(contains('firebase_analytics')));
-    expect(packages, isNot(contains('google_mobile_ads')));
-    expect(manifest, isNot(contains('AD_ID')));
+  test('usage counts are off by default and never used for ads', () {
+    for (final setting in [
+      'firebase_analytics_collection_enabled',
+      'google_analytics_adid_collection_enabled',
+      'google_analytics_ssaid_collection_enabled',
+      'google_analytics_default_allow_ad_personalization_signals',
+      'google_analytics_automatic_screen_reporting_enabled',
+    ]) {
+      expect(
+        manifest,
+        matches(RegExp('"$setting"\\s+android:value="false"')),
+        reason: setting,
+      );
+    }
+  });
+
+  group('ads', () {
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+
+    test('the ads library may measure nothing before consent', () {
+      expect(
+        manifest,
+        matches(
+          RegExp(
+            r'com\.google\.android\.gms\.ads\.DELAY_APP_MEASUREMENT_INIT"\s+'
+            'android:value="true"',
+          ),
+        ),
+      );
+    });
+
+    test('the AdMob app id comes from ad_ids.dart; dev has the test one', () {
+      expect(manifest, contains(r'android:value="${adMobApp}"'));
+      final pattern = RegExp(r"storeApp = '(ca-app-pub-[0-9]+~[0-9]+)'");
+      expect(
+        pattern.firstMatch(File('lib/app/ad_ids.dart').readAsStringSync())![1],
+        AdIds.storeApp,
+      );
+      expect(
+        gradle,
+        matches(
+          RegExp(r'create\("dev"\) \{[^}]*\["adMobApp"\] = testAdMobApp'),
+        ),
+      );
+      expect(
+        gradle,
+        contains('testAdMobApp = "ca-app-pub-3940256099942544~3347511713"'),
+      );
+    });
+
+    test('tests and the dev app only ever load test ads', () {
+      expect(AdIds.banner, startsWith('ca-app-pub-3940256099942544/'));
+      expect(AdIds.rewarded, startsWith('ca-app-pub-3940256099942544/'));
+    });
+
+    test('Android’s trackers that come with the library stay out', () {
+      for (final name in [
+        'android.permission.ACCESS_ADSERVICES_TOPICS',
+        'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
+        'android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE',
+        'com.google.android.finsky.permission'
+            '.BIND_GET_INSTALL_REFERRER_SERVICE',
+      ]) {
+        expect(
+          manifest,
+          matches(RegExp('android:name="$name"\\s+tools:node="remove"')),
+          reason: name,
+        );
+      }
+    });
   });
 
   test('backups need no storage permission', () {
