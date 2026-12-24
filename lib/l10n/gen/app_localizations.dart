@@ -2221,7 +2221,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Your records stay on your phone. The app sends us only the feedback you write, and crash reports if they are on.'**
+  /// **'Your records stay on your phone, and in your own Google Drive if you turn that on. We get only the feedback you write, and crash reports and usage counts if they are on. Ads in the free version come from Google.'**
   String get aboutPrivacy;
 
   /// No description provided for @aboutPolicy.
@@ -2253,6 +2253,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No app could open this, so the address was copied.'**
   String get aboutLinkCopied;
+
+  /// No description provided for @adLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad'**
+  String get adLabel;
+
+  /// No description provided for @vehicleLimitOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to add one more. With Pro there is no limit and there are no ads. The vehicles you have stay as they are.'**
+  String get vehicleLimitOffer;
+
+  /// No description provided for @actionWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad'**
+  String get actionWatchAd;
+
+  /// No description provided for @adLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the ad…'**
+  String get adLoading;
+
+  /// No description provided for @adClosedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad was closed before the end, so no vehicle was unlocked.'**
+  String get adClosedEarly;
+
+  /// No description provided for @adNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no ad right now, so you can add this vehicle without one.'**
+  String get adNotAvailable;
+
+  /// No description provided for @proTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DriveSaathi Pro'**
+  String get proTitle;
+
+  /// No description provided for @proTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once. No ads, no monthly fee.'**
+  String get proTagline;
+
+  /// No description provided for @proNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads anywhere in the app'**
+  String get proNoAds;
+
+  /// No description provided for @proVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'As many vehicles as you like'**
+  String get proVehicles;
+
+  /// No description provided for @proSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us keep DriveSaathi going'**
+  String get proSupport;
+
+  /// No description provided for @proStaysFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs, reports, reminders and backups stay free for everyone.'**
+  String get proStaysFree;
+
+  /// No description provided for @proPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay through Google Play. We never see your card.'**
+  String get proPayment;
+
+  /// No description provided for @actionBuyPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Pro for {price}'**
+  String actionBuyPro(String price);
+
+  /// No description provided for @actionGetPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Pro'**
+  String get actionGetPro;
+
+  /// No description provided for @actionRestorePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get actionRestorePurchase;
+
+  /// No description provided for @proOwnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have Pro'**
+  String get proOwnedTitle;
+
+  /// No description provided for @proOwnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! There are no ads and no vehicle limit.'**
+  String get proOwnedBody;
+
+  /// No description provided for @proPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is not finished yet. Pro starts by itself as soon as Google Play has received it.'**
+  String get proPending;
+
+  /// No description provided for @proUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play did not answer, so there is no price right now. Check your internet and try again.'**
+  String get proUnavailable;
+
+  /// No description provided for @proFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through. Please try again.'**
+  String get proFailed;
+
+  /// No description provided for @proNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Pro purchase was found for this Google account.'**
+  String get proNotFound;
+
+  /// No description provided for @proCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play did not answer. Please try again later.'**
+  String get proCheckFailed;
+
+  /// No description provided for @proTestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: nothing is really bought or paid.'**
+  String get proTestNote;
+
+  /// No description provided for @actionTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionTryAgain;
+
+  /// No description provided for @settingsStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage counts'**
+  String get settingsStatistics;
+
+  /// No description provided for @settingsStatisticsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts steps such as a first log or a backup, so we know what helps. Never your vehicles, plates, amounts or notes.'**
+  String get settingsStatisticsBody;
+
+  /// No description provided for @settingsAdChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad choices'**
+  String get settingsAdChoices;
+
+  /// No description provided for @settingsAdChoicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what you agreed to about ads.'**
+  String get settingsAdChoicesBody;
+
+  /// No description provided for @followCountryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change currency and units too?'**
+  String get followCountryTitle;
+
+  /// No description provided for @followCountryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual in {country}: {units}.'**
+  String followCountryBody(String country, String units);
+
+  /// No description provided for @actionKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get actionKeepMine;
+
+  /// No description provided for @changeCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change currency to {currency}?'**
+  String changeCurrencyTitle(String currency);
+
+  /// No description provided for @changeCurrencyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs you logged before keep their own currency. Totals and reports count only costs in {currency}.'**
+  String changeCurrencyBody(String currency);
+
+  /// No description provided for @statTotalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cost'**
+  String get statTotalCost;
+
+  /// No description provided for @statAverageMileage.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg mileage'**
+  String get statAverageMileage;
+
+  /// No description provided for @fuelPriceSince.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String fuelPriceSince(String date);
+
+  /// No description provided for @firstEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rough estimate: about {amount} of fuel a month'**
+  String firstEstimate(String amount);
+
+  /// No description provided for @firstEstimateBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'For {distance} a month at {mileage}. Your own numbers replace this once you log fuel.'**
+  String firstEstimateBasis(String distance, String mileage);
+
+  /// No description provided for @batteryTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure alerts arrive on time'**
+  String get batteryTipTitle;
+
+  /// No description provided for @batteryTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones like yours stop apps to save battery, and then alerts come late. In the app settings, open Battery and let DriveSaathi run in the background.'**
+  String get batteryTipBody;
+
+  /// No description provided for @actionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get actionOpenSettings;
+
+  /// No description provided for @driveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup'**
+  String get driveTitle;
+
+  /// No description provided for @driveOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week, DriveSaathi can save a copy in your own Google Drive. The copy sits in a hidden folder that only this app opens. We cannot see it.'**
+  String get driveOffBody;
+
+  /// No description provided for @actionDriveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up to Google Drive'**
+  String get actionDriveOn;
+
+  /// No description provided for @driveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On: a new copy every week, and sooner after many changes.'**
+  String get driveOn;
+
+  /// No description provided for @driveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account: {account}'**
+  String driveAccount(String account);
+
+  /// No description provided for @driveLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last copy in Google Drive: {date}'**
+  String driveLast(String date);
+
+  /// No description provided for @driveNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy in Google Drive yet'**
+  String get driveNever;
+
+  /// No description provided for @actionDriveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get actionDriveNow;
+
+  /// No description provided for @actionTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get actionTurnOff;
+
+  /// No description provided for @driveOffAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off automatic backup?'**
+  String get driveOffAskTitle;
+
+  /// No description provided for @driveOffAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The copies in Google Drive can stay, or be deleted for good. The records on this phone do not change.'**
+  String get driveOffAskBody;
+
+  /// No description provided for @actionDriveOffKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off, keep the copies'**
+  String get actionDriveOffKeep;
+
+  /// No description provided for @actionDriveOffDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off and delete the copies'**
+  String get actionDriveOffDelete;
+
+  /// No description provided for @driveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your Google Drive'**
+  String get driveSaved;
+
+  /// No description provided for @driveTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup is off'**
+  String get driveTurnedOff;
+
+  /// No description provided for @driveCopiesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup is off and the copies are deleted'**
+  String get driveCopiesDeleted;
+
+  /// No description provided for @driveNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive needs your permission again. Until then no new copies are made.'**
+  String get driveNeedsPermission;
+
+  /// No description provided for @driveWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working with Google Drive…'**
+  String get driveWorking;
+
+  /// No description provided for @problemDriveInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive could not be reached. Check your internet and try again.'**
+  String get problemDriveInternet;
+
+  /// No description provided for @problemDrivePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'DriveSaathi does not have your permission for Google Drive.'**
+  String get problemDrivePermission;
+
+  /// No description provided for @problemDriveFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google storage is full. Free some space there and try again.'**
+  String get problemDriveFull;
+
+  /// No description provided for @problemDriveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive did not do what we asked. Please try again later.'**
+  String get problemDriveFailed;
+
+  /// No description provided for @driveFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not work with Google Drive'**
+  String get driveFailedTitle;
+
+  /// No description provided for @restoreDriveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you backed up to Google Drive before, choose one of those copies.'**
+  String get restoreDriveBody;
+
+  /// No description provided for @actionRestoreDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from Google Drive'**
+  String get actionRestoreDrive;
+
+  /// No description provided for @driveCopiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a copy'**
+  String get driveCopiesTitle;
+
+  /// No description provided for @driveNoCopiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy found'**
+  String get driveNoCopiesTitle;
+
+  /// No description provided for @driveNoCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account has no DriveSaathi copy. Perhaps you used another account.'**
+  String get driveNoCopies;
+
+  /// No description provided for @restoreDoneDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are back. Automatic backup to Google Drive is on.'**
+  String get restoreDoneDrive;
+
+  /// No description provided for @driveTestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: these copies stay on this phone and do not go to Google Drive.'**
+  String get driveTestNote;
+
+  /// No description provided for @devRemovePro.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove test Pro'**
+  String get devRemovePro;
 }
 
 class _AppLocalizationsDelegate

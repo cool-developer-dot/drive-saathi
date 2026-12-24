@@ -13,6 +13,7 @@ import '../../core/widgets/count_up_text.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/glass_surface.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/spending_bar_chart.dart';
 import '../../core/widgets/stat_chip.dart';
@@ -20,8 +21,11 @@ import '../../core/widgets/vehicle_switcher_pill.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repositories/history_repository.dart';
 import '../../domain/enums.dart';
+import '../../domain/first_estimate.dart';
 import '../../domain/local_calendar.dart';
 import '../../domain/numbers.dart';
+import '../../domain/remote_values.dart';
+import '../ads/ad_banner.dart';
 import '../history/history_screen.dart';
 import '../reminders/reminder_text.dart';
 import '../vehicles/vehicle_actions.dart';
@@ -94,6 +98,7 @@ class DashboardScreen extends ConsumerWidget {
     final colors = context.ds;
     final vehicleValue = ref.watch(activeVehicleProvider);
     final vehicle = vehicleValue.value;
+    final vehicles = ref.watch(vehiclesProvider).value ?? const <Vehicle>[];
     final numbers = ref.watch(numbersProvider).value;
     final now = ref.watch(clockProvider)();
     final calendar = ref.watch(localCalendarProvider);
@@ -113,6 +118,12 @@ class DashboardScreen extends ConsumerWidget {
               plate: vehicle?.plate,
               type: vehicle?.type ?? VehicleType.car,
               onTap: () => showVehicleSwitcher(context, ref),
+              onSwipe: vehicle == null || vehicles.length < 2
+                  ? null
+                  : (step) {
+                      final i = vehicles.indexWhere((v) => v.id == vehicle.id);
+                      useVehicle(ref, vehicles[(i + step) % vehicles.length]);
+                    },
             ),
           ),
           const SizedBox(width: DsSpacing.sm),
@@ -135,7 +146,7 @@ class DashboardScreen extends ConsumerWidget {
           header,
           Expanded(
             child: EmptyState(
-              icon: Icons.directions_car_rounded,
+              drawing: Drawing.garage,
               title: l.vehiclesEmptyTitle,
               body: l.vehiclesEmptyBody,
               actionLabel: l.actionAddVehicle,
@@ -156,7 +167,9 @@ class DashboardScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: DsSpacing.navClearance),
         children: [
           header,
-          if (data.fillUps == 0) const _Section(child: _FirstFillUpCard()),
+          _FuelPriceChip(fuel: vehicle.primaryFuel),
+          if (data.fillUps == 0)
+            _Section(child: _FirstFillUpCard(vehicle: vehicle)),
           if (data.hasCosts)
             _Section(
               padTop: data.fillUps == 0 ? DsSpacing.md : 0,
@@ -179,6 +192,8 @@ class DashboardScreen extends ConsumerWidget {
               child: _SpendingCard(data: data),
             ),
           _Recent(vehicle: vehicle),
+          // Never near the numbers, and not before there is anything here.
+          if (data.hasCosts) const AdBanner(place: AdPlace.dashboard),
         ],
       );
     }
@@ -219,14 +234,99 @@ class _Section extends StatelessWidget {
   );
 }
 
-/// Shown until the first fill-up is saved. The day-one mileage estimate
-/// comes later with Remote Config.
-class _FirstFillUpCard extends StatelessWidget {
-  const _FirstFillUpCard();
+/// Today's price of this vehicle's fuel and the day it last changed. Only
+/// where the price is known.
+class _FuelPriceChip extends ConsumerWidget {
+  const _FuelPriceChip({required this.fuel});
+
+  final FuelType fuel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final price = ref.watch(officialFuelPriceProvider(fuel));
+    if (price == null) return const SizedBox.shrink();
     final l = context.l10n;
+    final f = ref.watch(formattersProvider);
+    final colors = context.ds;
+    final text = Theme.of(context).textTheme;
+    final day = price.since;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        DsSpacing.page,
+        0,
+        DsSpacing.page,
+        DsSpacing.md,
+      ),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpacing.sm,
+            vertical: DsSpacing.xs - 2,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceSolid,
+            borderRadius: BorderRadius.circular(DsRadii.pill),
+            border: Border.all(color: colors.outline),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.local_gas_station_rounded,
+                size: 18,
+                color: colors.brand,
+              ),
+              const SizedBox(width: DsSpacing.xs),
+              Flexible(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text:
+                            '${l.fuel(fuel)} · '
+                            '${f.unitPrice(price.priceMilli, l.energyUnit(fuel.unit))}',
+                        style: text.labelLarge,
+                      ),
+                      TextSpan(
+                        text:
+                            '  ${l.fuelPriceSince(f.dayMonth(DateTime(day.year, day.month, day.day)))}',
+                        style: text.labelMedium?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown until the first fill-up is saved, with a rough idea of the monthly
+/// fuel cost where the fuel price is known.
+class _FirstFillUpCard extends ConsumerWidget {
+  const _FirstFillUpCard({required this.vehicle});
+
+  final Vehicle vehicle;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final f = ref.watch(formattersProvider);
+    final price = ref.watch(officialFuelPriceProvider(vehicle.primaryFuel));
+    final estimate = price == null
+        ? null
+        : FirstEstimate.of(
+            type: vehicle.type,
+            fuel: vehicle.primaryFuel,
+            priceMilli: price.priceMilli,
+            minorPerMajor: f.currency.minorPerMajor,
+          );
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
     return DsCard(
@@ -250,6 +350,39 @@ class _FirstFillUpCard extends StatelessWidget {
             l.emptyDashboardBody,
             style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
+          if (estimate != null) ...[
+            const SizedBox(height: DsSpacing.md),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(DsSpacing.sm),
+              decoration: BoxDecoration(
+                color: colors.surfaceMuted,
+                borderRadius: BorderRadius.circular(DsRadii.chip + 2),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.firstEstimate(f.money(estimate.costMinor)),
+                    style: text.titleSmall,
+                  ),
+                  const SizedBox(height: DsSpacing.xxs),
+                  Text(
+                    l.firstEstimateBasis(
+                      f.distance(
+                        estimate.kmPerMonth * 1000,
+                        unitLabel: l.distanceShort(f.distanceUnit),
+                      ),
+                      f.efficiencyFor(estimate.kmPerUnit, estimate.unit),
+                    ),
+                    style: text.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: DsSpacing.md),
           FilledButton.icon(
             onPressed: () => context.push(AppRoutes.addFuel),

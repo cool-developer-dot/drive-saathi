@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/ds_colors.dart';
 import '../theme/tokens.dart';
+import 'illustration.dart';
 import 'pill_button.dart';
 
 /// Designed empty state: an illustration, a title, one line and one action.
@@ -9,14 +10,14 @@ import 'pill_button.dart';
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.icon,
+    required this.drawing,
     required this.title,
     required this.body,
     this.actionLabel,
     this.onAction,
   });
 
-  final IconData icon;
+  final Drawing drawing;
   final String title;
   final String body;
   final String? actionLabel;
@@ -32,22 +33,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 104,
-              height: 104,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: AlignmentDirectional.topStart,
-                  end: AlignmentDirectional.bottomEnd,
-                  colors: [
-                    colors.brand.withValues(alpha: 0.24),
-                    colors.brand.withValues(alpha: 0.06),
-                  ],
-                ),
-              ),
-              child: Icon(icon, size: 48, color: colors.brand),
-            ),
+            Illustration(drawing),
             const SizedBox(height: DsSpacing.lg),
             Text(title, textAlign: TextAlign.center, style: text.headlineSmall),
             const SizedBox(height: DsSpacing.xs),

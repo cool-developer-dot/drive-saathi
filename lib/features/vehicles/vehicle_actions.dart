@@ -7,30 +7,17 @@ import '../../app/routes.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/db/app_database.dart';
+import '../ads/vehicle_limit.dart';
 
-/// Opens Add vehicle, unless the free plan's limit is reached (only once
-/// the limit is switched on).
+/// Opens Add vehicle. Past the free limit the driver first watches an ad or
+/// gets Pro.
 Future<void> openAddVehicle(BuildContext context, WidgetRef ref) async {
   final limit = ref.read(vehicleLimitProvider);
   if (limit != null) {
     final count = (await ref.read(vehiclesProvider.future)).length;
-    if (count >= limit) {
-      if (!context.mounted) return;
-      final l = context.l10n;
-      final f = ref.read(formattersProvider);
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(l.vehicleLimitTitle),
-          content: Text(f.digits(l.vehicleLimitBody(limit))),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l.actionClose),
-            ),
-          ],
-        ),
-      );
+    if (!context.mounted) return;
+    if (count >= limit &&
+        !await askForAnotherVehicle(context, ref, vehicles: count)) {
       return;
     }
   }

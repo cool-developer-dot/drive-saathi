@@ -3,7 +3,6 @@ import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/data/repositories/fuel_log_repository.dart';
-import 'package:drive_saathi/domain/enums.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
@@ -22,9 +21,6 @@ class _RecordingFuelLogs implements FuelLogRepository {
     saved.add(log);
     return 'log-${saved.length}';
   }
-
-  @override
-  Future<int?> lastUnitPriceMilli(FuelType fuelType) async => 272890;
 
   @override
   Stream<List<FuelLog>> watchForVehicle(String vehicleId) =>

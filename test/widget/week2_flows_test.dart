@@ -5,7 +5,6 @@ import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/core/widgets/action_tile.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
 import 'package:drive_saathi/domain/enums.dart';
-import 'package:drive_saathi/domain/plan_limits.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/features/dashboard/dashboard_screen.dart';
 import 'package:drive_saathi/features/history/history_screen.dart';
@@ -243,26 +242,7 @@ void main() {
       expect(find.text(en.actionAddVehicle), findsOneWidget);
     });
 
-    testWidgets('the free limit of 3 is built but stays off', (tester) async {
-      expect(PlanLimits.freeVehicles, 3);
-      expect(PlanLimits.enforceFreeVehicleLimit, isFalse);
-      expect(PlanLimits.vehicleLimit, isNull);
-
-      // Switched on with a limit of 2, the third vehicle is refused.
-      await pumpAppWithData(
-        tester,
-        pk,
-        extra: [vehicleLimitProvider.overrideWithValue(2)],
-      );
-      await pushRoute(tester, AppRoutes.vehicles);
-      await tapText(tester, en.actionAddVehicle);
-      expect(find.text(en.vehicleLimitTitle), findsOneWidget);
-      expect(find.widgetWithText(TextField, en.fieldVehicleName), findsNothing);
-    });
-
-    testWidgets('with the limit off, a third vehicle opens the form', (
-      tester,
-    ) async {
+    testWidgets('a third vehicle opens the form', (tester) async {
       await pumpAppWithData(tester, pk);
       await pushRoute(tester, AppRoutes.vehicles);
       await tapText(tester, en.actionAddVehicle);

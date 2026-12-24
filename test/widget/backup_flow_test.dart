@@ -61,7 +61,8 @@ void main() {
     tester,
     v.preferences,
     seed: seed,
-    size: const Size(360, 1100),
+    // Tall enough for the whole Backup page.
+    size: const Size(360, 1900),
     savedSettings: true,
     onboardingDone: onboardingDone,
     extra: [

@@ -9,9 +9,12 @@ import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/pill_button.dart';
-import '../../core/widgets/vehicle_switcher_pill.dart';
+import '../../core/widgets/stat_chip.dart';
 import '../../data/db/app_database.dart';
+import '../../domain/remote_values.dart';
+import '../ads/ad_banner.dart';
 import 'vehicle_actions.dart';
 
 /// Every vehicle, one card each. Tap to edit; the menu switches or deletes.
@@ -33,7 +36,7 @@ class VehiclesScreen extends ConsumerWidget {
         top: false,
         child: switch (vehicles) {
           AsyncData(:final value) when value.isEmpty => EmptyState(
-            icon: Icons.directions_car_rounded,
+            drawing: Drawing.garage,
             title: l.vehiclesEmptyTitle,
             body: l.vehiclesEmptyBody,
             actionLabel: l.actionAddVehicle,
@@ -44,18 +47,26 @@ class VehiclesScreen extends ConsumerWidget {
               Expanded(
                 child: ListView.separated(
                   padding: const EdgeInsets.fromLTRB(
-                    DsSpacing.page,
+                    0,
                     DsSpacing.xs,
-                    DsSpacing.page,
+                    0,
                     DsSpacing.md,
                   ),
-                  itemCount: value.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: DsSpacing.sm),
-                  itemBuilder: (context, i) => VehicleCard(
-                    vehicle: value[i],
-                    inUse: value[i].id == active?.id,
+                  itemCount: value.length + 1,
+                  separatorBuilder: (_, i) => SizedBox(
+                    height: i == value.length - 1 ? 0 : DsSpacing.sm,
                   ),
+                  itemBuilder: (context, i) => i == value.length
+                      ? const AdBanner(place: AdPlace.vehicles)
+                      : Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: DsSpacing.page,
+                          ),
+                          child: VehicleCard(
+                            vehicle: value[i],
+                            inUse: value[i].id == active?.id,
+                          ),
+                        ),
                 ),
               ),
               Padding(
@@ -100,6 +111,9 @@ class VehicleCard extends ConsumerWidget {
       unitLabel: l.distanceShort(f.distanceUnit),
     );
     final plate = vehicle.plate;
+    final numbers = ref.watch(numbersProvider).value;
+    final cost = numbers?.totals(vehicleId: vehicle.id).totalMinor ?? 0;
+    final mileage = numbers?.efficiency(vehicleId: vehicle.id);
 
     void edit() =>
         context.push(AppRoutes.edit(AppRoutes.editVehicle, vehicle.id));
@@ -112,79 +126,107 @@ class VehicleCard extends ConsumerWidget {
         DsSpacing.sm,
       ),
       onTap: edit,
-      child: Row(
+      child: Column(
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: colors.brand.withValues(alpha: 0.14),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(vehicleIcon(vehicle.type), color: colors.brand),
-          ),
-          const SizedBox(width: DsSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          Row(
+            children: [
+              Illustration(vehicleDrawing(vehicle.type), width: 72),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: Text(
-                        vehicle.name,
+                    // The badge moves under a long name.
+                    Wrap(
+                      spacing: DsSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          vehicle.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleMedium,
+                        ),
+                        if (inUse) _InUseBadge(label: l.vehicleInUse),
+                      ],
+                    ),
+                    if (plate != null)
+                      Text(
+                        plate,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: text.titleMedium,
+                        style: text.bodyMedium?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    Text(
+                      odometer,
+                      maxLines: 1,
+                      style: text.bodyMedium?.copyWith(
+                        color: colors.textSecondary,
                       ),
                     ),
-                    if (inUse) ...[
-                      const SizedBox(width: DsSpacing.xs),
-                      _InUseBadge(label: l.vehicleInUse),
-                    ],
                   ],
                 ),
-                if (plate != null)
-                  Text(
-                    plate,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                Text(
-                  odometer,
-                  maxLines: 1,
-                  style: text.bodyMedium?.copyWith(color: colors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-          PopupMenuButton<_CardAction>(
-            icon: const Icon(Icons.more_vert_rounded),
-            onSelected: (action) => switch (action) {
-              _CardAction.use => useVehicle(ref, vehicle),
-              _CardAction.edit => edit(),
-              _CardAction.delete => deleteVehicleWithUndo(
-                context,
-                ref,
-                vehicle,
               ),
-            },
-            itemBuilder: (context) => [
-              if (!inUse)
-                PopupMenuItem(
-                  value: _CardAction.use,
-                  child: Text(l.actionUseVehicle),
-                ),
-              PopupMenuItem(value: _CardAction.edit, child: Text(l.actionEdit)),
-              PopupMenuItem(
-                value: _CardAction.delete,
-                child: Text(l.actionDelete),
+              PopupMenuButton<_CardAction>(
+                icon: const Icon(Icons.more_vert_rounded),
+                onSelected: (action) => switch (action) {
+                  _CardAction.use => useVehicle(ref, vehicle),
+                  _CardAction.edit => edit(),
+                  _CardAction.delete => deleteVehicleWithUndo(
+                    context,
+                    ref,
+                    vehicle,
+                  ),
+                },
+                itemBuilder: (context) => [
+                  if (!inUse)
+                    PopupMenuItem(
+                      value: _CardAction.use,
+                      child: Text(l.actionUseVehicle),
+                    ),
+                  PopupMenuItem(
+                    value: _CardAction.edit,
+                    child: Text(l.actionEdit),
+                  ),
+                  PopupMenuItem(
+                    value: _CardAction.delete,
+                    child: Text(l.actionDelete),
+                  ),
+                ],
               ),
             ],
           ),
+          // Everything ever logged for this vehicle, not only this month.
+          if (cost > 0 || mileage != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                top: DsSpacing.sm,
+                end: DsSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: StatChip(
+                      icon: Icons.payments_rounded,
+                      label: l.statTotalCost,
+                      value: cost > 0 ? f.money(cost) : l.valueUnknown,
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: StatChip(
+                      icon: Icons.local_gas_station_rounded,
+                      label: l.statAverageMileage,
+                      value: mileage == null
+                          ? l.valueUnknown
+                          : f.efficiencyFor(mileage.kmPerUnit, mileage.unit),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -211,6 +253,7 @@ class _InUseBadge extends StatelessWidget {
       child: Text(
         label,
         maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.labelSmall
             ?.copyWith(color: colors.brand),
       ),

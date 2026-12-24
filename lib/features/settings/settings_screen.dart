@@ -5,17 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/flavor.dart';
 import '../../app/providers.dart';
 import '../../app/routes.dart';
-import '../../core/format/app_formatters.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../data/alerts/alert_service.dart';
 import '../../domain/alert_planner.dart';
-import '../../domain/country/country_profile.dart';
-import '../../domain/country/currency.dart';
 import '../../domain/preferences.dart';
 import '../../domain/units.dart';
+import 'region_card.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -30,9 +28,6 @@ class SettingsScreen extends ConsumerWidget {
       _ => const AppPreferences(),
     };
     final controller = ref.read(preferencesProvider.notifier);
-    final country =
-        CountryProfile.byCode(prefs.countryCode) ?? CountryProfile.fallback;
-    final currency = CurrencyInfo.of(prefs.currencyCode);
     final f = ref.watch(formattersProvider);
     final lastBackup = ref.watch(backupStatusProvider).value?.lastBackup;
 
@@ -46,6 +41,10 @@ class SettingsScreen extends ConsumerWidget {
           DsSpacing.xl,
         ),
         children: [
+          if (ref.watch(offersProProvider)) ...[
+            const SizedBox(height: DsSpacing.xs),
+            const _ProCard(),
+          ],
           _Heading(l.settingsLanguage),
           DsCard(
             padding: const EdgeInsets.symmetric(vertical: DsSpacing.xxs),
@@ -114,31 +113,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           _Heading(l.settingsRegion),
-          DsCard(
-            padding: const EdgeInsets.symmetric(vertical: DsSpacing.xxs),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.public_rounded),
-                  title: Text(l.fieldCountry),
-                  subtitle: Text(l.country(country)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.payments_rounded),
-                  title: Text(l.fieldCurrency),
-                  subtitle: Text(f.currencyLabel(currency)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.straighten_rounded),
-                  title: Text(l.fieldDistanceUnit),
-                  subtitle: Text(
-                    '${prefs.distanceUnit == DistanceUnit.km ? l.unitKilometres : l.unitMiles}'
-                    ' · ${AppFormatters.efficiencyLabel(prefs.efficiencyUnit)}',
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const RegionCard(),
           const SizedBox(height: DsSpacing.md),
           DsCard(
             padding: EdgeInsets.zero,
@@ -176,10 +151,27 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: ref.read(crashReportsOnProvider.notifier).change,
                   title: Text(l.settingsCrashReports),
                   subtitle: Text(l.settingsCrashReportsBody),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.insights_rounded),
+                  value: ref.watch(usageStatisticsOnProvider).value ?? false,
+                  onChanged: ref
+                      .read(usageStatisticsOnProvider.notifier)
+                      .change,
+                  title: Text(l.settingsStatistics),
+                  subtitle: Text(l.settingsStatisticsBody),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(DsRadii.card),
                   ),
                 ),
+                if (ref.watch(adsProvider).canChangeConsent)
+                  ListTile(
+                    leading: const Icon(Icons.ads_click_rounded),
+                    title: Text(l.settingsAdChoices),
+                    subtitle: Text(l.settingsAdChoicesBody),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: ref.read(adsProvider.notifier).changeConsent,
+                  ),
               ],
             ),
           ),
@@ -218,12 +210,39 @@ class SettingsScreen extends ConsumerWidget {
                           "INSERT INTO vehicles (id) VALUES ('LEA-1234')",
                         ),
                   ),
+                  if (ref.watch(hasProProvider).value ?? false)
+                    ListTile(
+                      leading: const Icon(Icons.money_off_rounded),
+                      title: Text(l.devRemovePro),
+                      subtitle: Text(l.settingsGalleryBody),
+                      onTap: ref.read(hasProProvider.notifier).devRemove,
+                    ),
                   const _DevAlertTools(),
                 ],
               ),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ProCard extends ConsumerWidget {
+  const _ProCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final owned = ref.watch(hasProProvider).value ?? false;
+    return DsCard(
+      padding: EdgeInsets.zero,
+      child: ListTile(
+        leading: Icon(Icons.workspace_premium_rounded, color: context.ds.brand),
+        title: Text(owned ? l.proOwnedTitle : l.proTitle),
+        subtitle: Text(owned ? l.proOwnedBody : l.proTagline),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => context.push(AppRoutes.pro),
       ),
     );
   }

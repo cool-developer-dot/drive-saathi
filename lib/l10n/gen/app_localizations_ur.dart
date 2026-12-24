@@ -1227,7 +1227,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'آپ کا ریکارڈ آپ کے فون میں رہتا ہے۔ ایپ ہمیں صرف آپ کی لکھی ہوئی رائے بھیجتی ہے، اور خرابی کی رپورٹ اگر وہ آن ہو۔';
+      'آپ کا ریکارڈ آپ کے فون میں رہتا ہے، اور اگر آپ آن کریں تو آپ کی اپنی گوگل ڈرائیو میں بھی۔ ہمیں صرف آپ کی لکھی ہوئی رائے ملتی ہے، اور خرابی کی رپورٹ اور استعمال کی گنتی اگر وہ آن ہوں۔ مفت ورژن کے اشتہار گوگل کی طرف سے آتے ہیں۔';
 
   @override
   String get aboutPolicy => 'رازداری کی پالیسی';
@@ -1244,4 +1244,267 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get aboutLinkCopied =>
       'کوئی ایپ اسے کھول نہ سکی، اس لیے پتہ کاپی کر دیا گیا۔';
+
+  @override
+  String get adLabel => 'اشتہار';
+
+  @override
+  String get vehicleLimitOffer =>
+      'ایک اور گاڑی شامل کرنے کے لیے مختصر اشتہار دیکھیں۔ پرو میں نہ کوئی حد ہے نہ اشتہار۔ آپ کی موجودہ گاڑیاں ویسی ہی رہیں گی۔';
+
+  @override
+  String get actionWatchAd => 'اشتہار دیکھیں';
+
+  @override
+  String get adLoading => 'اشتہار آ رہا ہے…';
+
+  @override
+  String get adClosedEarly =>
+      'اشتہار پورا ہونے سے پہلے بند ہو گیا، اس لیے گاڑی شامل نہیں کی جا سکی۔';
+
+  @override
+  String get adNotAvailable =>
+      'اس وقت کوئی اشتہار نہیں، اس لیے آپ یہ گاڑی بغیر اشتہار کے شامل کر سکتے ہیں۔';
+
+  @override
+  String get proTitle => 'ڈرائیو ساتھی پرو';
+
+  @override
+  String get proTagline => 'ایک بار ادائیگی۔ نہ اشتہار، نہ ماہانہ فیس۔';
+
+  @override
+  String get proNoAds => 'پوری ایپ میں کوئی اشتہار نہیں';
+
+  @override
+  String get proVehicles => 'جتنی چاہیں اتنی گاڑیاں';
+
+  @override
+  String get proSupport => 'ڈرائیو ساتھی کو چلتا رکھنے میں مدد';
+
+  @override
+  String get proStaysFree =>
+      'اندراجات، رپورٹس، یاد دہانیاں اور بیک اپ سب کے لیے مفت رہیں گے۔';
+
+  @override
+  String get proPayment =>
+      'ادائیگی گوگل پلے سے ہوتی ہے۔ ہم آپ کا کارڈ کبھی نہیں دیکھتے۔';
+
+  @override
+  String actionBuyPro(String price) {
+    return '$price میں پرو لیں';
+  }
+
+  @override
+  String get actionGetPro => 'پرو لیں';
+
+  @override
+  String get actionRestorePurchase => 'خریداری بحال کریں';
+
+  @override
+  String get proOwnedTitle => 'آپ کے پاس پرو ہے';
+
+  @override
+  String get proOwnedBody => 'شکریہ! اب نہ کوئی اشتہار ہے نہ گاڑیوں کی حد۔';
+
+  @override
+  String get proPending =>
+      'آپ کی ادائیگی ابھی مکمل نہیں ہوئی۔ گوگل پلے کو رقم ملتے ہی پرو خود شروع ہو جائے گا۔';
+
+  @override
+  String get proUnavailable =>
+      'گوگل پلے سے جواب نہیں ملا، اس لیے ابھی قیمت دستیاب نہیں۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔';
+
+  @override
+  String get proFailed =>
+      'خریداری مکمل نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get proNotFound => 'اس گوگل اکاؤنٹ پر پرو کی کوئی خریداری نہیں ملی۔';
+
+  @override
+  String get proCheckFailed =>
+      'گوگل پلے سے جواب نہیں ملا۔ براہ کرم بعد میں کوشش کریں۔';
+
+  @override
+  String get proTestNote =>
+      'آزمائشی ورژن: اصل میں نہ کچھ خریدا جاتا ہے نہ رقم کٹتی ہے۔';
+
+  @override
+  String get actionTryAgain => 'دوبارہ کوشش کریں';
+
+  @override
+  String get settingsStatistics => 'استعمال کی گنتی بھیجیں';
+
+  @override
+  String get settingsStatisticsBody =>
+      'صرف یہ گنتا ہے کہ پہلا اندراج یا بیک اپ جیسے کام ہوئے، تاکہ ہمیں پتہ چلے کہ کیا کام آ رہا ہے۔ گاڑیاں، نمبر پلیٹ، رقم یا نوٹ کبھی نہیں بھیجے جاتے۔';
+
+  @override
+  String get settingsAdChoices => 'اشتہارات کی ترجیحات';
+
+  @override
+  String get settingsAdChoicesBody =>
+      'اشتہارات کے بارے میں اپنی اجازت تبدیل کریں۔';
+
+  @override
+  String get followCountryTitle => 'کرنسی اور اکائیاں بھی بدلیں؟';
+
+  @override
+  String followCountryBody(String country, String units) {
+    return '$country میں عام طور پر: $units۔';
+  }
+
+  @override
+  String get actionKeepMine => 'میری رہنے دیں';
+
+  @override
+  String changeCurrencyTitle(String currency) {
+    return 'کرنسی $currency کر دیں؟';
+  }
+
+  @override
+  String changeCurrencyBody(String currency) {
+    return 'پہلے درج کیے گئے خرچ اپنی ہی کرنسی میں رہیں گے۔ مجموعے اور رپورٹس میں صرف $currency والے خرچ شامل ہوں گے۔';
+  }
+
+  @override
+  String get statTotalCost => 'کل خرچ';
+
+  @override
+  String get statAverageMileage => 'اوسط مائلیج';
+
+  @override
+  String fuelPriceSince(String date) {
+    return '$date سے';
+  }
+
+  @override
+  String firstEstimate(String amount) {
+    return 'موٹا اندازہ: مہینے میں تقریباً $amount کا ایندھن';
+  }
+
+  @override
+  String firstEstimateBasis(String distance, String mileage) {
+    return 'مہینے میں $distance اور مائلیج $mileage کے حساب سے۔ ایندھن درج کرتے ہی اس کی جگہ آپ کے اپنے اعداد آ جائیں گے۔';
+  }
+
+  @override
+  String get batteryTipTitle => 'یقینی بنائیں کہ الرٹ وقت پر آئیں';
+
+  @override
+  String get batteryTipBody =>
+      'آپ جیسے فون بیٹری بچانے کے لیے ایپس بند کر دیتے ہیں، پھر الرٹ دیر سے آتے ہیں۔ ایپ کی ترتیبات میں بیٹری کھولیں اور ڈرائیو ساتھی کو پس منظر میں چلنے دیں۔';
+
+  @override
+  String get actionOpenSettings => 'ترتیبات کھولیں';
+
+  @override
+  String get driveTitle => 'خودکار بیک اپ';
+
+  @override
+  String get driveOffBody =>
+      'ہفتے میں ایک بار ڈرائیو ساتھی آپ کی اپنی گوگل ڈرائیو میں ایک کاپی رکھ سکتا ہے۔ یہ کاپی ایک چھپے ہوئے فولڈر میں رہتی ہے جسے صرف یہ ایپ کھولتی ہے۔ ہم اسے نہیں دیکھ سکتے۔';
+
+  @override
+  String get actionDriveOn => 'گوگل ڈرائیو میں بیک اپ لیں';
+
+  @override
+  String get driveOn =>
+      'آن ہے: ہر ہفتے نئی کاپی، اور زیادہ تبدیلیوں پر اس سے پہلے۔';
+
+  @override
+  String driveAccount(String account) {
+    return 'گوگل اکاؤنٹ: $account';
+  }
+
+  @override
+  String driveLast(String date) {
+    return 'گوگل ڈرائیو میں آخری کاپی: $date';
+  }
+
+  @override
+  String get driveNever => 'گوگل ڈرائیو میں ابھی کوئی کاپی نہیں';
+
+  @override
+  String get actionDriveNow => 'ابھی بیک اپ لیں';
+
+  @override
+  String get actionTurnOff => 'بند کریں';
+
+  @override
+  String get driveOffAskTitle => 'خودکار بیک اپ بند کریں؟';
+
+  @override
+  String get driveOffAskBody =>
+      'گوگل ڈرائیو کی کاپیاں رہ سکتی ہیں، یا ہمیشہ کے لیے حذف ہو سکتی ہیں۔ اس فون کا ریکارڈ نہیں بدلے گا۔';
+
+  @override
+  String get actionDriveOffKeep => 'بند کریں، کاپیاں رہنے دیں';
+
+  @override
+  String get actionDriveOffDelete => 'بند کریں اور کاپیاں حذف کریں';
+
+  @override
+  String get driveSaved => 'آپ کی گوگل ڈرائیو میں محفوظ ہو گیا';
+
+  @override
+  String get driveTurnedOff => 'خودکار بیک اپ بند ہے';
+
+  @override
+  String get driveCopiesDeleted =>
+      'خودکار بیک اپ بند ہے اور کاپیاں حذف ہو گئیں';
+
+  @override
+  String get driveNeedsPermission =>
+      'گوگل ڈرائیو کو دوبارہ آپ کی اجازت چاہیے۔ تب تک کوئی نئی کاپی نہیں بنے گی۔';
+
+  @override
+  String get driveWorking => 'گوگل ڈرائیو سے رابطہ جاری ہے…';
+
+  @override
+  String get problemDriveInternet =>
+      'گوگل ڈرائیو سے رابطہ نہیں ہو سکا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔';
+
+  @override
+  String get problemDrivePermission =>
+      'ڈرائیو ساتھی کے پاس گوگل ڈرائیو کے لیے آپ کی اجازت نہیں ہے۔';
+
+  @override
+  String get problemDriveFull =>
+      'آپ کی گوگل اسٹوریج بھر چکی ہے۔ وہاں کچھ جگہ خالی کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get problemDriveFailed =>
+      'گوگل ڈرائیو نے یہ کام مکمل نہیں کیا۔ براہ کرم بعد میں کوشش کریں۔';
+
+  @override
+  String get driveFailedTitle => 'گوگل ڈرائیو کے ساتھ یہ نہیں ہو سکا';
+
+  @override
+  String get restoreDriveBody =>
+      'اگر آپ نے پہلے گوگل ڈرائیو میں بیک اپ لیا تھا تو ان میں سے ایک کاپی چنیں۔';
+
+  @override
+  String get actionRestoreDrive => 'گوگل ڈرائیو سے بحال کریں';
+
+  @override
+  String get driveCopiesTitle => 'ایک کاپی چنیں';
+
+  @override
+  String get driveNoCopiesTitle => 'کوئی کاپی نہیں ملی';
+
+  @override
+  String get driveNoCopies =>
+      'اس گوگل اکاؤنٹ میں ڈرائیو ساتھی کی کوئی کاپی نہیں۔ شاید آپ نے کوئی اور اکاؤنٹ استعمال کیا تھا۔';
+
+  @override
+  String get restoreDoneDrive =>
+      'آپ کا ریکارڈ واپس آ گیا۔ گوگل ڈرائیو میں خودکار بیک اپ آن ہے۔';
+
+  @override
+  String get driveTestNote =>
+      'آزمائشی ورژن: یہ کاپیاں اسی فون میں رہتی ہیں، گوگل ڈرائیو میں نہیں جاتیں۔';
+
+  @override
+  String get devRemovePro => 'آزمائشی پرو ہٹائیں';
 }

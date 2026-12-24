@@ -13,6 +13,7 @@ import '../../core/widgets/undo_snack_bar.dart';
 import '../../core/widgets/vehicle_fields.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repositories/reminder_repository.dart';
+import '../../data/statistics/usage_statistics.dart';
 import '../../domain/enums.dart';
 import '../../domain/reminder_presets.dart';
 import '../../domain/reminders.dart';
@@ -226,6 +227,7 @@ class _ReminderFormState extends KeypadFormState<ReminderFormScreen, _Field> {
         await repository.update(widget.editId!, input);
       } else {
         await repository.add(input);
+        ref.read(usageStatisticsProvider).count(UsageEvent.reminderCreated);
       }
       HapticFeedback.mediumImpact();
       showMessage(messenger, isEdit ? l.changesSaved : l.reminderSaved);

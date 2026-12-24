@@ -9,6 +9,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/spending_bar_chart.dart';
 import '../../core/widgets/spending_donut.dart';
 import '../../core/widgets/stat_chip.dart';
@@ -84,7 +85,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final Widget body;
     if (!anyCosts) {
       body = EmptyState(
-        icon: Icons.insights_rounded,
+        drawing: Drawing.chart,
         title: l.reportsEmptyTitle,
         body: l.reportsEmptyBody,
       );

@@ -12,6 +12,7 @@ import '../../core/widgets/date_tile.dart';
 import '../../core/widgets/ds_card.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/glass_surface.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/keypad_field.dart';
 import '../../core/widgets/numeric_keypad.dart';
 import '../../core/widgets/pill_button.dart';
@@ -371,10 +372,20 @@ class _ComponentGalleryScreenState
               ),
             ),
           ),
+          const _Title('Drawings'),
+          Wrap(
+            spacing: DsSpacing.md,
+            runSpacing: DsSpacing.md,
+            children: [
+              for (final drawing in Drawing.values)
+                Illustration(drawing, width: 96),
+              const Illustration(Drawing.car, width: 96, muted: true),
+            ],
+          ),
           const _Title('Empty state'),
           DsCard(
             child: EmptyState(
-              icon: Icons.local_gas_station_rounded,
+              drawing: Drawing.receipt,
               title: 'Log your first fill-up',
               body: 'Your real mileage appears after two full tanks.',
               actionLabel: 'Add fuel',

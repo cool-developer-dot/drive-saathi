@@ -8,6 +8,7 @@ import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/numeric_keypad.dart';
 import '../../core/widgets/pill_button.dart';
 
@@ -61,7 +62,7 @@ class LogFormScaffold extends StatelessWidget {
         top: false,
         child: !hasVehicle
             ? EmptyState(
-                icon: Icons.directions_car_rounded,
+                drawing: Drawing.garage,
                 title: l.noVehicle,
                 body: l.vehiclesEmptyBody,
                 actionLabel: l.actionAddVehicle,

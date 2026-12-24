@@ -10,6 +10,7 @@ import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/option_sheet.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/db/app_database.dart';
@@ -18,7 +19,9 @@ import '../../data/repositories/soft_delete.dart';
 import '../../domain/country/country_profile.dart';
 import '../../domain/country/currency.dart';
 import '../../domain/enums.dart';
+import '../../domain/remote_values.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../ads/ad_banner.dart';
 import '../vehicles/vehicle_actions.dart';
 
 /// Opens the form that saved [entry], to edit it.
@@ -68,6 +71,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   /// Rows swiped away whose deletion the database has not reported yet; a
   /// dismissed row must leave the list at once.
   final _hidden = <String>{};
+  final _adKey = GlobalKey();
 
   Future<void> _pickVehicle(List<Vehicle> vehicles) async {
     final l = context.l10n;
@@ -174,14 +178,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     if (all.isEmpty) {
       body = vehicles.isEmpty
           ? EmptyState(
-              icon: Icons.directions_car_rounded,
+              drawing: Drawing.garage,
               title: l.vehiclesEmptyTitle,
               body: l.vehiclesEmptyBody,
               actionLabel: l.actionAddVehicle,
               onAction: () => openAddVehicle(context, ref),
             )
           : EmptyState(
-              icon: Icons.receipt_long_rounded,
+              drawing: Drawing.receipt,
               title: l.historyEmptyTitle,
               body: l.historyEmptyBody,
               actionLabel: l.addFuelTitle,
@@ -189,7 +193,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             );
     } else if (shown.isEmpty) {
       body = EmptyState(
-        icon: Icons.filter_alt_off_rounded,
+        drawing: Drawing.search,
         title: l.historyNoMatchTitle,
         body: l.historyNoMatchBody,
         actionLabel: l.actionClearFilters,
@@ -204,6 +208,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         vehicleNames: vehicles.length > 1 && vehicleId == null ? names : null,
         onEdit: _edit,
         onDelete: _delete,
+        adKey: _adKey,
       );
     }
 
@@ -297,8 +302,12 @@ class _HistoryList extends StatelessWidget {
     required this.vehicleNames,
     required this.onEdit,
     required this.onDelete,
+    required this.adKey,
   });
 
+  static const _rowsBeforeAd = 6;
+
+  final GlobalKey adKey;
   final List<LogEntry> entries;
 
   /// Shown on each row when the list mixes vehicles.
@@ -309,17 +318,24 @@ class _HistoryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Month headers between rows: a header before the first row of a month.
+    // The ad comes between two months, away from the rows that swipe.
     final items = <Object>[];
+    var hasAd = false;
     DateTime? month;
     for (final entry in entries) {
       final local = entry.at.toLocal();
       final thisMonth = DateTime(local.year, local.month);
       if (thisMonth != month) {
+        if (!hasAd && items.length > _rowsBeforeAd) {
+          items.add(AdPlace.history);
+          hasAd = true;
+        }
         items.add(thisMonth);
         month = thisMonth;
       }
       items.add(entry);
     }
+    if (!hasAd) items.add(AdPlace.history);
 
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: DsSpacing.navClearance),
@@ -336,7 +352,8 @@ class _HistoryList extends StatelessWidget {
             onTap: () => onEdit(entry),
           ),
         ),
-        _ => const SizedBox.shrink(),
+        // The key keeps the ad when the list around it changes.
+        _ => AdBanner(key: adKey, place: AdPlace.history),
       },
     );
   }

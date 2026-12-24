@@ -1253,7 +1253,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'تبقى سجلاتك على هاتفك. لا يرسل التطبيق إلينا إلا الملاحظات التي تكتبها، وتقارير الأعطال إذا كانت مفعّلة.';
+      'تبقى سجلاتك على هاتفك، وفي Google Drive الخاص بك إذا فعّلت ذلك. لا يصلنا إلا الملاحظات التي تكتبها، وتقارير الأعطال وأعداد الاستخدام إذا كانت مفعّلة. تأتي الإعلانات في النسخة المجانية من Google.';
 
   @override
   String get aboutPolicy => 'سياسة الخصوصية';
@@ -1269,4 +1269,262 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutLinkCopied => 'لم يتمكن أي تطبيق من فتحه، فنُسخ العنوان.';
+
+  @override
+  String get adLabel => 'إعلان';
+
+  @override
+  String get vehicleLimitOffer =>
+      'شاهد إعلانًا قصيرًا لإضافة مركبة أخرى. مع Pro لا حدود ولا إعلانات. تبقى مركباتك الحالية كما هي.';
+
+  @override
+  String get actionWatchAd => 'مشاهدة إعلان';
+
+  @override
+  String get adLoading => 'جارٍ تحميل الإعلان…';
+
+  @override
+  String get adClosedEarly =>
+      'أُغلق الإعلان قبل نهايته، لذلك لم تُفتح إضافة مركبة.';
+
+  @override
+  String get adNotAvailable =>
+      'لا يوجد إعلان الآن، لذلك يمكنك إضافة هذه المركبة بدونه.';
+
+  @override
+  String get proTitle => 'باقة DriveSaathi Pro';
+
+  @override
+  String get proTagline => 'ادفع مرة واحدة. دون إعلانات أو رسوم شهرية.';
+
+  @override
+  String get proNoAds => 'لا إعلانات في التطبيق كله';
+
+  @override
+  String get proVehicles => 'أي عدد من المركبات تريده';
+
+  @override
+  String get proSupport => 'يساعدنا على الاستمرار في تطوير DriveSaathi';
+
+  @override
+  String get proStaysFree =>
+      'تبقى السجلات والتقارير والتذكيرات والنسخ الاحتياطية مجانية للجميع.';
+
+  @override
+  String get proPayment => 'يتم الدفع عبر Google Play، ولا نرى بطاقتك أبدًا.';
+
+  @override
+  String actionBuyPro(String price) {
+    return 'احصل على Pro مقابل $price';
+  }
+
+  @override
+  String get actionGetPro => 'احصل على Pro';
+
+  @override
+  String get actionRestorePurchase => 'استعادة الشراء';
+
+  @override
+  String get proOwnedTitle => 'لديك Pro';
+
+  @override
+  String get proOwnedBody => 'شكرًا لك! لا إعلانات ولا حد لعدد المركبات.';
+
+  @override
+  String get proPending =>
+      'لم تكتمل عملية الدفع بعد. سيبدأ Pro تلقائيًا فور استلام Google Play للمبلغ.';
+
+  @override
+  String get proUnavailable =>
+      'لم يستجب Google Play، لذلك لا يتوفر السعر الآن. تحقق من الإنترنت وحاول من جديد.';
+
+  @override
+  String get proFailed => 'لم تكتمل عملية الشراء. يرجى المحاولة من جديد.';
+
+  @override
+  String get proNotFound => 'لم يُعثر على شراء Pro لحساب Google هذا.';
+
+  @override
+  String get proCheckFailed => 'لم يستجب Google Play. يرجى المحاولة لاحقًا.';
+
+  @override
+  String get proTestNote => 'نسخة تجريبية: لا يتم أي شراء أو دفع حقيقي.';
+
+  @override
+  String get actionTryAgain => 'حاول من جديد';
+
+  @override
+  String get settingsStatistics => 'مشاركة أعداد الاستخدام';
+
+  @override
+  String get settingsStatisticsBody =>
+      'يعدّ خطوات مثل أول سجل أو نسخة احتياطية لنعرف ما يفيد. لا يشمل أبدًا مركباتك أو لوحاتها أو المبالغ أو الملاحظات.';
+
+  @override
+  String get settingsAdChoices => 'خيارات الإعلانات';
+
+  @override
+  String get settingsAdChoicesBody => 'غيّر ما وافقت عليه بشأن الإعلانات.';
+
+  @override
+  String get followCountryTitle => 'هل تريد تغيير العملة والوحدات أيضًا؟';
+
+  @override
+  String followCountryBody(String country, String units) {
+    return 'المعتاد في $country: $units.';
+  }
+
+  @override
+  String get actionKeepMine => 'الإبقاء على اختياري';
+
+  @override
+  String changeCurrencyTitle(String currency) {
+    return 'هل تريد تغيير العملة إلى $currency؟';
+  }
+
+  @override
+  String changeCurrencyBody(String currency) {
+    return 'تبقى التكاليف المسجّلة سابقًا بعملتها. تحسب المجاميع والتقارير التكاليف بعملة $currency فقط.';
+  }
+
+  @override
+  String get statTotalCost => 'إجمالي التكلفة';
+
+  @override
+  String get statAverageMileage => 'متوسط الاستهلاك';
+
+  @override
+  String fuelPriceSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String firstEstimate(String amount) {
+    return 'تقدير تقريبي: نحو $amount للوقود شهريًا';
+  }
+
+  @override
+  String firstEstimateBasis(String distance, String mileage) {
+    return 'على أساس $distance شهريًا و$mileage. تحل أرقامك الفعلية محله بعد تسجيل الوقود.';
+  }
+
+  @override
+  String get batteryTipTitle => 'تأكد من وصول التنبيهات في وقتها';
+
+  @override
+  String get batteryTipBody =>
+      'توقف هواتف مثل هاتفك التطبيقات لتوفير البطارية، فتتأخر التنبيهات. افتح البطارية في إعدادات التطبيق واسمح لتطبيق DriveSaathi بالعمل في الخلفية.';
+
+  @override
+  String get actionOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get driveTitle => 'النسخ الاحتياطي التلقائي';
+
+  @override
+  String get driveOffBody =>
+      'يمكن لتطبيق DriveSaathi حفظ نسخة أسبوعيًا في Google Drive الخاص بك. توضع النسخة في مجلد مخفي لا يفتحه إلا هذا التطبيق، ولا يمكننا رؤيتها.';
+
+  @override
+  String get actionDriveOn => 'النسخ الاحتياطي إلى Google Drive';
+
+  @override
+  String get driveOn =>
+      'مفعّل: نسخة جديدة كل أسبوع، وقبل ذلك بعد تغييرات كثيرة.';
+
+  @override
+  String driveAccount(String account) {
+    return 'حساب Google: $account';
+  }
+
+  @override
+  String driveLast(String date) {
+    return 'آخر نسخة في Google Drive: $date';
+  }
+
+  @override
+  String get driveNever => 'لا توجد نسخة في Google Drive بعد';
+
+  @override
+  String get actionDriveNow => 'النسخ الآن';
+
+  @override
+  String get actionTurnOff => 'إيقاف';
+
+  @override
+  String get driveOffAskTitle => 'هل تريد إيقاف النسخ الاحتياطي التلقائي؟';
+
+  @override
+  String get driveOffAskBody =>
+      'يمكن إبقاء النسخ في Google Drive أو حذفها نهائيًا. لن تتغيّر السجلات على هذا الهاتف.';
+
+  @override
+  String get actionDriveOffKeep => 'إيقاف مع إبقاء النسخ';
+
+  @override
+  String get actionDriveOffDelete => 'إيقاف وحذف النسخ';
+
+  @override
+  String get driveSaved => 'حُفظت في Google Drive الخاص بك';
+
+  @override
+  String get driveTurnedOff => 'تم إيقاف النسخ الاحتياطي التلقائي';
+
+  @override
+  String get driveCopiesDeleted =>
+      'تم إيقاف النسخ الاحتياطي التلقائي وحذف النسخ';
+
+  @override
+  String get driveNeedsPermission =>
+      'يحتاج Google Drive إلى إذنك من جديد. لن تُنشأ نسخ جديدة حتى ذلك الحين.';
+
+  @override
+  String get driveWorking => 'جارٍ الاتصال مع Google Drive…';
+
+  @override
+  String get problemDriveInternet =>
+      'تعذّر الوصول إلى Google Drive. تحقق من الإنترنت وحاول من جديد.';
+
+  @override
+  String get problemDrivePermission =>
+      'ليس لدى DriveSaathi إذنك لاستخدام Google Drive.';
+
+  @override
+  String get problemDriveFull =>
+      'مساحة التخزين في حساب Google ممتلئة. أفرغ بعضها وحاول من جديد.';
+
+  @override
+  String get problemDriveFailed =>
+      'لم ينفّذ Google Drive الطلب. يرجى المحاولة لاحقًا.';
+
+  @override
+  String get driveFailedTitle => 'لم ينجح ذلك مع Google Drive';
+
+  @override
+  String get restoreDriveBody =>
+      'إذا سبق أن حفظت نسخًا في Google Drive فاختر إحداها.';
+
+  @override
+  String get actionRestoreDrive => 'الاستعادة من Google Drive';
+
+  @override
+  String get driveCopiesTitle => 'اختر نسخة';
+
+  @override
+  String get driveNoCopiesTitle => 'لم يُعثر على نسخة';
+
+  @override
+  String get driveNoCopies =>
+      'لا توجد نسخة من DriveSaathi في حساب Google هذا. ربما استخدمت حسابًا آخر.';
+
+  @override
+  String get restoreDoneDrive =>
+      'عادت سجلاتك. النسخ الاحتياطي التلقائي إلى Google Drive مفعّل.';
+
+  @override
+  String get driveTestNote =>
+      'نسخة تجريبية: تبقى هذه النسخ على هذا الهاتف ولا تُرسل إلى Google Drive.';
+
+  @override
+  String get devRemovePro => 'إزالة Pro التجريبي';
 }

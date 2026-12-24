@@ -47,7 +47,7 @@ void main() {
   // Names, plates, units and codes that are the same in every language.
   final sameEverywhere = RegExp(
     r'Honda|City|CD70|Wash and wax|Excise office|DriveSaathi|English|AED|PKR|SAR|LEA|LEB|MPG|km|CNG|LPG|'
-    r'GBP|USD|EUR|KWD|OMR|BHD|QAR|CAD|AUD',
+    r'GBP|USD|EUR|KWD|OMR|BHD|QAR|CAD|AUD|Google Drive|Google Play|Pro',
   );
 
   for (final v in [goldenVariants[0], goldenVariants[2], goldenVariants[3]]) {

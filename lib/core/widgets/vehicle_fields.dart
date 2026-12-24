@@ -5,7 +5,7 @@ import '../../domain/enums.dart';
 import '../l10n/labels.dart';
 import '../theme/ds_colors.dart';
 import '../theme/tokens.dart';
-import 'vehicle_switcher_pill.dart';
+import 'illustration.dart';
 
 /// The vehicle form used in onboarding and on the Vehicles screen: type,
 /// name, plate, odometer and fuel.
@@ -158,11 +158,7 @@ class VehicleTypeCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: DsSpacing.md),
           child: Column(
             children: [
-              Icon(
-                vehicleIcon(type),
-                size: 32,
-                color: selected ? colors.brand : colors.textSecondary,
-              ),
+              Illustration(vehicleDrawing(type), width: 64, muted: !selected),
               const SizedBox(height: DsSpacing.xs),
               Text(
                 label,

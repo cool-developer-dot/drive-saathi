@@ -14,6 +14,7 @@ import '../features/logs/expense_screen.dart';
 import '../features/logs/odometer_screen.dart';
 import '../features/logs/service_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/pro/pro_screen.dart';
 import '../features/reminders/reminder_form_screen.dart';
 import '../features/reminders/reminders_screen.dart';
 import '../features/reports/reports_screen.dart';
@@ -174,6 +175,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.feedback,
         builder: (context, state) => const FeedbackScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.pro,
+        builder: (context, state) => const ProScreen(),
       ),
       if (includesDevTools)
         GoRoute(

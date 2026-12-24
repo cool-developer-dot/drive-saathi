@@ -10,12 +10,15 @@ import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/illustration.dart';
 import '../../core/widgets/option_sheet.dart';
 import '../../core/widgets/reminder_card.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/db/app_database.dart';
 import '../../domain/reminders.dart';
+import '../../domain/remote_values.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../ads/ad_banner.dart';
 import '../logs/log_form.dart';
 import 'alerts_ui.dart';
 import 'reminder_form_screen.dart';
@@ -154,14 +157,14 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
     final Widget body;
     if (shown.isEmpty) {
       body = EmptyState(
-        icon: Icons.notifications_rounded,
+        drawing: Drawing.bell,
         title: l.remindersEmptyTitle,
         body: l.remindersEmptyBody,
         actionLabel: vehicles.isEmpty ? null : l.actionAddReminder,
         onAction: vehicles.isEmpty ? null : _add,
       );
     } else {
-      final children = <Widget>[];
+      final children = <Widget>[const BatteryTipCard()];
       ReminderStage? section;
       for (final view in shown) {
         if (view.status.stage != section) {
@@ -177,6 +180,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
           ),
         );
       }
+      children.add(const AdBanner(place: AdPlace.reminders));
       body = ListView(
         padding: const EdgeInsets.only(bottom: DsSpacing.navClearance),
         children: children,
@@ -267,6 +271,8 @@ class ReminderRow extends ConsumerWidget {
         ? status.dueStatus.color(colors)
         : colors.textSecondary;
     final dueText = active ? l.reminderDueText(status, f) : null;
+    // Large text on a small phone must leave room for the title.
+    final endWidth = MediaQuery.sizeOf(context).width * 0.36;
 
     return InkWell(
       onTap: onTap,
@@ -306,15 +312,25 @@ class ReminderRow extends ConsumerWidget {
             ),
             if (status.stage == ReminderStage.needsDate) ...[
               const SizedBox(width: DsSpacing.xs),
-              TextButton(onPressed: onSetDate, child: Text(l.actionSetDate)),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: endWidth),
+                child: TextButton(
+                  onPressed: onSetDate,
+                  child: Text(l.actionSetDate, textAlign: TextAlign.center),
+                ),
+              ),
             ] else if (dueText != null) ...[
               const SizedBox(width: DsSpacing.sm),
-              Text(
-                dueText,
-                style: text.titleSmall?.copyWith(
-                  color: status.stage == ReminderStage.later
-                      ? colors.textPrimary
-                      : color,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: endWidth),
+                child: Text(
+                  dueText,
+                  textAlign: TextAlign.end,
+                  style: text.titleSmall?.copyWith(
+                    color: status.stage == ReminderStage.later
+                        ? colors.textPrimary
+                        : color,
+                  ),
                 ),
               ),
             ],

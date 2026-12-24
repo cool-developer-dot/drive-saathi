@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,17 +7,19 @@ import '../../core/l10n/labels.dart';
 import '../../core/widgets/action_tile.dart';
 import '../../core/widgets/glass_bottom_nav.dart';
 import '../reminders/alerts_ui.dart';
+import 'online_start.dart';
 
 /// The four main tabs under a floating glass nav bar.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return AlertsHost(
+      onStarted: ref.read(onlineStartProvider).run,
       child: Scaffold(
         extendBody: true,
         body: navigationShell,

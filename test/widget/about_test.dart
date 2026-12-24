@@ -106,6 +106,8 @@ void main() {
           );
           await pushRoute(tester, AppRoutes.about);
           await tester.scrollUntilVisible(find.text(l.aboutLicences), 100);
+          await tester.ensureVisible(find.text(l.aboutLicences));
+          await tester.pumpAndSettle();
           await tester.tap(find.text(l.aboutLicences));
           await tester.pumpAndSettle();
           expect(find.byType(LicensePage), findsOneWidget);

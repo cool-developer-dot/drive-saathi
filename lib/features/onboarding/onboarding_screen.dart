@@ -468,6 +468,12 @@ class _LanguageStep extends ConsumerWidget {
           icon: const Icon(Icons.settings_backup_restore_rounded),
           label: Text(l.actionRestoreFile),
         ),
+        if (ref.watch(offersDriveProvider))
+          TextButton.icon(
+            onPressed: ref.read(restoreFlowProvider).chooseCopy,
+            icon: const Icon(Icons.cloud_download_rounded),
+            label: Text(l.actionRestoreDrive),
+          ),
       ],
     );
   }

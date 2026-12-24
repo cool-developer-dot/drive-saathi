@@ -124,7 +124,7 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
   }
 
   Future<void> _prefillPrice(FuelType fuel) async {
-    final milli = await ref.read(lastFuelPriceProvider(fuel).future);
+    final milli = await ref.read(suggestedFuelPriceProvider(fuel).future);
     if (!mounted || milli == null || _entry.touched(FuelField.price)) return;
     setState(() {
       _entry.setPrefilledPrice(milli);
@@ -234,7 +234,7 @@ class _AddFuelScreenState extends ConsumerState<AddFuelScreen> {
       } else {
         await repository.add(input, meterReset: meterReset);
       }
-      ref.invalidate(lastFuelPriceProvider(fuel));
+      ref.invalidate(suggestedFuelPriceProvider(fuel));
       HapticFeedback.mediumImpact();
       showMessage(messenger, _isEdit ? l.changesSaved : l.fuelSaved);
       if (mounted) context.pop();

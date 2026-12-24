@@ -6,10 +6,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/routes.dart';
+import '../../core/widgets/option_sheet.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/backup/backup_format.dart';
+import '../../data/db/tables.dart';
+import '../../data/drive/drive_storage.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'backup_problem.dart';
+import 'drive_card.dart';
 import 'restore_sheet.dart';
 
 final restoreFlowProvider = Provider<RestoreFlow>(RestoreFlow.new);
@@ -43,6 +47,56 @@ class RestoreFlow {
     );
   }
 
+  /// "Restore from Google Drive".
+  Future<void> chooseCopy() async {
+    final navigator = _navigator;
+    if (navigator == null) return;
+    final drive = _ref.read(driveBackupProvider);
+    final copies = await runWithDrive(
+      navigator,
+      _l,
+      drive.copies,
+      reassurance: _l.restoreUnchanged,
+    );
+    if (copies == null || !navigator.mounted) return;
+    if (copies.isEmpty) {
+      await showBackupProblem(
+        navigator.context,
+        title: _l.driveNoCopiesTitle,
+        message: _l.driveNoCopies,
+        reassurance: _l.restoreUnchanged,
+      );
+      return;
+    }
+    var copy = copies.first;
+    if (copies.length > 1) {
+      final f = _ref.read(formattersProvider);
+      final chosen = await showOptionSheet<DriveCopy>(
+        navigator.context,
+        title: _l.driveCopiesTitle,
+        selected: null,
+        options: [
+          for (final c in copies)
+            SheetOption(c, f.dateTime(c.madeAt.toLocal())),
+        ],
+      );
+      if (chosen == null || !navigator.mounted) return;
+      copy = chosen;
+    }
+    final path = await runWithDrive(navigator, _l, () async {
+      final folders = await _ref.read(backupPlatformProvider).folders();
+      Directory(folders.temporary).createSync(recursive: true);
+      final path = '${folders.temporary}/${rowIdGenerator.v4()}.zip';
+      await drive.download(
+        copy,
+        path,
+        maxBytes: _ref.read(backupServiceProvider).limits.zipBytes,
+      );
+      return path;
+    }, reassurance: _l.restoreUnchanged);
+    if (path != null) await _show(() async => path, copy: copy);
+  }
+
   /// Android 7: how to choose a zip there. False when the driver closed it.
   Future<bool> _explainHolding() async {
     final context = _navigator?.context;
@@ -74,7 +128,8 @@ class RestoreFlow {
         .takeOpened(maxBytes: _ref.read(backupServiceProvider).limits.zipBytes),
   );
 
-  Future<void> _show(Future<String?> Function() file) async {
+  /// [copy] says that the file came from Google Drive.
+  Future<void> _show(Future<String?> Function() file, {DriveCopy? copy}) async {
     String? path;
     BackupProblem? problem;
     try {
@@ -110,16 +165,20 @@ class RestoreFlow {
     _delete(path);
     switch (result) {
       case RestoreAnswer.restored:
+        if (copy != null) {
+          // Whoever kept copies there wants them on the new phone too.
+          await _ref.read(driveBackupProvider).turnOnAfterRestore(copy);
+        }
         await _refresh();
         if (!context.mounted) return;
         showUndoSnackBar(
           ScaffoldMessenger.of(context),
-          message: _l.restoreDone,
+          message: copy == null ? _l.restoreDone : _l.restoreDoneDrive,
           undoLabel: _l.actionUndo,
           onUndo: undo,
         );
       case RestoreAnswer.chooseAnother:
-        await chooseFile();
+        await (copy == null ? chooseFile() : chooseCopy());
       case null:
         break;
     }
@@ -160,8 +219,9 @@ class RestoreFlow {
   Future<void> _refresh() async {
     await _ref.read(preferencesProvider.notifier).reload();
     _ref
-      ..invalidate(lastFuelPriceProvider)
+      ..invalidate(suggestedFuelPriceProvider)
       ..invalidate(devAlertTimeProvider)
+      ..invalidate(driveStatusProvider)
       ..invalidate(backupStatusProvider);
     // Any form left open was about the replaced data.
     final context = _navigator?.context;

@@ -1230,7 +1230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Your records stay on your phone. The app sends us only the feedback you write, and crash reports if they are on.';
+      'Your records stay on your phone, and in your own Google Drive if you turn that on. We get only the feedback you write, and crash reports and usage counts if they are on. Ads in the free version come from Google.';
 
   @override
   String get aboutPolicy => 'Privacy policy';
@@ -1247,4 +1247,266 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutLinkCopied =>
       'No app could open this, so the address was copied.';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String get vehicleLimitOffer =>
+      'Watch a short ad to add one more. With Pro there is no limit and there are no ads. The vehicles you have stay as they are.';
+
+  @override
+  String get actionWatchAd => 'Watch an ad';
+
+  @override
+  String get adLoading => 'Loading the ad…';
+
+  @override
+  String get adClosedEarly =>
+      'The ad was closed before the end, so no vehicle was unlocked.';
+
+  @override
+  String get adNotAvailable =>
+      'There is no ad right now, so you can add this vehicle without one.';
+
+  @override
+  String get proTitle => 'DriveSaathi Pro';
+
+  @override
+  String get proTagline => 'Pay once. No ads, no monthly fee.';
+
+  @override
+  String get proNoAds => 'No ads anywhere in the app';
+
+  @override
+  String get proVehicles => 'As many vehicles as you like';
+
+  @override
+  String get proSupport => 'Helps us keep DriveSaathi going';
+
+  @override
+  String get proStaysFree =>
+      'Logs, reports, reminders and backups stay free for everyone.';
+
+  @override
+  String get proPayment =>
+      'You pay through Google Play. We never see your card.';
+
+  @override
+  String actionBuyPro(String price) {
+    return 'Get Pro for $price';
+  }
+
+  @override
+  String get actionGetPro => 'Get Pro';
+
+  @override
+  String get actionRestorePurchase => 'Restore purchase';
+
+  @override
+  String get proOwnedTitle => 'You have Pro';
+
+  @override
+  String get proOwnedBody =>
+      'Thank you! There are no ads and no vehicle limit.';
+
+  @override
+  String get proPending =>
+      'Your payment is not finished yet. Pro starts by itself as soon as Google Play has received it.';
+
+  @override
+  String get proUnavailable =>
+      'Google Play did not answer, so there is no price right now. Check your internet and try again.';
+
+  @override
+  String get proFailed => 'The purchase did not go through. Please try again.';
+
+  @override
+  String get proNotFound =>
+      'No Pro purchase was found for this Google account.';
+
+  @override
+  String get proCheckFailed =>
+      'Google Play did not answer. Please try again later.';
+
+  @override
+  String get proTestNote => 'Test version: nothing is really bought or paid.';
+
+  @override
+  String get actionTryAgain => 'Try again';
+
+  @override
+  String get settingsStatistics => 'Share usage counts';
+
+  @override
+  String get settingsStatisticsBody =>
+      'Counts steps such as a first log or a backup, so we know what helps. Never your vehicles, plates, amounts or notes.';
+
+  @override
+  String get settingsAdChoices => 'Ad choices';
+
+  @override
+  String get settingsAdChoicesBody => 'Change what you agreed to about ads.';
+
+  @override
+  String get followCountryTitle => 'Change currency and units too?';
+
+  @override
+  String followCountryBody(String country, String units) {
+    return 'Usual in $country: $units.';
+  }
+
+  @override
+  String get actionKeepMine => 'Keep mine';
+
+  @override
+  String changeCurrencyTitle(String currency) {
+    return 'Change currency to $currency?';
+  }
+
+  @override
+  String changeCurrencyBody(String currency) {
+    return 'Costs you logged before keep their own currency. Totals and reports count only costs in $currency.';
+  }
+
+  @override
+  String get statTotalCost => 'Total cost';
+
+  @override
+  String get statAverageMileage => 'Avg mileage';
+
+  @override
+  String fuelPriceSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String firstEstimate(String amount) {
+    return 'Rough estimate: about $amount of fuel a month';
+  }
+
+  @override
+  String firstEstimateBasis(String distance, String mileage) {
+    return 'For $distance a month at $mileage. Your own numbers replace this once you log fuel.';
+  }
+
+  @override
+  String get batteryTipTitle => 'Make sure alerts arrive on time';
+
+  @override
+  String get batteryTipBody =>
+      'Phones like yours stop apps to save battery, and then alerts come late. In the app settings, open Battery and let DriveSaathi run in the background.';
+
+  @override
+  String get actionOpenSettings => 'Open settings';
+
+  @override
+  String get driveTitle => 'Automatic backup';
+
+  @override
+  String get driveOffBody =>
+      'Once a week, DriveSaathi can save a copy in your own Google Drive. The copy sits in a hidden folder that only this app opens. We cannot see it.';
+
+  @override
+  String get actionDriveOn => 'Back up to Google Drive';
+
+  @override
+  String get driveOn =>
+      'On: a new copy every week, and sooner after many changes.';
+
+  @override
+  String driveAccount(String account) {
+    return 'Google account: $account';
+  }
+
+  @override
+  String driveLast(String date) {
+    return 'Last copy in Google Drive: $date';
+  }
+
+  @override
+  String get driveNever => 'No copy in Google Drive yet';
+
+  @override
+  String get actionDriveNow => 'Back up now';
+
+  @override
+  String get actionTurnOff => 'Turn off';
+
+  @override
+  String get driveOffAskTitle => 'Turn off automatic backup?';
+
+  @override
+  String get driveOffAskBody =>
+      'The copies in Google Drive can stay, or be deleted for good. The records on this phone do not change.';
+
+  @override
+  String get actionDriveOffKeep => 'Turn off, keep the copies';
+
+  @override
+  String get actionDriveOffDelete => 'Turn off and delete the copies';
+
+  @override
+  String get driveSaved => 'Saved in your Google Drive';
+
+  @override
+  String get driveTurnedOff => 'Automatic backup is off';
+
+  @override
+  String get driveCopiesDeleted =>
+      'Automatic backup is off and the copies are deleted';
+
+  @override
+  String get driveNeedsPermission =>
+      'Google Drive needs your permission again. Until then no new copies are made.';
+
+  @override
+  String get driveWorking => 'Working with Google Drive…';
+
+  @override
+  String get problemDriveInternet =>
+      'Google Drive could not be reached. Check your internet and try again.';
+
+  @override
+  String get problemDrivePermission =>
+      'DriveSaathi does not have your permission for Google Drive.';
+
+  @override
+  String get problemDriveFull =>
+      'Your Google storage is full. Free some space there and try again.';
+
+  @override
+  String get problemDriveFailed =>
+      'Google Drive did not do what we asked. Please try again later.';
+
+  @override
+  String get driveFailedTitle => 'This did not work with Google Drive';
+
+  @override
+  String get restoreDriveBody =>
+      'If you backed up to Google Drive before, choose one of those copies.';
+
+  @override
+  String get actionRestoreDrive => 'Restore from Google Drive';
+
+  @override
+  String get driveCopiesTitle => 'Choose a copy';
+
+  @override
+  String get driveNoCopiesTitle => 'No copy found';
+
+  @override
+  String get driveNoCopies =>
+      'This Google account has no DriveSaathi copy. Perhaps you used another account.';
+
+  @override
+  String get restoreDoneDrive =>
+      'Your records are back. Automatic backup to Google Drive is on.';
+
+  @override
+  String get driveTestNote =>
+      'Test version: these copies stay on this phone and do not go to Google Drive.';
+
+  @override
+  String get devRemovePro => 'Remove test Pro';
 }

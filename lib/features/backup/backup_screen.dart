@@ -12,7 +12,9 @@ import '../../core/widgets/pill_button.dart';
 import '../../core/widgets/undo_snack_bar.dart';
 import '../../data/backup/backup_format.dart';
 import '../../data/backup/backup_service.dart';
+import '../../data/statistics/usage_statistics.dart';
 import 'backup_problem.dart';
+import 'drive_card.dart';
 import 'restore_flow.dart';
 
 /// Settings > Backup and restore.
@@ -42,6 +44,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       file = await service.create();
       if (await deliver(file.path)) {
         await service.markBackedUp();
+        ref.read(usageStatisticsProvider).count(UsageEvent.backupDone);
         ref.invalidate(backupStatusProvider);
         showMessage(messenger, doneMessage);
       }
@@ -96,6 +99,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final status = ref.watch(backupStatusProvider).value;
     final last = status?.lastBackup;
     final undoable = status?.undoable;
+    final offersDrive = ref.watch(offersDriveProvider);
     const gap = SizedBox(height: DsSpacing.sm);
 
     return Scaffold(
@@ -140,6 +144,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             ),
           ),
           const SizedBox(height: DsSpacing.md),
+          if (offersDrive) ...[
+            const DriveCard(),
+            const SizedBox(height: DsSpacing.lg),
+          ],
           // Said before sharing, not after: what is in the file.
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,6 +198,23 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             onPressed: _busy ? null : ref.read(restoreFlowProvider).chooseFile,
             expand: true,
           ),
+          if (offersDrive) ...[
+            const SizedBox(height: DsSpacing.md),
+            Text(
+              l.restoreDriveBody,
+              style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+            ),
+            gap,
+            PillButton(
+              label: l.actionRestoreDrive,
+              icon: Icons.cloud_download_rounded,
+              variant: PillButtonVariant.outlined,
+              onPressed: _busy
+                  ? null
+                  : ref.read(restoreFlowProvider).chooseCopy,
+              expand: true,
+            ),
+          ],
           if (undoable != null) ...[
             const SizedBox(height: DsSpacing.lg),
             DsCard(

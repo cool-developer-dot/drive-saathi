@@ -22,6 +22,7 @@ abstract final class AppRoutes {
   static const about = '/about';
   static const gallery = '/gallery';
   static const feedback = '/feedback';
+  static const pro = '/pro';
 
   /// Pages the store app does not have.
   static const devOnly = {gallery};

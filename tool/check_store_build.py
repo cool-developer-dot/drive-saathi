@@ -7,7 +7,8 @@
 
 With --upload the files must also be signed with a key that is not Android's
 debug key, hold the real support address and privacy page, and know the
-Firebase project that feedback and crash reports go to.
+Firebase project that feedback and crash reports go to. Ads are either all set
+up or all off: a mix of real and test numbers is always refused.
 """
 import os
 import pathlib
@@ -23,6 +24,8 @@ DEVELOPER_ONLY = [
     b"Component gallery", b"Developer build only", b"Run reminder check",
     b"Alert time (dev)", b"ComponentGallery", b"Make a test error",
 ]
+# Google's own publisher number, in the test ads.
+TEST_ADS = "3940256099942544"
 problems = []
 
 
@@ -59,10 +62,28 @@ def smallest_page(library):
     )
 
 
+def check_ads(path, app_ids, ad_units):
+    """The app shows ads only when all three numbers are real and ours."""
+    owners = {re.search(r"pub-(\d+)", i)[1] for i in app_ids | ad_units}
+    if owners == {TEST_ADS}:
+        print("note  ads are not set up: no ads, and Pro is not offered (store/ads.md)")
+        return
+    check(
+        len(app_ids) == 1 and len(ad_units) == 2 and len(owners) == 1,
+        f"{path.name}: three ad numbers from one AdMob account"
+        f" {sorted(app_ids | ad_units)}",
+    )
+
+
 def check_contents(path, upload):
     with zipfile.ZipFile(path) as files:
         libraries = {n: files.read(n) for n in files.namelist() if n.endswith(".so")}
         # Android's text table: readable as it is in both kinds of file.
+        # Kept with two bytes per letter in an .apk.
+        manifest = b"".join(
+            files.read(n) for n in files.namelist()
+            if n.endswith("AndroidManifest.xml")
+        ).replace(b"\0", b"")
         texts = b"".join(
             files.read(n) for n in files.namelist()
             if n.endswith(("resources.arsc", "resources.pb"))
@@ -80,6 +101,14 @@ def check_contents(path, upload):
     code = {n: d for n, d in libraries.items() if n.endswith("libapp.so")}
     left = {t.decode() for t in DEVELOPER_ONLY for d in code.values() if t in d}
     check(code and not left, f"{path.name}: no developer tools {left or ''}")
+    check_ads(
+        path,
+        {i.decode() for i in re.findall(rb"ca-app-pub-\d+~\d+", manifest)},
+        {
+            i.decode() for data in code.values()
+            for i in re.findall(rb"ca-app-pub-\d+/\d+", data)
+        },
+    )
     if any(b"example.com" in data for data in code.values()):
         what = "the support email and privacy page are still examples"
         if upload:

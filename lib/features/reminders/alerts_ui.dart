@@ -7,6 +7,7 @@ import '../../app/routes.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/theme/ds_colors.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/ds_card.dart';
 import '../../data/alerts/alert_service.dart';
 
 /// Keeps the alerts in step with the reminders: plans them on every app
@@ -14,9 +15,12 @@ import '../../data/alerts/alert_service.dart';
 /// a reminder when its alert is tapped, and asks for permission once
 /// after onboarding when suggested reminders were added.
 class AlertsHost extends ConsumerStatefulWidget {
-  const AlertsHost({super.key, required this.child});
+  const AlertsHost({super.key, required this.child, this.onStarted});
 
   final Widget child;
+
+  /// After the permission question, so that nothing else asks at that moment.
+  final VoidCallback? onStarted;
 
   @override
   ConsumerState<AlertsHost> createState() => _AlertsHostState();
@@ -48,6 +52,7 @@ class _AlertsHostState extends ConsumerState<AlertsHost> {
     if (launchedFor != null) _open(launchedFor);
     await _plan();
     if (mounted) await askForAlertsAfterOnboarding(context, ref);
+    if (mounted) widget.onStarted?.call();
   }
 
   void _onResume() {
@@ -241,6 +246,70 @@ class AlertsOffBanner extends ConsumerWidget {
                 await ref.read(alertsEnabledProvider.notifier).refresh();
               },
               child: Text(l.actionTurnOn),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Some brands stop apps to save battery, and with them the daily check.
+/// Shown once on those phones, with the way to their battery setting.
+class BatteryTipCard extends ConsumerWidget {
+  const BatteryTipCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!(ref.watch(batteryTipProvider).value ?? false)) {
+      return const SizedBox.shrink();
+    }
+    final l = context.l10n;
+    final colors = context.ds;
+    final text = Theme.of(context).textTheme;
+    final tip = ref.read(batteryTipProvider.notifier);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        DsSpacing.page,
+        DsSpacing.xs,
+        DsSpacing.page,
+        DsSpacing.xs,
+      ),
+      child: DsCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.battery_saver_rounded, color: colors.brand),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(
+                  child: Text(l.batteryTipTitle, style: text.titleSmall),
+                ),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.xs),
+            Text(
+              l.batteryTipBody,
+              style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+            ),
+            const SizedBox(height: DsSpacing.xs),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: OverflowBar(
+                spacing: DsSpacing.xs,
+                overflowAlignment: OverflowBarAlignment.end,
+                children: [
+                  TextButton(onPressed: tip.close, child: Text(l.actionClose)),
+                  FilledButton.tonal(
+                    onPressed: () async {
+                      await ref.read(deviceChannelProvider).openAppSettings();
+                      await tip.close();
+                    },
+                    child: Text(l.actionOpenSettings),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

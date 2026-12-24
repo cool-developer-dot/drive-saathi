@@ -615,10 +615,152 @@
       }
     }
   },
-  "aboutPrivacy": "Your records stay on your phone. The app sends us only the feedback you write, and crash reports if they are on.",
+  "aboutPrivacy": "Your records stay on your phone, and in your own Google Drive if you turn that on. We get only the feedback you write, and crash reports and usage counts if they are on. Ads in the free version come from Google.",
   "aboutPolicy": "Privacy policy",
   "aboutPolicyBody": "Opens in your browser",
   "aboutSupport": "Email us",
   "aboutLicences": "Font and open-source licences",
-  "aboutLinkCopied": "No app could open this, so the address was copied."
+  "aboutLinkCopied": "No app could open this, so the address was copied.",
+  "adLabel": "Ad",
+  "vehicleLimitOffer": "Watch a short ad to add one more. With Pro there is no limit and there are no ads. The vehicles you have stay as they are.",
+  "actionWatchAd": "Watch an ad",
+  "adLoading": "Loading the ad…",
+  "adClosedEarly": "The ad was closed before the end, so no vehicle was unlocked.",
+  "adNotAvailable": "There is no ad right now, so you can add this vehicle without one.",
+  "proTitle": "DriveSaathi Pro",
+  "proTagline": "Pay once. No ads, no monthly fee.",
+  "proNoAds": "No ads anywhere in the app",
+  "proVehicles": "As many vehicles as you like",
+  "proSupport": "Helps us keep DriveSaathi going",
+  "proStaysFree": "Logs, reports, reminders and backups stay free for everyone.",
+  "proPayment": "You pay through Google Play. We never see your card.",
+  "actionBuyPro": "Get Pro for {price}",
+  "@actionBuyPro": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "actionGetPro": "Get Pro",
+  "actionRestorePurchase": "Restore purchase",
+  "proOwnedTitle": "You have Pro",
+  "proOwnedBody": "Thank you! There are no ads and no vehicle limit.",
+  "proPending": "Your payment is not finished yet. Pro starts by itself as soon as Google Play has received it.",
+  "proUnavailable": "Google Play did not answer, so there is no price right now. Check your internet and try again.",
+  "proFailed": "The purchase did not go through. Please try again.",
+  "proNotFound": "No Pro purchase was found for this Google account.",
+  "proCheckFailed": "Google Play did not answer. Please try again later.",
+  "proTestNote": "Test version: nothing is really bought or paid.",
+  "actionTryAgain": "Try again",
+  "settingsStatistics": "Share usage counts",
+  "settingsStatisticsBody": "Counts steps such as a first log or a backup, so we know what helps. Never your vehicles, plates, amounts or notes.",
+  "settingsAdChoices": "Ad choices",
+  "settingsAdChoicesBody": "Change what you agreed to about ads.",
+  "followCountryTitle": "Change currency and units too?",
+  "followCountryBody": "Usual in {country}: {units}.",
+  "@followCountryBody": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "units": {
+        "type": "String"
+      }
+    }
+  },
+  "actionKeepMine": "Keep mine",
+  "changeCurrencyTitle": "Change currency to {currency}?",
+  "@changeCurrencyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "changeCurrencyBody": "Costs you logged before keep their own currency. Totals and reports count only costs in {currency}.",
+  "@changeCurrencyBody": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "statTotalCost": "Total cost",
+  "statAverageMileage": "Avg mileage",
+  "fuelPriceSince": "since {date}",
+  "@fuelPriceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "firstEstimate": "Rough estimate: about {amount} of fuel a month",
+  "@firstEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "firstEstimateBasis": "For {distance} a month at {mileage}. Your own numbers replace this once you log fuel.",
+  "@firstEstimateBasis": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "mileage": {
+        "type": "String"
+      }
+    }
+  },
+  "batteryTipTitle": "Make sure alerts arrive on time",
+  "batteryTipBody": "Phones like yours stop apps to save battery, and then alerts come late. In the app settings, open Battery and let DriveSaathi run in the background.",
+  "actionOpenSettings": "Open settings",
+  "driveTitle": "Automatic backup",
+  "driveOffBody": "Once a week, DriveSaathi can save a copy in your own Google Drive. The copy sits in a hidden folder that only this app opens. We cannot see it.",
+  "actionDriveOn": "Back up to Google Drive",
+  "driveOn": "On: a new copy every week, and sooner after many changes.",
+  "driveAccount": "Google account: {account}",
+  "@driveAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "driveLast": "Last copy in Google Drive: {date}",
+  "@driveLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "driveNever": "No copy in Google Drive yet",
+  "actionDriveNow": "Back up now",
+  "actionTurnOff": "Turn off",
+  "driveOffAskTitle": "Turn off automatic backup?",
+  "driveOffAskBody": "The copies in Google Drive can stay, or be deleted for good. The records on this phone do not change.",
+  "actionDriveOffKeep": "Turn off, keep the copies",
+  "actionDriveOffDelete": "Turn off and delete the copies",
+  "driveSaved": "Saved in your Google Drive",
+  "driveTurnedOff": "Automatic backup is off",
+  "driveCopiesDeleted": "Automatic backup is off and the copies are deleted",
+  "driveNeedsPermission": "Google Drive needs your permission again. Until then no new copies are made.",
+  "driveWorking": "Working with Google Drive…",
+  "problemDriveInternet": "Google Drive could not be reached. Check your internet and try again.",
+  "problemDrivePermission": "DriveSaathi does not have your permission for Google Drive.",
+  "problemDriveFull": "Your Google storage is full. Free some space there and try again.",
+  "problemDriveFailed": "Google Drive did not do what we asked. Please try again later.",
+  "driveFailedTitle": "This did not work with Google Drive",
+  "restoreDriveBody": "If you backed up to Google Drive before, choose one of those copies.",
+  "actionRestoreDrive": "Restore from Google Drive",
+  "driveCopiesTitle": "Choose a copy",
+  "driveNoCopiesTitle": "No copy found",
+  "driveNoCopies": "This Google account has no DriveSaathi copy. Perhaps you used another account.",
+  "restoreDoneDrive": "Your records are back. Automatic backup to Google Drive is on.",
+  "driveTestNote": "Test version: these copies stay on this phone and do not go to Google Drive.",
+  "devRemovePro": "Remove test Pro"
 }
