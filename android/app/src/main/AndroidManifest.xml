@@ -40,6 +40,14 @@
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE"
         tools:node="remove"/>
+    <!-- Left out on purpose: Google's sign-in library brings these along for
+         passkeys. The app only asks for its own folder in Google Drive. -->
+    <uses-permission
+        android:name="android.permission.USE_BIOMETRIC"
+        tools:node="remove"/>
+    <uses-permission
+        android:name="android.permission.USE_FINGERPRINT"
+        tools:node="remove"/>
     <application
         android:label="@string/app_name"
         android:supportsRtl="true"
