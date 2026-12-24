@@ -47,59 +47,67 @@ class VehicleSwitcherPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.ds;
     final text = Theme.of(context).textTheme;
-    return GlassSurface(
-      child: GestureDetector(
-        onHorizontalDragEnd: onSwipe == null
-            ? null
-            : (details) => _swiped(context, details),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: colors.brand.withValues(alpha: 0.16),
-                    shape: BoxShape.circle,
+    // One button of its own: without this, screen readers and voice control
+    // take the whole top row for it, with Settings in the middle.
+    return MergeSemantics(
+      child: GlassSurface(
+        child: GestureDetector(
+          onHorizontalDragEnd: onSwipe == null
+              ? null
+              : (details) => _swiped(context, details),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: colors.brand.withValues(alpha: 0.16),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      vehicleIcon(type),
+                      size: 20,
+                      color: colors.brand,
+                    ),
                   ),
-                  child: Icon(vehicleIcon(type), size: 20, color: colors.brand),
-                ),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.titleSmall?.copyWith(height: 1.2),
-                      ),
-                      if (plate != null && plate!.isNotEmpty)
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
                         Text(
-                          plate!,
+                          name,
                           maxLines: 1,
-                          style: text.labelSmall?.copyWith(
-                            color: colors.textSecondary,
-                            height: 1.2,
-                          ),
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleSmall?.copyWith(height: 1.2),
                         ),
-                    ],
+                        if (plate != null && plate!.isNotEmpty)
+                          Text(
+                            plate!,
+                            maxLines: 1,
+                            style: text.labelSmall?.copyWith(
+                              color: colors.textSecondary,
+                              height: 1.2,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: DsSpacing.xs),
-                Icon(
-                  Icons.unfold_more_rounded,
-                  size: 18,
-                  color: colors.textSecondary,
-                ),
-              ],
+                  const SizedBox(width: DsSpacing.xs),
+                  Icon(
+                    Icons.unfold_more_rounded,
+                    size: 18,
+                    color: colors.textSecondary,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

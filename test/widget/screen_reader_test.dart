@@ -78,15 +78,21 @@ void main() {
       final labels = [for (final b in buttons) b.label];
       expect(labels, isNotEmpty, reason: screen);
       // Voice control taps the middle of what it finds. A row that is not
-      // kept apart is found as the whole card, with other buttons inside.
+      // kept apart is found as the whole card or bar, with the other buttons
+      // inside. Only two cards have a button of their own on purpose.
+      final material = MaterialLocalizations.of(
+        tester.element(find.byType(Scaffold).first),
+      );
+      final onPurpose = [l.actionSetDate, material.showMenuTooltip];
       for (final button in buttons) {
         final around = button.around;
         if (around == null) continue;
         expect(
-          button.place.contains(around.place.center),
-          isFalse,
-          reason: 'the middle of "${around.label}" is "${button.label}"',
+          button.label,
+          isIn(onPurpose),
+          reason: 'is part of "${around.label}" on $screen',
         );
+        expect(button.place.contains(around.place.center), isFalse);
       }
       for (final label in labels) {
         expect(label, isNotEmpty, reason: 'a button on $screen: $labels');
