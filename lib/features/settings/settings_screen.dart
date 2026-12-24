@@ -134,7 +134,8 @@ class SettingsScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
-                // Without this, screen readers see the whole card as this row.
+                // Without this, screen readers and voice control take the whole
+                // card for this row. The same goes for ad choices below.
                 MergeSemantics(
                   child: ListTile(
                     leading: const Icon(Icons.feedback_rounded),
@@ -165,12 +166,14 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 if (ref.watch(adsProvider).canChangeConsent)
-                  ListTile(
-                    leading: const Icon(Icons.ads_click_rounded),
-                    title: Text(l.settingsAdChoices),
-                    subtitle: Text(l.settingsAdChoicesBody),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: ref.read(adsProvider.notifier).changeConsent,
+                  MergeSemantics(
+                    child: ListTile(
+                      leading: const Icon(Icons.ads_click_rounded),
+                      title: Text(l.settingsAdChoices),
+                      subtitle: Text(l.settingsAdChoicesBody),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: ref.read(adsProvider.notifier).changeConsent,
+                    ),
                   ),
               ],
             ),

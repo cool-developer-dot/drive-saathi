@@ -1,6 +1,7 @@
 import 'package:drive_saathi/app/flavor.dart';
 import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/app/routes.dart';
+import 'package:drive_saathi/data/ads/ads_platform.dart';
 import 'package:drive_saathi/features/history/history_screen.dart';
 import 'package:drive_saathi/l10n/gen/app_localizations.dart';
 import 'package:flutter/semantics.dart';
@@ -8,30 +9,47 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/app_pump.dart';
+import '../helpers/fake_ads.dart';
+
+class Button {
+  const Button(this.label, this.place, this.around);
+
+  final String label;
+  final Rect place;
+  final Button? around;
+}
 
 /// Every button says what it does to a screen reader, on every screen, in
 /// the user's own language.
 void main() {
-  /// Labels and tooltips of everything on screen that can be tapped.
-  List<String> tappable(WidgetTester tester) {
-    final found = <String>[];
-    void visit(SemanticsNode node) {
+  /// Label, tooltip and place of everything on screen that can be tapped, and
+  /// the button it is part of.
+  List<Button> tappable(WidgetTester tester) {
+    final found = <Button>[];
+    void visit(SemanticsNode node, Matrix4 parent, Button? around) {
       // A switch in a row is one stop, read out with the row's text.
       if (node.isMergedIntoParent) return;
+      final here = node.transform == null
+          ? parent
+          : parent.multiplied(node.transform!);
       final data = node.getSemanticsData();
+      var button = around;
       if (data.hasAction(SemanticsAction.tap) &&
           !data.flagsCollection.isHidden) {
-        found.add(
+        button = Button(
           [
             data.label,
             data.tooltip,
             data.value,
             data.hint,
           ].where((s) => s.trim().isNotEmpty).join(' | '),
+          MatrixUtils.transformRect(here, node.rect),
+          around,
         );
+        found.add(button);
       }
       node.visitChildren((child) {
-        visit(child);
+        visit(child, here, button);
         return true;
       });
     }
@@ -39,14 +57,16 @@ void main() {
     visit(
       tester.binding.rootPipelineOwner.semanticsOwner?.rootSemanticsNode ??
           tester.getSemantics(find.byType(MaterialApp)),
+      Matrix4.identity(),
+      null,
     );
     return found;
   }
 
   final english = RegExp('[A-Za-z]{3,}');
-  // Names, plates, units and codes that are the same in every language.
+  // Names, addresses, plates, units and codes that are the same in every language.
   final sameEverywhere = RegExp(
-    r'Honda|City|CD70|Wash and wax|Excise office|DriveSaathi|English|AED|PKR|SAR|LEA|LEB|MPG|km|CNG|LPG|'
+    r'\S+@\S+|Honda|City|CD70|Wash and wax|Excise office|DriveSaathi|English|AED|PKR|SAR|LEA|LEB|MPG|km|CNG|LPG|'
     r'GBP|USD|EUR|KWD|OMR|BHD|QAR|CAD|AUD|Google Drive|Google Play|Pro',
   );
 
@@ -54,8 +74,20 @@ void main() {
     final l = lookupAppLocalizations(Locale(v.language));
 
     Future<void> check(WidgetTester tester, String screen) async {
-      final labels = tappable(tester);
+      final buttons = tappable(tester);
+      final labels = [for (final b in buttons) b.label];
       expect(labels, isNotEmpty, reason: screen);
+      // Voice control taps the middle of what it finds. A row that is not
+      // kept apart is found as the whole card, with other buttons inside.
+      for (final button in buttons) {
+        final around = button.around;
+        if (around == null) continue;
+        expect(
+          button.place.contains(around.place.center),
+          isFalse,
+          reason: 'the middle of "${around.label}" is "${button.label}"',
+        );
+      }
       for (final label in labels) {
         expect(label, isNotEmpty, reason: 'a button on $screen: $labels');
         if (v.language != 'en') {
@@ -126,7 +158,41 @@ void main() {
         await check(tester, page);
       }
       await pushRoute(tester, AppRoutes.addFuel);
-      expect(tappable(tester), contains(l.keypadDelete));
+      expect(tappable(tester).map((b) => b.label), contains(l.keypadDelete));
+      handle.dispose();
+    });
+
+    testWidgets('with ads and Pro, in Europe, ${v.language}', (tester) async {
+      final handle = tester.ensureSemantics();
+      final ads = FakeAds(
+        consent: const AdsConsent(canRequestAds: true, canChange: true),
+      );
+      await pumpAppWithData(
+        tester,
+        v.preferences,
+        // Tall, to have every row of Settings on screen.
+        size: const Size(360, 2600),
+        extra: [
+          appFlavorProvider.overrideWithValue(AppFlavor.dev),
+          adsPlatformProvider.overrideWithValue(ads),
+          adsSetUpProvider.overrideWithValue(true),
+        ],
+      );
+      for (final page in [
+        AppRoutes.settings,
+        AppRoutes.pro,
+        AppRoutes.about,
+        AppRoutes.backup,
+        AppRoutes.vehicles,
+      ]) {
+        await pushRoute(tester, page);
+        await check(tester, page);
+      }
+      await pushRoute(tester, AppRoutes.settings);
+      expect(
+        tappable(tester).map((b) => b.label),
+        contains(startsWith(l.settingsAdChoices)),
+      );
       handle.dispose();
     });
 
