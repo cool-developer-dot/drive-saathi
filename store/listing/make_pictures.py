@@ -19,7 +19,10 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-LIMITS = {"title": 30, "short_description": 80, "full_description": 4000}
+LIMITS = {
+    "title": 30, "short_description": 80,
+    "full_description": 4000, "full_description_complete": 4000,
+}
 
 WORDS = {
     "en-US": ("en", "ltr", "DriveSaathi", "Fuel, costs and reminders for your car and bike", [

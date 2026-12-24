@@ -31,3 +31,16 @@ the Play Store: open DriveSaathi, scroll to **Private feedback to developer**.
 A screenshot helps, but hide your number plate first.
 
 Your records stay on your phone. I cannot see them.
+
+---
+
+*Only for the complete app (0.9.0 (3) or later), add this:*
+
+**New to try**
+
+- Turn on automatic backup (Settings > Backup and restore). The copy goes to
+  your own Google Drive; I cannot open it.
+- Add a fourth vehicle. The app offers a short video or Pro.
+
+**Please do not tap ads to help me.** Google closes accounts for that. Tap one
+only if you really want what it shows.
