@@ -16,6 +16,10 @@ abstract final class BackupKeys {
   /// When a backup was last shared or saved, in UTC.
   static const lastBackup = 'backup.last';
 
+  /// When the newest copy in the driver's own Google Drive was made. Empty
+  /// after the copies were deleted.
+  static const lastDriveCopy = 'drive.last';
+
   /// The safety copy behind "Undo restore", as JSON. Written in the same
   /// transaction as the restore, so it exists only if the restore happened.
   static const undo = 'backup.undo';
@@ -283,16 +287,22 @@ class BackupService {
     );
   });
 
-  /// When a backup was last shared or saved.
+  /// The newest backup there is: shared, saved, or in Google Drive.
   Future<DateTime?> lastBackup() async {
-    final row =
-        await (db.select(db.appSettings)
-              ..where((s) => s.settingKey.equals(BackupKeys.lastBackup)))
-            .getSingleOrNull();
-    return row == null ? null : DateTime.tryParse(row.settingValue);
+    final rows =
+        await (db.select(db.appSettings)..where(
+              (s) => s.settingKey.isIn(const [
+                BackupKeys.lastBackup,
+                BackupKeys.lastDriveCopy,
+              ]),
+            ))
+            .get();
+    final times = [for (final row in rows) ?DateTime.tryParse(row.settingValue)]
+      ..sort();
+    return times.lastOrNull;
   }
 
-  /// Remembers that a backup left the app just now.
+  /// Remembers that a backup file was shared or saved just now.
   Future<void> markBackedUp() => db
       .into(db.appSettings)
       .insertOnConflictUpdate(

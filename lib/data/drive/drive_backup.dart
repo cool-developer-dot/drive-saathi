@@ -41,7 +41,7 @@ class DriveBackup {
 
   // Facts about this phone and this Google account: never in a backup.
   static const onKey = 'drive.on';
-  static const lastKey = 'drive.last';
+  static const lastKey = BackupKeys.lastDriveCopy;
   static const accountKey = 'drive.account';
   static const permissionKey = 'drive.needsPermission';
 
@@ -116,7 +116,6 @@ class DriveBackup {
         lastKey: now.toIso8601String(),
         permissionKey: 'false',
       });
-      await backups.markBackedUp();
       await _deleteOldCopies();
     } on DriveException catch (error) {
       if (error.problem == DriveProblem.notAllowed) {

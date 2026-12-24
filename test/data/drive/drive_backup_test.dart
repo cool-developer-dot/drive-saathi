@@ -169,6 +169,26 @@ void main() {
     },
   );
 
+  test('deleted copies no longer count as the last backup', () async {
+    final service = backupServiceFor(db, Directory('${root.path}/service'));
+    await backup.connect();
+    await backup.backUp();
+    await backup.turnOff(deleteCopies: true);
+    expect(await service.lastBackup(), isNull);
+
+    // A file saved before the copies were made is still there.
+    await service.markBackedUp();
+    final file = await service.lastBackup();
+    now = file!.add(const Duration(days: 2));
+    await backup.connect();
+    await backup.backUp();
+    expect(await service.lastBackup(), now);
+    await backup.turnOff(deleteCopies: false);
+    expect(await service.lastBackup(), now);
+    await backup.turnOff(deleteCopies: true);
+    expect(await service.lastBackup(), file);
+  });
+
   test(
     'when deleting fails, it stays on, so nobody believes it is gone',
     () async {
