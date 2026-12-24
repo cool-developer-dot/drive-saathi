@@ -153,6 +153,7 @@ class MainActivity : FlutterActivity() {
             "powerSaveMode" to (power?.isPowerSaveMode ?: false),
             "lowRamDevice" to activityManager.isLowRamDevice,
             "maker" to Build.MANUFACTURER,
+            "androidApi" to Build.VERSION.SDK_INT,
             "hasFirebase" to (FirebaseOptions.fromResource(this) != null),
         )
     }

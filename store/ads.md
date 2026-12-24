@@ -80,3 +80,6 @@ below the lists in Vehicles and Reminders. Never above or between the numbers
 on Home, on a form, or right after saving. A short video plays only when the
 driver taps "Watch an ad" to add a vehicle after the third.
 Without internet, or when Google has no video, the extra vehicle is free.
+
+Phones with Android 9 or older get videos but no small ads: on all test phones
+of that age the small ad stayed an empty box (24 December 2026).

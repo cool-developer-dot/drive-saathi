@@ -630,6 +630,8 @@ final adsProvider = NotifierProvider<AdsController, AdsState>(
 final showsBannerProvider = Provider.family<bool, AdPlace>((ref, place) {
   // Until we know whether the driver paid, there is no ad.
   if (ref.watch(hasProProvider).value ?? true) return false;
+  final phone = ref.watch(deviceCapabilitiesProvider).value;
+  if (!(phone?.canDrawBanners ?? false)) return false;
   final off = ref.watch(remoteValuesProvider).value?.placesOff;
   return ref.watch(adsProvider).canLoad && !(off?.contains(place) ?? false);
 });

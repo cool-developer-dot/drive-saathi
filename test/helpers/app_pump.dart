@@ -102,6 +102,7 @@ Future<AppDatabase> pumpAppWithData(
   Future<void> Function(AppDatabase db)? fill,
   Map<String, String> settings = const {},
   String? phoneMaker,
+  int androidApi = 36,
 }) async {
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
@@ -158,6 +159,7 @@ Future<AppDatabase> pumpAppWithData(
           regionHints: regionHints,
           database: db,
           phoneMaker: phoneMaker,
+          androidApi: androidApi,
         ),
         ...extra,
       ],

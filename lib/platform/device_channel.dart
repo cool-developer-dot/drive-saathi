@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 
 import '../domain/country/country_detector.dart';
 
-/// Phone facts that decide whether frosted glass is affordable, and whether
-/// this build knows a Firebase project.
+/// Phone facts that decide whether frosted glass is affordable, whether a
+/// banner can be seen, and whether this build knows a Firebase project.
 class DeviceCapabilities {
   const DeviceCapabilities({
     required this.totalRamBytes,
@@ -14,6 +14,7 @@ class DeviceCapabilities {
     required this.lowRamDevice,
     this.hasFirebase = false,
     this.maker,
+    this.androidApi = 0,
   });
 
   /// Assumes a capable phone when the platform cannot tell us.
@@ -31,6 +32,9 @@ class DeviceCapabilities {
   /// The phone's manufacturer as Android names it.
   final String? maker;
 
+  /// Android's own number for its version: 29 is Android 10. 0 when unknown.
+  final int androidApi;
+
   /// Phones sold as "3 GB" report about 2.8 GB; "4 GB" phones report 3.6 GB+.
   static const int _lowRamThresholdBytes = 3584 * 1024 * 1024;
 
@@ -39,6 +43,13 @@ class DeviceCapabilities {
       (totalRamBytes > 0 && totalRamBytes <= _lowRamThresholdBytes);
 
   bool get canAffordGlass => !isLowRam && !powerSaveMode;
+
+  /// Up to Android 9 Google's banner stayed empty on every test phone: only
+  /// the room for it showed. Flutter draws other apps' views in a new way from
+  /// Android 10. Videos have a page of their own and play everywhere.
+  static const int _firstWithBanners = 29;
+
+  bool get canDrawBanners => androidApi == 0 || androidApi >= _firstWithBanners;
 }
 
 /// Talks to MainActivity.kt over a method channel.
@@ -115,6 +126,7 @@ class DeviceChannel {
         lowRamDevice: map['lowRamDevice'] as bool? ?? false,
         hasFirebase: map['hasFirebase'] as bool? ?? false,
         maker: map['maker'] as String?,
+        androidApi: (map['androidApi'] as num?)?.toInt() ?? 0,
       );
     } on MissingPluginException {
       return DeviceCapabilities.unknown;

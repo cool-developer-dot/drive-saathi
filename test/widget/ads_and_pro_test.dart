@@ -43,6 +43,7 @@ void main() {
     double textScale = 1,
     bool setUp = true,
     String? remoteAds,
+    int androidApi = 36,
     Map<String, String> settings = const {},
   }) async {
     await pumpAppWithData(
@@ -50,6 +51,7 @@ void main() {
       v.preferences,
       size: size,
       textScale: textScale,
+      androidApi: androidApi,
       extra: [
         adsPlatformProvider.overrideWithValue(ads),
         proStoreProvider.overrideWithValue(store),
@@ -214,6 +216,19 @@ void main() {
       expect(containerOf(tester).read(vehicleLimitProvider), 5);
       await goRoute(tester, AppRoutes.history);
       expect(find.text(l.adLabel), findsOneWidget);
+    });
+
+    testWidgets('Android 9 cannot draw banners, so there is none', (
+      tester,
+    ) async {
+      await pump(tester, en, vehicles: 3, androidApi: 28);
+      for (final route in [AppRoutes.history, AppRoutes.home]) {
+        await goRoute(tester, route);
+        expect(find.text(l.adLabel), findsNothing);
+      }
+      // Videos do play there, so the vehicle limit works as anywhere.
+      expect(ads.calls, ['consent', 'start']);
+      expect(containerOf(tester).read(vehicleLimitProvider), 3);
     });
 
     testWidgets('buying Pro takes the banner away at once', (tester) async {

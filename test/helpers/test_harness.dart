@@ -50,6 +50,7 @@ List<Override> testOverrides({
   RegionHints? regionHints,
   AppDatabase? database,
   String? phoneMaker,
+  int androidApi = 36,
 }) {
   return [
     appDatabaseProvider.overrideWithValue(database ?? testDatabase()),
@@ -69,6 +70,7 @@ List<Override> testOverrides({
         powerSaveMode: false,
         lowRamDevice: false,
         maker: phoneMaker,
+        androidApi: androidApi,
       ),
     ),
     if (database == null) ...[
