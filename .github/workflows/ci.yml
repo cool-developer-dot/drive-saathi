@@ -87,6 +87,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
+      # These machines have less memory than the project's settings allow
+      # Gradle to take, and a build that takes more is stopped half-way.
+      - name: Let Gradle take 4 GB at most
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G" >> ~/.gradle/gradle.properties
+          echo "kotlin.compiler.execution.strategy=in-process" >> ~/.gradle/gradle.properties
       # No key here, so the result has no signature: it can be checked, never
       # installed or uploaded.
       - run: flutter build apk --release --flavor prod -t lib/main_prod.dart
@@ -115,6 +122,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
+      # These machines have less memory than the project's settings allow
+      # Gradle to take, and a build that takes more is stopped half-way.
+      - name: Let Gradle take 4 GB at most
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G" >> ~/.gradle/gradle.properties
+          echo "kotlin.compiler.execution.strategy=in-process" >> ~/.gradle/gradle.properties
       - run: flutter build apk --release --flavor dev -t lib/main_dev.dart
       - uses: actions/upload-artifact@v4
         with:
