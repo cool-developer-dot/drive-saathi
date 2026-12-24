@@ -88,6 +88,7 @@ Future<DateTime?> pickLogDate(
     initialDate: current.isAfter(now) ? now : current,
     firstDate: DateTime(2000),
     lastDate: now,
+    currentDate: now,
   );
   if (picked == null) return null;
   final sameDay =

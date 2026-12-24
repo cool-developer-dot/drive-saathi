@@ -188,6 +188,7 @@ class _ReminderFormState extends KeypadFormState<ReminderFormScreen, _Field> {
       initialDate: _dueDate,
       firstDate: DateTime(now.year - 5),
       lastDate: DateTime(now.year + 10, 12, 31),
+      currentDate: now,
     );
     if (picked != null && mounted) setState(() => _dueDate = picked);
   }
@@ -572,6 +573,7 @@ Future<void> setReminderDate(
     initialDate: now,
     firstDate: DateTime(now.year - 5),
     lastDate: DateTime(now.year + 10, 12, 31),
+    currentDate: now,
   );
   if (picked == null) return;
   await ref.read(reminderRepositoryProvider).setDueDate(view.row.id, picked);
