@@ -36,6 +36,12 @@ const textAllowedInCode = {
   'km/\$': 'Unit symbol',
   '\$/100 km': 'Unit symbol',
   'DriveSaathi': 'The brand name',
+  'Rs 999': 'The price in the dev app, where nothing is sold',
+  r'(SELECT COUNT(*) FROM $ ': 'A database question',
+  'WHERE julianday(updated_at) > julianday(?1))': 'A database question',
+  'createdTime desc': 'Google Drive: newest first',
+  r'Bearer $': 'Google Drive: the key of a request',
+  r'status $': 'For the log only',
   'DriveSaathi Dev': 'The brand name of the test app',
 };
 

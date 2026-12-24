@@ -48,7 +48,7 @@ void main() {
     type: FeedbackType.problem,
     message: ' Hello ',
     contact: contact,
-    appVersion: '0.9.0+2',
+    appVersion: '0.9.0+3',
     language: 'ur',
   );
   Matcher fails(FeedbackFailure why) =>
@@ -62,13 +62,13 @@ void main() {
         'type': 'problem',
         'message': 'Hello',
         'contact': '0300',
-        'appVersion': '0.9.0+2',
+        'appVersion': '0.9.0+3',
         'language': 'ur',
       },
       'b': {
         'type': 'problem',
         'message': 'Hello',
-        'appVersion': '0.9.0+2',
+        'appVersion': '0.9.0+3',
         'language': 'ur',
       },
     });

@@ -175,9 +175,7 @@ class BackupService {
             for (final row in backup.contents.settings)
               if (AppPreferences.storageKeys.contains(row.settingKey)) row,
           ],
-          replacedKeys: (key) =>
-              AppPreferences.storageKeys.contains(key) ||
-              key == AlertKeys.kmAlerted,
+          replacedKeys: _belongsToRecords,
           extra: {
             // A backup is only made after onboarding.
             AppPreferences.onboardingDoneKey: 'true',
@@ -234,12 +232,9 @@ class BackupService {
         contents,
         settings: [
           for (final row in contents.settings)
-            if (!_staysOnUndo(row.settingKey) &&
-                row.settingKey != BackupKeys.undo &&
-                row.settingKey != AlertKeys.dataVersion)
-              row,
+            if (_belongsToRecords(row.settingKey)) row,
         ],
-        replacedKeys: (key) => !_staysOnUndo(key),
+        replacedKeys: (key) => _belongsToRecords(key) || key == BackupKeys.undo,
       );
       _deleteUndoCopies(await _undoFolder());
     } on Object catch (error) {
@@ -250,11 +245,11 @@ class BackupService {
     }
   }
 
-  /// Facts about the phone that did not change with the restore.
-  static bool _staysOnUndo(String key) =>
-      key == BackupKeys.lastBackup ||
-      key == AlertKeys.asked ||
-      key == AlertKeys.devAlertTime;
+  /// The settings that go with the records. Everything else is a fact about
+  /// this phone or a choice made on it, such as crash reports, Pro and Google
+  /// Drive, and neither a restore nor its undo may change it.
+  static bool _belongsToRecords(String key) =>
+      AppPreferences.storageKeys.contains(key) || key == AlertKeys.kmAlerted;
 
   Future<void> _replace(
     DatabaseContents contents, {

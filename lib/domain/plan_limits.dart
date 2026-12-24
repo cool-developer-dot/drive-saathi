@@ -1,12 +1,15 @@
-/// Limits of the free plan.
+/// How many vehicles may be added without an ad or Pro.
 abstract final class PlanLimits {
-  /// How many vehicles the free plan allows.
-  static const freeVehicles = 3;
-
-  /// Off until ads arrive (Week 5): until then nobody is limited. Turn it on
-  /// here when the paid plan exists.
-  static const enforceFreeVehicleLimit = false;
-
-  /// The vehicle limit in force, or null for no limit.
-  static int? get vehicleLimit => enforceFreeVehicleLimit ? freeVehicles : null;
+  /// The limit in force, or null for none. Vehicles already added are never
+  /// taken away, whatever this says.
+  static int? vehicleLimit({
+    required bool adsSetUp,
+    required bool hasPro,
+    required int freeVehicles,
+    required int unlocked,
+  }) {
+    // Without ads there would be no free way past the limit.
+    if (!adsSetUp || hasPro) return null;
+    return freeVehicles + unlocked;
+  }
 }

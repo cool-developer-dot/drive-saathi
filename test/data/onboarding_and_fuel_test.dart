@@ -99,8 +99,10 @@ void main() {
     await logs.add(fill(42100, 270000));
     expect((await vehicles.findById(vehicleId))!.odometerM, 42500 * 1000);
 
-    expect(await logs.lastUnitPriceMilli(FuelType.petrol), isNotNull);
-    expect(await logs.lastUnitPriceMilli(FuelType.diesel), isNull);
+    expect(await logs.lastPrice(FuelType.petrol, 'PKR'), isNotNull);
+    expect(await logs.lastPrice(FuelType.diesel, 'PKR'), isNull);
+    // A price in another currency is no help.
+    expect(await logs.lastPrice(FuelType.petrol, 'AED'), isNull);
   });
 
   test('foreign keys are enforced', () async {

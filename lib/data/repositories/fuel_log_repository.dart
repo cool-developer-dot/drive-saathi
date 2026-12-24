@@ -131,14 +131,24 @@ class FuelLogRepository {
     return query.getSingleOrNull();
   }
 
-  /// The most recent price paid for [fuelType], used to pre-fill Add fuel.
-  Future<int?> lastUnitPriceMilli(FuelType fuelType) async {
+  /// The most recent price paid for [fuelType] in [currency].
+  Future<({int priceMilli, DateTime at})?> lastPrice(
+    FuelType fuelType,
+    String currency,
+  ) async {
     final query = _db.select(_db.fuelLogs)
-      ..where((f) => f.fuelType.equalsValue(fuelType) & f.deletedAt.isNull())
+      ..where(
+        (f) =>
+            f.fuelType.equalsValue(fuelType) &
+            f.currency.equals(currency) &
+            f.deletedAt.isNull(),
+      )
       ..orderBy([(f) => OrderingTerm.desc(f.filledAt)])
       ..limit(1);
     final row = await query.getSingleOrNull();
-    return row?.unitPriceMilli;
+    return row == null
+        ? null
+        : (priceMilli: row.unitPriceMilli, at: row.filledAt);
   }
 
   /// Newest first.

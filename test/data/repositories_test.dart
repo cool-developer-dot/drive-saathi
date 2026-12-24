@@ -258,9 +258,11 @@ void main() {
       final latest = await fuel.add(
         fill(id, 42300, unitPriceMilli: 272890, at: DateTime.utc(2026, 12, 9)),
       );
-      expect(await fuel.lastUnitPriceMilli(FuelType.petrol), 272890);
+      Future<int?> last() async =>
+          (await fuel.lastPrice(FuelType.petrol, 'PKR'))?.priceMilli;
+      expect(await last(), 272890);
       await fuel.delete(latest);
-      expect(await fuel.lastUnitPriceMilli(FuelType.petrol), 260000);
+      expect(await last(), 260000);
     });
   });
 
@@ -371,10 +373,9 @@ void main() {
 
     test('a confirmed meter reset starts the odometer again', () async {
       final id = await addCity(odometerKm: 98000);
-      await fuel.add(
-        fill(id, 150, at: DateTime.utc(2026, 12, 25)),
-        meterReset: true,
-      );
+      // The start of the odometer is saved with today's real date.
+      final tomorrow = DateTime.now().toUtc().add(const Duration(days: 1));
+      await fuel.add(fill(id, 150, at: tomorrow), meterReset: true);
       expect(await odometerOf(id), 150 * _km);
 
       final resets = (await odometer.watchForVehicle(id).first).where(
@@ -383,7 +384,7 @@ void main() {
       expect(resets.single.odometerM, 150 * _km);
 
       final timeline = await vehicles.timeline(id);
-      expect(timeline.highestUpTo(DateTime.utc(2026, 12, 24)), 98000 * _km);
+      expect(timeline.highestUpTo(DateTime.now().toUtc()), 98000 * _km);
 
       // Deleting the reset brings the old meter back.
       await odometer.delete(resets.single.id);

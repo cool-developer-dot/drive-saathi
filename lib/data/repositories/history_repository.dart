@@ -10,6 +10,9 @@ sealed class LogEntry {
   String get id;
   String get vehicleId;
   DateTime get at;
+
+  /// When it was typed in, whatever day it is about.
+  DateTime get savedAt;
 }
 
 class FuelEntryRow extends LogEntry {
@@ -26,6 +29,8 @@ class FuelEntryRow extends LogEntry {
   String get vehicleId => log.vehicleId;
   @override
   DateTime get at => log.filledAt;
+  @override
+  DateTime get savedAt => log.createdAt;
 }
 
 class ExpenseEntryRow extends LogEntry {
@@ -39,6 +44,8 @@ class ExpenseEntryRow extends LogEntry {
   String get vehicleId => expense.vehicleId;
   @override
   DateTime get at => expense.occurredAt;
+  @override
+  DateTime get savedAt => expense.createdAt;
 }
 
 class ServiceEntryRow extends LogEntry {
@@ -52,6 +59,8 @@ class ServiceEntryRow extends LogEntry {
   String get vehicleId => service.vehicleId;
   @override
   DateTime get at => service.performedAt;
+  @override
+  DateTime get savedAt => service.createdAt;
 }
 
 class OdometerEntryRow extends LogEntry {
@@ -65,6 +74,8 @@ class OdometerEntryRow extends LogEntry {
   String get vehicleId => reading.vehicleId;
   @override
   DateTime get at => reading.readAt;
+  @override
+  DateTime get savedAt => reading.createdAt;
 }
 
 /// Every live log of every live vehicle, newest first.

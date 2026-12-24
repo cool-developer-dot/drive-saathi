@@ -49,6 +49,7 @@ List<Override> testOverrides({
   String simCountry = 'PK',
   RegionHints? regionHints,
   AppDatabase? database,
+  String? phoneMaker,
 }) {
   return [
     appDatabaseProvider.overrideWithValue(database ?? testDatabase()),
@@ -63,11 +64,16 @@ List<Override> testOverrides({
           RegionHints(simCountry: simCountry, timeZone: 'Asia/Karachi'),
     ),
     deviceCapabilitiesProvider.overrideWith(
-      (ref) async => DeviceCapabilities.unknown,
+      (ref) async => DeviceCapabilities(
+        totalRamBytes: 0,
+        powerSaveMode: false,
+        lowRamDevice: false,
+        maker: phoneMaker,
+      ),
     ),
     if (database == null) ...[
       activeVehicleProvider.overrideWith((ref) => Stream.value(testVehicle)),
-      lastFuelPriceProvider.overrideWith((ref, fuel) async => 272890),
+      suggestedFuelPriceProvider.overrideWith((ref, fuel) async => 272890),
     ],
   ];
 }

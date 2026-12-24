@@ -184,6 +184,13 @@ class CountryProfile {
   ];
 }
 
+extension CountryPrivacy on CountryProfile {
+  /// The EU and EEA, the UK and Switzerland, where statistics need a yes.
+  /// Only the countries the app lists.
+  bool get asksBeforeStatistics =>
+      const {'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'IE'}.contains(code);
+}
+
 /// Which words fit three everyday costs. Pakistani drivers say token tax,
 /// challan and M-Tag; elsewhere the plain names road tax, traffic fine and
 /// toll fit better.
