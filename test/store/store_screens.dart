@@ -5,12 +5,15 @@
 ///     flutter test --update-goldens test/store/store_screens.dart
 library;
 
+import 'dart:io';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:drive_saathi/app/flavor.dart';
 import 'package:drive_saathi/app/providers.dart';
 import 'package:drive_saathi/app/routes.dart';
 import 'package:drive_saathi/core/widgets/numeric_keypad.dart';
 import 'package:drive_saathi/data/db/app_database.dart';
+import 'package:drive_saathi/data/drive/drive_storage.dart';
 import 'package:drive_saathi/data/repositories/expense_repository.dart';
 import 'package:drive_saathi/data/repositories/fuel_log_repository.dart';
 import 'package:drive_saathi/data/repositories/odometer_repository.dart';
@@ -19,6 +22,8 @@ import 'package:drive_saathi/data/repositories/vehicle_repository.dart';
 import 'package:drive_saathi/domain/enums.dart';
 import 'package:drive_saathi/domain/preferences.dart';
 import 'package:drive_saathi/domain/units.dart';
+import 'package:drive_saathi/l10n/gen/app_localizations.dart';
+import 'package:drive_saathi/platform/backup_platform.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -186,7 +191,11 @@ void main() {
   setUpAll(loadAppFonts);
 
   for (final MapEntry(key: language, value: sample) in _languages.entries) {
-    Future<void> pump(WidgetTester tester, {bool dark = false}) async {
+    Future<void> pump(
+      WidgetTester tester, {
+      bool dark = false,
+      Directory? drive,
+    }) async {
       await pumpAppWithData(
         tester,
         AppPreferences(
@@ -202,6 +211,13 @@ void main() {
         fill: (db) => _seed(db, sample.car, sample.bike, sample.place),
         extra: [
           appFlavorProvider.overrideWithValue(AppFlavor.prod),
+          offersDriveProvider.overrideWithValue(drive != null),
+          if (drive != null) ...[
+            backupPlatformProvider.overrideWithValue(FakeBackupPlatform(drive)),
+            driveStorageProvider.overrideWithValue(
+              TestDriveStorage(Directory('${drive.path}/drive'), isTest: false),
+            ),
+          ],
           // A usual phone, so the frosted bars show.
           glassEnabledProvider.overrideWithValue(true),
         ],
@@ -254,6 +270,19 @@ void main() {
       await pump(tester);
       await pushRoute(tester, AppRoutes.backup);
       await save('6_backup');
+    });
+    testWidgets('$language Drive', (tester) async {
+      final l = lookupAppLocalizations(Locale(language));
+      final folder = Directory.systemTemp.createTempSync('store_screens');
+      addTearDown(() => folder.deleteSync(recursive: true));
+      await pump(tester, drive: folder);
+      await pushRoute(tester, AppRoutes.backup);
+      await tester.tap(find.text(l.actionDriveOn));
+      await pumpUntilFound(tester, find.text(l.driveOn));
+      ScaffoldMessenger.of(tester.element(find.text(l.driveOn)))
+          .removeCurrentSnackBar();
+      await tester.pumpAndSettle();
+      await save('7_drive');
     });
   }
 }

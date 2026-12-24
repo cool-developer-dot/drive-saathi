@@ -32,6 +32,7 @@ WORDS = {
         ("4_reminders", "Reminders for oil, service and tax"),
         ("5_history", "Every fill-up and cost in one place"),
         ("6_backup", "Save everything to one backup file"),
+        ("7_drive", "Automatic backup to your Google Drive"),
     ]),
     "ur": ("ur", "rtl", "ڈرائیو ساتھی", "کار اور بائیک کا ایندھن، خرچ اور یاد دہانیاں", [
         ("1_home", "گاڑی پر اصل خرچ دیکھیں"),
@@ -40,6 +41,7 @@ WORDS = {
         ("4_reminders", "آئل، سروس اور ٹیکس کی یاد دہانی"),
         ("5_history", "ہر اندراج ایک ہی جگہ"),
         ("6_backup", "سارا ریکارڈ ایک بیک اپ فائل میں"),
+        ("7_drive", "گوگل ڈرائیو میں خودکار بیک اپ"),
     ]),
     "ar": ("ar", "rtl", "DriveSaathi", "الوقود والمصاريف والتذكيرات لسيارتك ودراجتك", [
         ("1_home", "اعرف كم تكلفك مركبتك فعلًا"),
@@ -48,6 +50,7 @@ WORDS = {
         ("4_reminders", "تذكيرات بالزيت والصيانة والرسوم"),
         ("5_history", "كل سجلاتك في مكان واحد"),
         ("6_backup", "احفظ كل شيء في ملف واحد"),
+        ("7_drive", "نسخ تلقائي إلى Google Drive"),
     ]),
 }
 
@@ -138,7 +141,7 @@ def main():
         ["flutter", "test", "--timeout", "20s", "--update-goldens",
          "test/store/store_screens.dart"], cwd=ROOT, check=True, capture_output=True,
     )
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(2) as pool:
         list(pool.map(pictures, WORDS))
 
 

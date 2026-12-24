@@ -25,7 +25,7 @@ Read a group's rules first; many do not allow links.
 > كم تكلفك سيارتك أو دراجتك فعلًا كل شهر؟ صممت تطبيقًا مجانيًا يجيبك: DriveSaathi. سجّل كل تعبئة في ثوانٍ، واعرف استهلاكك الحقيقي وتكلفة الكيلومتر ومصروفك الشهري. ويذكّرك بتغيير الزيت والتأمين والرسوم. بالعربية والإنجليزية والأردية، ويعمل دون إنترنت. [LINK]
 > أخبرني بما ينقصه: من الإعدادات، أرسل ملاحظاتك.
 
-## Reddit and car forums (English)
+## PakWheels forum, Reddit and other car forums (English)
 
 Title: **I made a fuel and cost log that works in Urdu and Arabic, and offline**
 
@@ -36,6 +36,28 @@ Title: **I made a fuel and cost log that works in Urdu and Arabic, and offline**
 > I am the developer. What would make it useful for you? [LINK]
 
 Change the first sentence so that it is true for you.
+
+## PakWheels forum (Roman Urdu)
+
+> Salam! Maine apni gari ka asal kharcha jaan'ne ke liye aik free app banayi
+> hai: DriveSaathi. Petrol, CNG, service, token tax aur challan sab likh sakte
+> hain, aur full tank se asal average nikalti hai. Internet ke baghair bhi
+> chalti hai. Aap log use karke batayein kya kami hai. [LINK]
+
+## Message to a car YouTuber
+
+**English**
+
+> Hi [NAME], I made DriveSaathi, a free app that shows what a car or bike really
+> costs per km. It works in Urdu and without internet. Would it be useful for
+> your viewers? I can answer questions and send pictures. I am not asking for a
+> good review: please say what you really think. [LINK]
+
+**Urdu**
+
+> السلام علیکم [NAME]، میں نے ڈرائیو ساتھی بنائی ہے: ایک مفت ایپ جو بتاتی ہے کہ گاڑی یا بائیک فی کلومیٹر اصل میں کتنے کی پڑتی ہے۔ اردو میں ہے اور انٹرنیٹ کے بغیر چلتی ہے۔ کیا یہ آپ کے ناظرین کے کام آ سکتی ہے؟ سوالوں کے جواب اور تصویریں حاضر ہیں۔ اچھی رائے نہیں، سچی رائے چاہیے۔ [LINK]
+
+If money or a gift is involved, the video must say so.
 
 ## Short text for a status or story
 

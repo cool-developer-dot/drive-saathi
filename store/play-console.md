@@ -173,7 +173,8 @@ builds are being given out, use the answers of the newest one.
 Texts and pictures are in `store/listing/`: English is the default, then add
 Urdu (`ur`) and Arabic (`ar`) under Manage translations. Long description:
 `full_description.txt` for builds 1 and 2, `full_description_complete.txt` for
-the complete app (with Drive backup, ads and Pro). Icon:
+the complete app (with Drive backup, ads and Pro). Picture `phone_7_drive` is
+for the complete app only. Icon:
 `store/icon/store-icon-512.png`. Picture descriptions:
 `store/listing/alt_text.md`. Category: **Auto & Vehicles**.
 
