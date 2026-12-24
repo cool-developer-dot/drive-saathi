@@ -85,7 +85,7 @@ class _AdBannerState extends ConsumerState<AdBanner>
           });
         }
         final banner = _banner;
-        if (banner == null || banner.size.width > width) {
+        if (banner == null || banner.size.value.width > width) {
           return const SizedBox(width: double.infinity);
         }
         return Padding(
@@ -105,7 +105,12 @@ class _AdBannerState extends ConsumerState<AdBanner>
               ),
               const SizedBox(height: DsSpacing.xxs),
               Center(
-                child: SizedBox.fromSize(size: banner.size, child: banner.view),
+                child: ValueListenableBuilder<Size>(
+                  valueListenable: banner.size,
+                  builder: (context, size, view) =>
+                      SizedBox.fromSize(size: size, child: view),
+                  child: banner.view,
+                ),
               ),
             ],
           ),

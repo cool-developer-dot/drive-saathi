@@ -90,16 +90,22 @@ class GoogleAds implements AdsPlatform {
   @override
   Future<LoadedBanner?> loadBanner({required int width}) async {
     final loaded = Completer<bool>();
+    _GoogleBanner? banner;
     final ad = BannerAd(
       adUnitId: AdIds.banner,
       request: const AdRequest(),
       // Made for lists: as wide as the page, and never higher than this.
       size: AdSize.getInlineAdaptiveBannerAdSize(width, 100),
       listener: BannerAdListener(
-        onAdLoaded: (_) => loaded.complete(true),
+        // Both are called again for every new ad in the same place. When there
+        // is none, Google leaves the old one.
+        onAdLoaded: (_) {
+          if (!loaded.isCompleted) loaded.complete(true);
+          unawaited(banner?.measure());
+        },
         onAdFailedToLoad: (_, error) {
           debugPrint('DriveSaathi banner: ${error.code}');
-          loaded.complete(false);
+          if (!loaded.isCompleted) loaded.complete(false);
         },
       ),
     );
@@ -108,15 +114,19 @@ class GoogleAds implements AdsPlatform {
       await ad.dispose();
       return null;
     }
-    final size = await ad.getPlatformAdSize();
+    final size = await _sizeOf(ad);
     if (size == null) {
       await ad.dispose();
       return null;
     }
-    return _GoogleBanner(
-      ad,
-      Size(size.width.toDouble(), size.height.toDouble()),
-    );
+    return banner = _GoogleBanner(ad, size);
+  }
+
+  static Future<Size?> _sizeOf(BannerAd ad) async {
+    final size = await ad.getPlatformAdSize();
+    return size == null
+        ? null
+        : Size(size.width.toDouble(), size.height.toDouble());
   }
 
   @override
@@ -160,16 +170,27 @@ class GoogleAds implements AdsPlatform {
 }
 
 class _GoogleBanner implements LoadedBanner {
-  _GoogleBanner(this._ad, this.size);
+  _GoogleBanner(this._ad, Size size) : size = ValueNotifier(size);
 
   final BannerAd _ad;
+  bool _isOpen = true;
 
   @override
-  final Size size;
+  final ValueNotifier<Size> size;
+
+  Future<void> measure() async {
+    if (!_isOpen) return;
+    final now = await GoogleAds._sizeOf(_ad);
+    if (_isOpen && now != null) size.value = now;
+  }
 
   @override
   Widget get view => AdWidget(ad: _ad);
 
   @override
-  void dispose() => unawaited(_ad.dispose());
+  void dispose() {
+    _isOpen = false;
+    size.dispose();
+    unawaited(_ad.dispose());
+  }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// What Google's consent form allows.
@@ -18,7 +19,9 @@ class AdsConsent {
 
 /// A banner that has arrived and can be shown once.
 abstract interface class LoadedBanner {
-  Size get size;
+  /// Changes when Google shows a new ad in the same place, which it does by
+  /// itself about once a minute.
+  ValueListenable<Size> get size;
   Widget get view;
   void dispose();
 }

@@ -149,6 +149,33 @@ void main() {
       expect(find.text(l.adLabel), findsNothing);
     });
 
+    testWidgets('a new ad in the same place gets the room it needs', (
+      tester,
+    ) async {
+      await pump(tester, en);
+      await tester.scrollUntilVisible(
+        find.text(l.adLabel),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      Size shown() => tester.getSize(
+        find
+            .ancestor(
+              of: find.byIcon(Icons.image),
+              matching: find.byType(SizedBox),
+            )
+            .first,
+      );
+      expect(shown().height, 60);
+      ads.last!.size.value = Size(shown().width, 90);
+      await tester.pump();
+      expect(shown().height, 90);
+    });
     testWidgets('no ad to show leaves no empty box', (tester) async {
       ads.hasBanner = false;
       await pump(tester, en, size: const Size(360, 1800));

@@ -16,6 +16,7 @@ class FakeAds implements AdsPlatform {
   /// Everything asked of Google, in order.
   final calls = <String>[];
   int openBanners = 0;
+  FakeBanner? last;
 
   @override
   Future<AdsConsent> askConsent() async {
@@ -37,7 +38,7 @@ class FakeAds implements AdsPlatform {
     calls.add('banner $width');
     if (!hasBanner) return null;
     openBanners++;
-    return FakeBanner(Size(width.toDouble(), 60), () => openBanners--);
+    return last = FakeBanner(Size(width.toDouble(), 60), () => openBanners--);
   }
 
   @override
@@ -48,12 +49,12 @@ class FakeAds implements AdsPlatform {
 }
 
 class FakeBanner implements LoadedBanner {
-  FakeBanner(this.size, this._onDispose);
+  FakeBanner(Size size, this._onDispose) : size = ValueNotifier(size);
 
   final VoidCallback _onDispose;
 
   @override
-  final Size size;
+  final ValueNotifier<Size> size;
 
   @override
   Widget get view => const ColoredBox(
