@@ -45,14 +45,25 @@ Without the key the build stops and says why. CI builds an unsigned one with
 | `store/listing/make_pictures.py` | store screenshots and banners |
 | `store/privacy/make_policy.py` | the privacy policy page |
 
-Feedback and crash reports go to Firebase. The app builds and works without
-it; [store/firebase.md](store/firebase.md) says how to connect it.
+## Google services
+
+The app builds and works without any of them. What is not connected stays
+hidden in the store app; the dev app uses stand-ins and Google's test ads.
+
+| Part | Set up with |
+| --- | --- |
+| Feedback, crash reports, usage counts, fuel prices, Google Drive backup | [store/firebase.md](store/firebase.md) |
+| Ads and the consent question | [store/ads.md](store/ads.md) |
+| Pro, the one-time purchase | [store/pro.md](store/pro.md) |
+
+Only the four files in `lib/platform` for ads, Drive, Firebase and Pro may go
+online; a test keeps it that way.
 
 ## Tests
 
 ```bash
 flutter test --exclude-tags golden   # unit and widget tests, any OS
-flutter test --tags golden           # screenshots of 3 screens in en / ur / ar
+flutter test --tags golden           # screenshots in en / ur / ar, light and dark
 flutter test --tags golden --update-goldens   # after an intended UI change
 (cd firebase && npm ci && npm test)            # what the feedback server accepts
 ```
@@ -68,8 +79,9 @@ Goldens are compared on macOS in CI because font rendering differs by OS.
 | `lib/core/widgets` | Design-system components (cards, glass, keypad, chart…) |
 | `lib/core/format` | Money, distance and digit formatting |
 | `lib/domain` | Plain Dart: enums, units, countries, currencies, reminder presets |
-| `lib/data` | Drift database (offline, sync-ready columns) and repositories |
-| `lib/features` | Screens: onboarding, dashboard, add fuel, settings, gallery |
+| `lib/data` | Drift database (offline, sync-ready columns), repositories, and the rules for backup, ads, Pro and usage counts |
+| `lib/platform` | Everything that talks to Android or Google |
+| `lib/features` | The screens, one folder each |
 | `lib/l10n` | `app_en.arb`, `app_ur.arb`, `app_ar.arb` |
 | `android/.../MainActivity.kt` | SIM country, time zone, RAM and battery-saver channel |
 
