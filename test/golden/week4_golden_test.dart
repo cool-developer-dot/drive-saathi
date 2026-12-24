@@ -42,7 +42,8 @@ void main() {
     Future<void> pump(
       WidgetTester tester, {
       Seed seed = Seed.full,
-      Size size = const Size(360, 800),
+      // The whole Backup page.
+      Size size = const Size(360, 1300),
       bool onboardingDone = true,
     }) => pumpAppWithData(
       tester,
@@ -77,7 +78,7 @@ void main() {
 
     testWidgets('restore preview, then undo card, ${v.name}', (tester) async {
       await makeBackup(tester);
-      await pump(tester, size: const Size(360, 1040));
+      await pump(tester);
       await pushRoute(tester, AppRoutes.backup);
       await tester.tap(find.text(l.actionRestoreFile));
       await pumpUntilFound(tester, find.text(l.restoreAskTitle));
@@ -86,7 +87,7 @@ void main() {
 
     testWidgets('backup screen after a restore, ${v.name}', (tester) async {
       await makeBackup(tester);
-      await pump(tester, size: const Size(360, 1040));
+      await pump(tester);
       await tester.runAsync(() async {
         final container = ProviderScope.containerOf(
           tester.element(find.byType(MaterialApp)),
